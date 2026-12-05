@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#141513">
+  <meta name="description" content="Ride into the Himalayas from the rider’s seat, accompanied by twenty Hindi songs for the open road.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Bike Ride to Himalayas</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ride.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/barlow-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="tracks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.2 1.6-.8l12 7.2c.6.4.6 1.2 0 1.6l-12 7.2c-.7.4-1.6 0-1.6-.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zm7.5 0H18v16h-4.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4.5 5v14l10.2-7z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M18 5v14" stroke-width="2.7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19.5 5v14L9.3 12z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/><path d="M6 5v14" stroke-width="2.7"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m16 2.5 3.5 3.3L16 9M4.4 11V10A4.2 4.2 0 0 1 8.6 5.8h10.1M8 21.5l-3.5-3.3L8 15m11.6-2v1a4.2 4.2 0 0 1-4.2 4.2H5.3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2.5c4.8 0 8.7 12 13.5 12h2m-4-3 3.5 3-3.5 3M3 18h2.5c1.7 0 3.4-1.7 5-4.1m3.3-4.1C15.7 7.2 17.2 6 19 6h2m-4-3 3.5 3L17 9"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM15.5 8a6 6 0 0 1 0 8m3-11.1a10 10 0 0 1 0 14.2"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13-1 6 7m0-7-6 7"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11.3-7 11.3S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 13v-2a8 8 0 0 1 16 0v2m-16 0a2 2 0 0 1 2-2h2v9H6a2 2 0 0 1-2-2zm16 0a2 2 0 0 0-2-2h-2v9h2a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h9"/><path d="M3 6h1m-1 6h1m-1 6h1" stroke-width="2.5"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="M7.3 3.5 3 20.5m13.7-17L21 20.5M12 4v3.5m0 3v3.3m0 3v3.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  </svg>
+  <a href="#ride" class="skip">Skip to the ride</a>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#ride" aria-label="Bike Ride to Himalayas, home">
+        <img src="assets/mark.svg" alt="" width="37" height="37">
+        <span>Bike Ride <span class="brand-light">to Himalayas</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#ride"><svg class="icon"><use href="#i-road"/></svg>The ride</a>
+        <a href="#soundtrack"><svg class="icon"><use href="#i-list"/></svg>Soundtrack</a>
+      </nav>
+      <button class="outline focus-open" type="button"><svg class="icon"><use href="#i-expand"/></svg><span>Focus mode</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="ride" aria-labelledby="ride-title">
+      <div class="cinema" id="cinema">
+        <div class="screen">
+          <video id="ride-video" preload="metadata" loop muted playsinline poster="assets/ride.webp" aria-label="Forward view from a motorcycle riding through the Himalayas"><source src="assets/ride.mp4" type="video/mp4"></video>
+          <div class="screen-shade"></div>
+          <div class="cam-label"><span class="signal-dot"></span>Ride cam</div>
+          <div class="compass" aria-hidden="true"><span>N</span><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="23.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1 4"/><path d="M3 27h6m36 0h6M27 45v6" fill="none" stroke="currentColor"/><g transform="rotate(24 27 27)"><path d="m27 10 4.4 17L27 25l-4.4 2z" fill="#ffb36d"/><path d="m27 42-4.4-15L27 29l4.4-2z" fill="#eeeae1"/></g></svg></div>
+          <div class="hero-copy">
+            <h1 id="ride-title"><span>Bike Ride to</span><strong>Himalayas</strong></h1>
+            <div class="ride-meta"><span><svg class="icon"><use href="#i-pin"/></svg>Indian Himalayas</span><i></i><span><svg class="icon"><use href="#i-headphones"/></svg>Hindi travel mix</span></div>
+            <button class="ride-start" id="ride-start" type="button"><svg class="icon"><use href="#i-play"/></svg><span>Start ride</span></button>
+          </div>
+          <button type="button" id="motion" class="motion-btn" aria-label="Pause scenery" title="Pause scenery"><svg class="icon"><use href="#i-pause"/></svg><span>Scenery</span></button>
+          <button class="outline focus-exit" type="button"><svg class="icon"><use href="#i-close"/></svg>Exit focus</button>
+        </div>
+        <section class="deck" aria-label="Music player">
+          <div class="current-track">
+            <img id="current-art" width="67" height="67" src="assets/album-01.jpg" alt="">
+            <div class="current-details">
+              <div class="on-air"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="now-label">On deck</span></div>
+              <h2 id="current-title">Humsafar</h2>
+              <p id="current-artist">Sachet Tandon &amp; Parampara Tandon · Saiyaara</p>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="buttons">
+              <button class="icon-button switch" id="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle"><svg class="icon"><use href="#i-shuffle"/></svg></button>
+              <button class="icon-button skip-track" id="previous" type="button" aria-label="Previous track" title="Previous track"><svg class="icon"><use href="#i-prev"/></svg></button>
+              <button class="main-play" id="play" type="button" aria-label="Play Humsafar" title="Play"><svg class="icon"><use href="#i-play"/></svg></button>
+              <button class="icon-button skip-track" id="next" type="button" aria-label="Next track" title="Next track"><svg class="icon"><use href="#i-next"/></svg></button>
+              <button class="icon-button switch" id="repeat" type="button" aria-label="Repeat track" aria-pressed="false" title="Repeat track"><svg class="icon"><use href="#i-repeat"/></svg></button>
+            </div>
+            <div class="timeline"><span id="elapsed">0:00</span><input type="range" min="0" max="322" step="0.1" value="0" id="seek" aria-label="Track position" disabled><span id="duration">5:22</span></div>
+          </div>
+          <div class="deck-right">
+            <button id="mute" class="icon-button" aria-label="Mute" title="Mute" type="button"><svg class="icon"><use href="#i-volume"/></svg></button>
+            <input id="volume" type="range" min="0" max="100" value="75" aria-label="Volume">
+            <span class="deck-divider"></span>
+            <a class="queue-jump icon-button" href="#soundtrack" aria-label="Go to soundtrack" title="Soundtrack"><svg class="icon"><use href="#i-list"/></svg></a>
+          </div>
+        </section>
+        <div class="source-panel" id="source-panel" hidden>
+          <div class="youtube-frame" id="youtube-frame" hidden><div id="youtube-player"></div></div>
+          <div class="source-details">
+            <span class="source-label" id="source-label">Official recording</span>
+            <div id="source-status" role="status"></div>
+            <div class="source-links"><button id="full-audio" type="button" hidden>Play full song here</button><a id="full-track" target="_blank" rel="noopener">Open on YouTube</a><button id="change-source" type="button">Play Apple Music preview</button><a id="apple-link" target="_blank" rel="noopener" hidden>Listen on Apple Music</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="soundtrack" id="soundtrack" aria-labelledby="playlist-title">
+      <div class="list-header">
+        <div><h2 id="playlist-title">Ride soundtrack<span class="heading-accent">.</span></h2><p class="playlist-meta"><span id="track-count">20 songs</span><i></i><span id="playlist-length"></span></p></div>
+        <button type="button" id="all-tracks" class="outline" aria-expanded="false" aria-controls="track-grid"><svg class="icon"><use href="#i-list"/></svg><span>View all tracks</span></button>
+      </div>
+      <ol id="track-grid" class="track-grid" aria-label="Hindi travel songs"></ol>
+    </section>
+    <footer class="credit">Ride footage by <a href="https://www.pexels.com/video/adventure-motorbike-ride-through-snowy-himalayas-32659146/" target="_blank" rel="noopener">Ex Route Adventures</a></footer>
+  </main>
+  <dialog id="recording" aria-labelledby="recording-title">
+    <div class="recording-header"><div><span class="source-label">Full recording · Audiomack</span><h2 id="recording-title"></h2></div><button id="close-recording" class="icon-button" type="button" title="Close full recording" aria-label="Close full recording"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="recording-player"></div>
+  </dialog>
+  <audio id="preview-audio" preload="none"></audio>
+</body>
+</html>
