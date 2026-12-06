@@ -47,6 +47,8 @@
   let ready = false;
   let loadTimer;
   let startPosition = null;
+  let lastReportedPos = 0;
+  let lastReportedAt = performance.now();
   let soundCloudAPI;
   let widget;
   let widgetReady = false;
@@ -163,6 +165,10 @@
   }
 
   function reportPosition(position, duration) {
+    if (Number.isFinite(position)) {
+      lastReportedPos = position;
+      lastReportedAt = performance.now();
+    }
     if (playing && startPosition !== null && position > startPosition + 0.05) {
       cancelStartup();
       pending = false;
@@ -773,4 +779,17 @@
   setVolume(initialVolume);
   renderGenres();
   fillQueue();
+
+  window.RIDE_BRIDGE = {
+    audio,
+    getState: () => ({
+      index,
+      track: index >= 0 ? tracks[index] : null,
+      source,
+      playing,
+      pending,
+      position: lastReportedPos,
+      positionAt: lastReportedAt
+    })
+  };
 })();
