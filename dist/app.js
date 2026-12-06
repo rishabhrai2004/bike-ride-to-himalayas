@@ -2,460 +2,568 @@
   "use strict";
 
   const tracks = window.RIDE_TRACKS;
-  const byId = (id) => document.getElementById(id);
-  const audio = byId("preview-audio");
-  const film = byId("ride-video");
-  const slider = byId("seek");
-  const volumeSlider = byId("volume");
-  const playButton = byId("play");
-  const startButton = byId("ride-start");
-  const sourcePanel = byId("source-panel");
-  const videoFrame = byId("youtube-frame");
-  const sourceStatus = byId("source-status");
-  const library = byId("track-grid");
-  const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
-  const svgNS = "http://www.w3.org/2000/svg";
-
-  let index = 0;
+  const id = name => document.getElementById(name);
+  const audio = id("song-audio");
+  const film = id("ride-video");
+  const mediaStage = id("media-stage");
+  const seek = id("seek");
+  const volume = id("volume");
+  let index = -1;
   let source = "idle";
-  let preferPreviews = false;
-  let player = null;
-  let playerReady = false;
-  let youtubeRequest = null;
-  let loadTimer = 0;
-  let wantsPlay = false;
-  let isPlaying = false;
-  let playQueue = [];
-  let history = [];
-  let shuffled = false;
-  let repeatOne = false;
-  let expanded = false;
+  let playing = false;
+  let pending = false;
+  let generation = 0;
+  let knownDuration = 0;
   let scrubbing = false;
-  let duration = tracks[0].duration;
+  const allSongs = tracks.map((_, i) => i);
+  const songIds = tracks.map(track => track.savedAudioId || track.youtubeId);
+  const rotationKey = "himalayas-radio-rotation-v1";
+  let rotation = {heard: [], last: null};
+  let counted = false;
+  const triedSources = new Set();
+  const blockedUntil = new Map();
+  let localURL;
   let lastVolume = 75;
-  let selection = 0;
-  let lastActiveElement;
+  let youtubeAPI;
+  let player;
+  let ready = false;
+  let loadTimer;
+  let startPosition = null;
+  let soundCloudAPI;
+  let widget;
+  let widgetReady = false;
 
-  const time = (seconds) => {
-    const whole = Math.floor(Math.max(0, Number(seconds) || 0));
-    return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+  const time = value => {
+    const seconds = Math.floor(Number.isFinite(Number(value)) ? Math.max(0, Number(value)) : 0);
+    return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
   };
-  function icon(name) {
-    const svg = document.createElementNS(svgNS, "svg");
-    svg.setAttribute("class", "icon");
-    svg.setAttribute("aria-hidden", "true");
-    const use = document.createElementNS(svgNS, "use");
-    use.setAttribute("href", "#i-" + name);
-    svg.append(use);
-    return svg;
-  }
-  function useIcon(button, name) {
-    button.querySelector("use").setAttribute("href", "#i-" + name);
-  }
-  function label(button, value) {
-    button.setAttribute("aria-label", value);
-    button.title = value;
-  }
-  function updatePlayback(playing) {
-    isPlaying = playing;
-    const action = playing || wantsPlay ? "Pause" : "Play";
-    const loading = wantsPlay && !playing;
-    label(playButton, action + " " + tracks[index].title);
-    useIcon(playButton, action === "Pause" ? "pause" : "play");
-    useIcon(startButton, action === "Pause" ? "pause" : "play");
-    startButton.querySelector("span").textContent = loading ? "Loading…" : playing ? "Pause ride" : source === "idle" ? "Start ride" : "Resume ride";
-    byId("now-label").textContent = loading ? "Tuning in" : playing ? (source === "preview" ? "Preview playing" : "Now playing") : source === "idle" ? "On deck" : "Paused";
-    document.body.classList.toggle("music-playing", playing);
-    library.querySelectorAll(".track-card").forEach((card, i) => {
-      const selected = i === index;
-      card.classList.toggle("active-track", selected);
-      card.setAttribute("aria-current", selected ? "true" : "false");
-      const pause = selected && (playing || wantsPlay);
-      label(card, (pause ? "Pause " : "Play ") + tracks[i].title + " by " + tracks[i].artist);
-      card.querySelector(".card-play use").setAttribute("href", pause ? "#i-pause" : "#i-play");
-      card.setAttribute("title", tracks[i].title + " · " + tracks[i].artist);
-    });
-    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
-  }
-  function timeline(position = 0, length = duration, canSeek = false) {
-    if (Number.isFinite(length) && length > 0) duration = length;
-    if (scrubbing) return;
-    slider.max = duration;
-    slider.value = Math.min(position, duration);
-    slider.disabled = !canSeek;
-    slider.style.setProperty("--fill", (Number(slider.value) / duration * 100) + "%");
-    byId("elapsed").textContent = time(slider.value);
-    byId("duration").textContent = time(duration);
-    slider.setAttribute("aria-valuetext", time(slider.value) + " of " + time(duration));
-  }
-  function updateSelection() {
-    const track = tracks[index];
-    byId("current-title").textContent = track.title;
-    byId("current-artist").textContent = track.artist + " · " + track.album;
-    byId("current-art").src = track.artwork;
-    byId("full-track").href = "https://www.youtube.com/watch?v=" + encodeURIComponent(track.youtubeId);
-    byId("apple-link").href = track.url;
-    duration = track.duration;
-    timeline();
-    if ("mediaSession" in navigator && "MediaMetadata" in window) {
-      navigator.mediaSession.metadata = new MediaMetadata({title:track.title, artist:track.artist, album:track.album, artwork:[{src:track.artwork, sizes:"400x400", type:"image/jpeg"}]});
-    }
+
+  function setIcon(button, icon) { button.querySelector("use").setAttribute("href", "#i-" + icon); }
+  function nameButton(button, text) {
+    button.title = text;
+    button.setAttribute("aria-label", text);
   }
 
-  function renderLibrary() {
-    library.replaceChildren();
-    tracks.slice(0, expanded ? tracks.length : 5).forEach((track, i) => {
-      const li = document.createElement("li");
-      const card = document.createElement("button");
-      card.className = "track-card";
-      card.type = "button";
-      const sleeve = document.createElement("span");
-      sleeve.className = "sleeve";
-      const img = new Image();
-      img.src = track.artwork;
-      img.alt = "";
-      img.loading = i < 5 ? "eager" : "lazy";
-      const badge = document.createElement("span");
-      badge.className = "track-index";
-      badge.textContent = String(i + 1).padStart(2, "0");
-      const cardPlay = document.createElement("span");
-      cardPlay.className = "card-play";
-      cardPlay.append(icon("play"));
-      sleeve.append(img, badge, cardPlay);
-      const details = document.createElement("span");
-      details.className = "track-info";
-      const title = document.createElement("strong");
-      title.textContent = track.title;
-      const artist = document.createElement("small");
-      artist.textContent = track.artist;
-      details.append(title, artist);
-      card.append(sleeve, details);
-      card.addEventListener("click", () => i === index ? togglePlayback() : selectTrack(i));
-      li.append(card);
-      library.append(li);
-    });
-    library.classList.toggle("expanded", expanded);
-    updatePlayback(isPlaying);
-  }
-  byId("all-tracks").addEventListener("click", (event) => {
-    expanded = !expanded;
-    const button = event.currentTarget;
-    button.querySelector("span").textContent = expanded ? "Show fewer" : "View all tracks";
-    button.setAttribute("aria-expanded", String(expanded));
-    renderLibrary();
+  // Keep recordings that were attached in older versions available to the same browser.
+  const savedFiles = new Map();
+  let restoring = true;
+  const restored = new Promise(resolve => {
+    function finish() {
+      clearTimeout(deadline);
+      restoring = false;
+      resolve();
+    }
+    const deadline = setTimeout(finish, 600);
+    try {
+      if (!window.indexedDB) { finish(); return; }
+      const request = indexedDB.open("himalayas-soundtrack", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("tracks", {keyPath:"id"});
+      request.onblocked = request.onerror = finish;
+      request.onsuccess = () => {
+        const db = request.result;
+        try {
+          if (!db.objectStoreNames.contains("tracks")) { db.close(); finish(); return; }
+          const tx = db.transaction("tracks");
+          const read = tx.objectStore("tracks").getAll();
+          read.onsuccess = () => {
+            for (const row of read.result) if (row?.file instanceof Blob) savedFiles.set(row.id, row.file);
+          };
+          tx.oncomplete = tx.onabort = tx.onerror = () => { db.close(); finish(); };
+        } catch { db.close(); finish(); }
+      };
+    } catch { finish(); }
   });
 
-  function readVolume() {
-    try {
-      const saved = localStorage.getItem("himalayas-volume");
-      if (saved !== null && Number.isFinite(Number(saved))) return Math.max(0, Math.min(100, Number(saved)));
-    } catch { /* Use the default volume when storage is unavailable. */ }
-    return 75;
+  function refreshStatus(message) {
+    const action = pending ? "Cancel loading" : playing ? "Pause" : "Play";
+    id("now-label").textContent = message || (pending ? "Loading…" : "");
+    id("play").classList.toggle("loading", pending);
+    setIcon(id("play"), playing ? "pause" : "play");
+    nameButton(id("play"), action + " " + tracks[index].title);
+    if ("mediaSession" in navigator) navigator.mediaSession.playbackState = playing ? "playing" : "paused";
   }
+
+  function readRotation() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(rotationKey));
+      if (Array.isArray(saved?.heard)) {
+        rotation = {heard: [...new Set(saved.heard.filter(key => songIds.includes(key)))], last: saved.last};
+      }
+    } catch { /* Storage can be unavailable in private browsing. */ }
+    return rotation;
+  }
+
+  function countCurrentSong() {
+    if (counted || index < 0) return;
+    const round = readRotation();
+    if (round.heard.length === tracks.length) round.heard = [];
+    const key = songIds[index];
+    if (!round.heard.includes(key)) round.heard.push(key);
+    round.last = key;
+    counted = true;
+    try { localStorage.setItem(rotationKey, JSON.stringify(round)); } catch {}
+  }
+
+  function cancelStartup() {
+    clearTimeout(loadTimer);
+    startPosition = null;
+  }
+
+  function watchStartup(timeout = 9500) {
+    cancelStartup();
+    const token = generation;
+    startPosition = Number(seek.value);
+    loadTimer = setTimeout(() => {
+      if (token !== generation || startPosition === null) return;
+      const backend = source === "idle" ? null : source;
+      unavailable(counted ? "Playback stalled" : "Audio didn't start", backend === "local" ? null : backend);
+    }, timeout);
+  }
+
+  function onBuffering() {
+    if (!playing) return;
+    playing = false;
+    pending = true;
+    if (startPosition === null) watchStartup(18000);
+    refreshStatus("Buffering…");
+  }
+
+  function onPlaying(position) {
+    if (playing) return;
+    if (startPosition === null) watchStartup();
+    if (Number.isFinite(position)) startPosition = position;
+    playing = true;
+    pending = true;
+    refreshStatus();
+  }
+
+  function reportPosition(position, duration) {
+    if (playing && startPosition !== null && position > startPosition + 0.05) {
+      cancelStartup();
+      pending = false;
+      countCurrentSong();
+      blockedUntil.delete(source);
+      id("audio-recovery").hidden = true;
+      refreshStatus();
+    }
+    timeline(position, duration, true);
+  }
+
+  function remainingSources() {
+    const track = tracks[index];
+    const sources = [];
+    if (track.localAudio || savedFiles.has(songIds[index])) sources.push("local");
+    const audioFirst = track.soundCloudTrack || (window.self !== window.top && track.backupSoundCloudTrack);
+    if (audioFirst) sources.push("soundcloud");
+    sources.push("youtube");
+    if (!audioFirst && track.backupSoundCloudTrack) sources.push("soundcloud");
+    const untried = sources.filter(name => !triedSources.has(name));
+    return [...untried.filter(name => !(blockedUntil.get(name) > Date.now())),
+      ...untried.filter(name => blockedUntil.get(name) > Date.now())];
+  }
+
+  function timeline(position = 0, duration = knownDuration, enabled = false) {
+    if (Number.isFinite(duration) && duration > 0) knownDuration = duration;
+    if (scrubbing) return;
+    seek.max = knownDuration;
+    seek.value = Math.min(knownDuration, position || 0);
+    seek.disabled = !enabled;
+    seek.style.setProperty("--fill", Number(seek.value) / knownDuration * 100 + "%");
+    seek.setAttribute("aria-valuetext", time(seek.value) + " of " + time(knownDuration));
+    id("elapsed").textContent = time(seek.value);
+    id("duration").textContent = time(knownDuration);
+  }
+  function showTrack() {
+    const track = tracks[index];
+    id("current-title").textContent = track.title;
+    id("current-artist").textContent = track.artist;
+    id("current-art").src = track.artwork;
+    knownDuration = track.duration;
+    timeline();
+    if ("mediaSession" in navigator && "MediaMetadata" in window) {
+      navigator.mediaSession.metadata = new MediaMetadata({title:track.title,artist:track.artist,album:track.album,artwork:[{src:track.artwork,sizes:"400x400",type:"image/jpeg"}]});
+    }
+    refreshStatus();
+  }
+  function displayMedia(kind) {
+    mediaStage.hidden = !kind;
+    id("youtube-frame").hidden = kind !== "youtube";
+    const recording = id("recording-player");
+    recording.hidden = kind !== "soundcloud";
+  }
+  function stop() {
+    generation++;
+    cancelStartup();
+    source = "idle";
+    playing = pending = false;
+    scrubbing = false;
+    audio.pause();
+    if (audio.hasAttribute("src")) { audio.removeAttribute("src"); audio.load(); }
+    if (localURL) { URL.revokeObjectURL(localURL); localURL = null; }
+    if (player) {
+      const discarded = player;
+      player = null;
+      ready = false;
+      discarded.destroy();
+      const mount = document.createElement("div");
+      mount.id = "youtube-player";
+      id("youtube-frame").replaceChildren(mount);
+    }
+    if (widget) {
+      for (const event of Object.values(SC.Widget.Events)) widget.unbind(event);
+      widget = null;
+    }
+    widgetReady = false;
+    id("recording-player").replaceChildren();
+    displayMedia();
+  }
+  function unavailable(message = "Track unavailable", backend = null) {
+    const advance = playing || pending;
+    if (backend) blockedUntil.set(backend, Date.now() + 45000);
+    stop();
+    if (advance && remainingSources().length) { play(); return; }
+    timeline();
+    showRecovery(message + ". Press Play to retry or skip this song.");
+  }
+
+  function showRecovery(message) {
+    refreshStatus(message);
+    id("audio-recovery").hidden = window.top === window.self;
+  }
+
+  function select(next) {
+    if (index < 0) {
+      document.body.classList.add("tuned-in");
+      for (const node of document.querySelectorAll(".track-now,.progress,.volume-controls,#next")) node.hidden = false;
+    }
+    stop();
+    index = next;
+    counted = false;
+    triedSources.clear();
+    id("audio-recovery").hidden = true;
+    showTrack();
+    play();
+  }
+
+  function nextTrack() {
+    const round = readRotation();
+    const newRound = round.heard.length === tracks.length;
+    let choices = allSongs.filter(i => newRound || !round.heard.includes(songIds[i]));
+    if (!choices.length) return false;
+    const last = index < 0 ? round.last : songIds[index];
+    if (choices.length > 1) choices = choices.filter(i => songIds[i] !== last);
+    const next = choices[Math.floor(Math.random() * choices.length)];
+    select(next);
+    return true;
+  }
+
+  function skipSong() {
+    // A deliberate skip passes on this song even if it is still buffering.
+    countCurrentSong();
+    nextTrack();
+  }
+
   function setVolume(value) {
-    const amount = Number(value);
-    volumeSlider.value = amount;
-    volumeSlider.style.setProperty("--fill", amount + "%");
+    const amount = Math.max(0, Math.min(100, Number(value)));
+    volume.value = amount;
+    volume.style.setProperty("--fill", amount + "%");
     audio.volume = amount / 100;
-    if (playerReady) {
+    if (widgetReady) widget.setVolume(amount);
+    if (ready) {
       player.setVolume(amount);
-      if (amount) player.unMute();
-      else player.mute();
+      if (amount) player.unMute(); else player.mute();
     }
     if (amount) lastVolume = amount;
-    useIcon(byId("mute"), amount ? "volume" : "muted");
-    label(byId("mute"), amount ? "Mute" : "Unmute");
-    try { localStorage.setItem("himalayas-volume", String(amount)); } catch { /* Storage is optional. */ }
+    id("mute").setAttribute("aria-pressed", String(amount === 0));
+    nameButton(id("mute"), amount ? "Mute" : "Unmute");
+    setIcon(id("mute"), amount ? "volume" : "muted");
+    try { localStorage.setItem("himalayas-volume", String(amount)); } catch {}
   }
-  volumeSlider.addEventListener("input", () => setVolume(volumeSlider.value));
-  byId("mute").addEventListener("click", () => setVolume(Number(volumeSlider.value) ? 0 : lastVolume));
 
-  function setSourcePanel(kind, message) {
-    sourcePanel.hidden = false;
-    videoFrame.hidden = kind !== "youtube";
-    byId("source-label").textContent = kind === "youtube" ? "Official music video" : "Apple Music preview";
-    sourceStatus.textContent = message;
-    byId("change-source").textContent = kind === "youtube" ? "Play Apple Music preview" : "Try full track";
-    byId("apple-link").hidden = kind === "youtube";
-    byId("full-audio").hidden = kind === "youtube" || !tracks[index].fullAudioEmbed;
-  }
-  function clearTimer() {
-    window.clearTimeout(loadTimer);
-    loadTimer = 0;
-  }
-  function beginPreview(message) {
-    clearTimer();
-    source = "preview";
-    if (playerReady) player.stopVideo();
-    setSourcePanel("preview", message || "Listening to the official Apple Music sample.");
-    audio.src = tracks[index].preview;
-    duration = tracks[index].duration;
-    timeline();
-    if (wantsPlay) playPreview();
-    else updatePlayback(false);
-  }
-  function playPreview() {
-    const version = selection;
-    const promise = audio.play();
-    if (promise) promise.catch((error) => {
-      if (version !== selection || source !== "preview" || error.name === "AbortError") return;
-      wantsPlay = false;
-      updatePlayback(false);
-      sourceStatus.textContent = error.name === "NotAllowedError" ? "Press play to start the preview." : "This preview could not load. Open the track in Apple Music or YouTube.";
-    });
-  }
-  function prepareYouTube() {
+  function loadAPI() {
     if (window.YT?.Player) return Promise.resolve();
-    if (youtubeRequest) return youtubeRequest;
-    youtubeRequest = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://www.youtube.com/iframe_api";
-      window.onYouTubeIframeAPIReady = resolve;
-      script.onerror = () => { youtubeRequest = null; script.remove(); reject(new Error("YouTube unavailable")); };
-      document.head.append(script);
-    });
-    return youtubeRequest;
-  }
-  function onYouTubeState(event) {
-    if (source !== "youtube" || !playerReady) return;
-    const currentVideo = player.getVideoData()?.video_id;
-    if (currentVideo && currentVideo !== tracks[index].youtubeId) return;
-    if (event.data === YT.PlayerState.PLAYING) {
-      clearTimer();
-      wantsPlay = true;
-      updatePlayback(true);
-      sourceStatus.textContent = tracks[index].title + " · " + tracks[index].artist;
-    } else if (event.data === YT.PlayerState.PAUSED) {
-      clearTimer();
-      wantsPlay = false;
-      updatePlayback(false);
-    } else if (event.data === YT.PlayerState.ENDED) {
-      nextTrack(true);
+    if (!youtubeAPI) {
+      youtubeAPI = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        const timeout = setTimeout(fail, 8000);
+        function fail() {
+          clearTimeout(timeout);
+          script.remove(); youtubeAPI = null; reject(new Error("Connection failed"));
+        }
+        window.onYouTubeIframeAPIReady = () => { clearTimeout(timeout); resolve(); };
+        script.onerror = fail;
+        document.head.append(script);
+      });
     }
+    return youtubeAPI;
   }
-  function loadSelectedVideo() {
-    if (source !== "youtube") return;
-    const id = tracks[index].youtubeId;
-    if (wantsPlay) player.loadVideoById(id);
-    else player.cueVideoById(id);
+  function relevantVideo() {
+    const actual = ready && player.getVideoData()?.video_id;
+    return source === "youtube" && (!actual || actual === tracks[index].youtubeId);
   }
-  async function beginFullTrack() {
-    const version = selection;
+  async function youtube(token) {
     source = "youtube";
-    audio.pause();
-    setSourcePanel("youtube", "Connecting to YouTube…");
-    updatePlayback(false);
-    clearTimer();
-    loadTimer = window.setTimeout(() => {
-      if (version === selection && source === "youtube" && wantsPlay && !isPlaying) {
-        beginPreview("The full player is unavailable here. Playing the official preview.");
-      }
-    }, 12000);
     try {
-      await prepareYouTube();
-      if (version !== selection || source !== "youtube") return;
-      if (playerReady) { loadSelectedVideo(); return; }
+      await loadAPI();
+      if (generation !== token || source !== "youtube") return;
+      displayMedia("youtube");
       if (player) return;
       player = new YT.Player("youtube-player", {
         width:"360", height:"203", videoId:tracks[index].youtubeId,
-        playerVars:{playsinline:1, rel:0, origin:location.origin, autoplay:0},
+        playerVars:{playsinline:1,rel:0,origin:location.origin,autoplay:0},
         events:{
-          onReady:() => {
-            playerReady = true;
-            setVolume(volumeSlider.value);
-            loadSelectedVideo();
+          onReady:event => {
+            if (event.target !== player || token !== generation) return;
+            ready = true;
+            setVolume(volume.value);
+            if (pending) player.playVideo();
           },
-          onStateChange:onYouTubeState,
-          onAutoplayBlocked:() => {
-            if (source !== "youtube") return;
-            clearTimer();
-            wantsPlay = false;
-            updatePlayback(false);
-            sourceStatus.textContent = "Press play in the YouTube player to start the full track.";
+          onStateChange:event => {
+            if (event.target !== player || !relevantVideo()) return;
+            if (event.data === YT.PlayerState.PLAYING) {
+              onPlaying(player.getCurrentTime());
+            } else if (event.data === YT.PlayerState.BUFFERING) {
+              onBuffering();
+            } else if (event.data === YT.PlayerState.PAUSED && (playing || (pending && counted))) {
+              cancelStartup(); pending = playing = false; refreshStatus();
+            } else if (event.data === YT.PlayerState.ENDED && counted) nextTrack();
           },
-          onError:() => {
-            if (source === "youtube") beginPreview("The full track is unavailable in this player. Switching to the official preview.");
+          onAutoplayBlocked:event => {
+            if (event.target !== player || !relevantVideo() || !pending) return;
+            gestureBlocked("Press Play in the video player");
+          },
+          onError:event => {
+            if (event.target === player && relevantVideo()) unavailable("Video unavailable", event.data === 153 ? "youtube" : null);
           }
         }
       });
-    } catch {
-      if (version === selection && source === "youtube") beginPreview("YouTube could not connect. Switching to the official preview.");
-    }
+    } catch { if (generation === token && source === "youtube") unavailable("YouTube couldn't connect", "youtube"); }
   }
-  function selectTrack(next, remember = true) {
-    if (remember && index !== next) history.push(index);
-    playQueue = playQueue.filter((n) => n !== next);
-    index = next;
-    selection++;
-    wantsPlay = true;
-    scrubbing = false;
-    updateSelection();
-    updatePlayback(false);
-    if (preferPreviews) beginPreview();
-    else beginFullTrack();
+
+  function gestureBlocked(message) {
+    if (remainingSources().length) { unavailable(message, source); return; }
+    cancelStartup(); pending = playing = false;
+    showRecovery(message);
+    if (!mediaStage.hidden) mediaStage.scrollIntoView({block:"nearest"});
   }
-  function nextTrack(ended = false) {
-    if (ended && repeatOne) { selectTrack(index, false); return; }
-    if (shuffled) {
-      if (!playQueue.length) {
-        playQueue = tracks.map((_, i) => i).filter((i) => i !== index);
-        for (let i = playQueue.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [playQueue[i], playQueue[j]] = [playQueue[j], playQueue[i]];
+
+  function loadSoundCloudAPI() {
+    if (window.SC?.Widget) return Promise.resolve();
+    if (!soundCloudAPI) {
+      soundCloudAPI = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://w.soundcloud.com/player/api.js";
+        const timeout = setTimeout(fail, 8000);
+        function fail() {
+          clearTimeout(timeout);
+          script.remove(); soundCloudAPI = null; reject(new Error("SoundCloud unavailable"));
         }
-      }
-      selectTrack(playQueue.pop());
-    } else selectTrack((index + 1) % tracks.length);
+        script.onload = () => { clearTimeout(timeout); resolve(); };
+        script.onerror = fail;
+        document.head.append(script);
+      });
+    }
+    return soundCloudAPI;
   }
-  function previousTrack() {
-    const recent = history.pop();
-    selectTrack(recent ?? (index + tracks.length - 1) % tracks.length, false);
+
+  async function openSoundCloud(token) {
+    const track = tracks[index];
+    source = "soundcloud";
+    displayMedia(source);
+    const frame = document.createElement("iframe");
+    frame.title = track.title + " on SoundCloud";
+    frame.allow = "autoplay; encrypted-media";
+    frame.src = "https://w.soundcloud.com/player/?" + new URLSearchParams({
+      url: track.soundCloudTrack || track.backupSoundCloudTrack, auto_play: "false", show_comments: "false", color: "#a44429"
+    });
+    id("recording-player").replaceChildren(frame);
+    const current = () => token === generation && source === "soundcloud";
+    function fallback() {
+      if (!current()) return;
+      unavailable("SoundCloud couldn't play the song", "soundcloud");
+    }
+    try {
+      await loadSoundCloudAPI();
+      if (!current()) return;
+      widget = SC.Widget(frame);
+      const events = SC.Widget.Events;
+      widget.bind(events.ERROR, fallback);
+      widget.bind(events.READY, () => {
+        if (!current()) return;
+        widgetReady = true;
+        widget.setVolume(Number(volume.value));
+        widget.getDuration(ms => { if (current() && ms > 0) timeline(Number(seek.value), ms / 1000, true); });
+        if (pending) widget.play();
+      });
+      widget.bind(events.PLAY, () => {
+        if (!current()) return;
+        onPlaying();
+      });
+      widget.bind(events.PAUSE, () => {
+        if (!current() || (!playing && pending)) return;
+        cancelStartup();
+        pending = playing = false; refreshStatus("Paused");
+      });
+      widget.bind(events.PLAY_PROGRESS, event => {
+        if (current()) reportPosition(event.currentPosition / 1000, knownDuration);
+      });
+      widget.bind(events.FINISH, () => { if (current() && counted) nextTrack(); });
+    } catch { fallback(); }
+  }
+
+  async function play() {
+    if (index < 0) {
+      nextTrack();
+      return;
+    }
+    const token = generation;
+    pending = true;
+    watchStartup();
+    refreshStatus();
+    const track = tracks[index];
+    if (restoring && !track.localAudio) await restored;
+    if (token !== generation || !pending) return;
+    if (source === "idle") {
+      const nextSource = remainingSources()[0];
+      if (!nextSource) { unavailable("Audio couldn't connect"); return; }
+      triedSources.add(nextSource);
+      if (nextSource === "local") {
+        let file = track.localAudio ? null : savedFiles.get(songIds[index]);
+        if (track.localAudio && window.origin !== "null" && location.protocol !== "file:") {
+          // A blob stays seekable even on a local server without byte-range support.
+          try {
+            const response = await fetch(track.localAudio);
+            if (!response.ok) throw new Error("Recording unavailable");
+            file = await response.blob();
+          } catch {
+            file = savedFiles.get(songIds[index]);
+          }
+        }
+        if (token !== generation || !pending || source !== "idle") return;
+        source = "local";
+        localURL = file ? URL.createObjectURL(file) : null;
+        audio.src = localURL || track.localAudio;
+      } else if (nextSource === "soundcloud") { await openSoundCloud(token); return; }
+      else {
+        await youtube(token);
+        return;
+      }
+    }
+    if (source === "local") {
+      try { await audio.play(); }
+      catch (error) {
+        if (token !== generation || error.name === "AbortError") return;
+        if (error.name === "NotAllowedError") {
+          cancelStartup(); pending = playing = false;
+          showRecovery("Press Play to allow audio in this browser");
+        } else unavailable("Playback unavailable");
+      }
+    } else if (source === "youtube" && ready) {
+      player.playVideo();
+    } else if (source === "soundcloud" && widgetReady) widget.play();
   }
   function pause() {
-    wantsPlay = false;
-    clearTimer();
-    if (source === "youtube" && playerReady) player.pauseVideo();
-    if (source === "preview") audio.pause();
-    updatePlayback(false);
+    if (index < 0) return;
+    if (pending && !playing) {
+      stop();
+      refreshStatus("Paused");
+      return;
+    }
+    pending = playing = false;
+    cancelStartup();
+    if (source === "local") audio.pause();
+    if (source === "youtube" && ready) player.pauseVideo();
+    if (source === "soundcloud") {
+      if (widgetReady) widget.pause(); else stop();
+    }
+    refreshStatus("Paused");
   }
-  function play() {
-    wantsPlay = true;
-    updatePlayback(false);
-    if (source === "preview") playPreview();
-    else if (source === "youtube" && playerReady && player.getVideoData()?.video_id === tracks[index].youtubeId) player.playVideo();
-    else beginFullTrack();
+  function toggle() {
+    if (pending || playing) { pause(); return; }
+    if (source === "idle") triedSources.clear();
+    id("audio-recovery").hidden = true;
+    blockedUntil.clear();
+    play();
   }
-  function togglePlayback() { if (isPlaying || wantsPlay) pause(); else play(); }
-  const recording = byId("recording");
-  byId("full-audio").addEventListener("click", () => {
-    const track = tracks[index];
-    if (!track.fullAudioEmbed) return;
-    pause();
-    byId("recording-title").textContent = track.title + " · " + track.artist;
-    const frame = document.createElement("iframe");
-    frame.title = track.title + " full recording on Audiomack";
-    frame.src = track.fullAudioEmbed;
-    frame.allow = "autoplay; encrypted-media";
-    byId("recording-player").replaceChildren(frame);
-    recording.showModal();
-  });
-  function closeRecording() {
-    byId("recording-player").replaceChildren();
-    recording.close();
-  }
-  byId("close-recording").addEventListener("click", closeRecording);
-  recording.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeRecording();
-  });
-  playButton.addEventListener("click", togglePlayback);
-  startButton.addEventListener("click", togglePlayback);
-  byId("next").addEventListener("click", () => nextTrack());
-  byId("previous").addEventListener("click", previousTrack);
-  byId("shuffle").addEventListener("click", (event) => {
-    shuffled = !shuffled;
-    playQueue = [];
-    event.currentTarget.setAttribute("aria-pressed", String(shuffled));
-  });
-  byId("repeat").addEventListener("click", (event) => {
-    repeatOne = !repeatOne;
-    event.currentTarget.setAttribute("aria-pressed", String(repeatOne));
-  });
-  byId("change-source").addEventListener("click", () => {
-    selection++;
-    wantsPlay = true;
-    preferPreviews = source === "youtube";
-    if (preferPreviews) beginPreview();
-    else beginFullTrack();
-  });
+
+  id("play").addEventListener("click", toggle);
+  id("next").addEventListener("click", skipSong);
+  id("mute").addEventListener("click", () => setVolume(Number(volume.value) ? 0 : lastVolume));
+  volume.addEventListener("input", () => setVolume(volume.value));
   audio.addEventListener("playing", () => {
-    if (source === "preview") { wantsPlay = true; updatePlayback(true); }
+    if (source === "local") onPlaying(audio.currentTime);
+  });
+  audio.addEventListener("waiting", () => {
+    if (source === "local") onBuffering();
   });
   audio.addEventListener("pause", () => {
-    if (source === "preview" && !audio.ended && !wantsPlay) updatePlayback(false);
+    if (source === "local" && !audio.ended && (playing || (pending && counted))) { cancelStartup(); playing = pending = false; refreshStatus(); }
   });
-  audio.addEventListener("ended", () => { if (source === "preview") nextTrack(true); });
-  function previewTime() {
-    if (source === "preview" && Number.isFinite(audio.duration)) timeline(audio.currentTime, audio.duration, true);
+  audio.addEventListener("ended", () => { if (source === "local" && counted) nextTrack(); });
+  audio.addEventListener("error", () => { if (source === "local") unavailable(); });
+  function audioTime() {
+    if (source === "local" && Number.isFinite(audio.duration)) reportPosition(audio.currentTime, audio.duration);
   }
-  audio.addEventListener("timeupdate", previewTime);
-  audio.addEventListener("loadedmetadata", previewTime);
-  audio.addEventListener("error", () => {
-    if (source !== "preview") return;
-    wantsPlay = false;
-    updatePlayback(false);
-    sourceStatus.textContent = "This preview is unavailable. Open the full track below.";
-  });
-  window.setInterval(() => {
-    if (source === "youtube" && playerReady && player.getDuration() > 0) timeline(player.getCurrentTime(), player.getDuration(), true);
+  audio.addEventListener("loadedmetadata", audioTime);
+  audio.addEventListener("timeupdate", audioTime);
+  setInterval(() => {
+    if (source === "youtube" && relevantVideo() && ready && player.getDuration() > 0) reportPosition(player.getCurrentTime(), player.getDuration());
   }, 350);
-  slider.addEventListener("input", () => {
+  seek.addEventListener("input", () => {
     scrubbing = true;
-    byId("elapsed").textContent = time(slider.value);
-    slider.style.setProperty("--fill", (Number(slider.value) / duration * 100) + "%");
+    id("elapsed").textContent = time(seek.value);
+    seek.style.setProperty("--fill", (Number(seek.value) / knownDuration * 100) + "%");
   });
-  slider.addEventListener("change", () => {
-    const target = Number(slider.value);
-    if (source === "youtube" && playerReady) player.seekTo(target, true);
-    if (source === "preview" && Number.isFinite(audio.duration)) audio.currentTime = target;
+  seek.addEventListener("change", () => {
+    const dest = Number(seek.value);
+    if (startPosition !== null) startPosition = dest;
+    if (source === "local") audio.currentTime = dest;
+    else if (source === "soundcloud" && widgetReady) widget.seekTo(dest * 1000);
+    else if (source === "youtube" && ready) player.seekTo(dest, true);
     scrubbing = false;
-    timeline(target, duration, true);
+    timeline(dest, knownDuration, true);
   });
-  slider.addEventListener("pointercancel", () => { scrubbing = false; });
+  seek.addEventListener("pointercancel", () => { scrubbing = false; });
+
   if ("mediaSession" in navigator) {
-    for (const [action, handler] of Object.entries({play, pause, nexttrack:() => nextTrack(), previoustrack:previousTrack})) {
-      try { navigator.mediaSession.setActionHandler(action, handler); } catch { /* Unsupported system control. */ }
+    for (const [action, handler] of Object.entries({play:() => { if (!playing && !pending) toggle(); },pause,nexttrack:skipSong})) {
+      try { navigator.mediaSession.setActionHandler(action, handler); } catch {}
     }
   }
 
-  function updateMotion() {
-    const paused = film.paused;
-    byId("cinema").classList.toggle("scenery-paused", paused);
-    useIcon(byId("motion"), paused ? "play" : "pause");
-    label(byId("motion"), paused ? "Play scenery" : "Pause scenery");
-    byId("motion").setAttribute("aria-pressed", String(!paused));
+  function showFilm() {
+    id("motion").hidden = false;
+    setIcon(id("motion"), film.paused ? "play" : "pause");
+    nameButton(id("motion"), film.paused ? "Play scenery" : "Pause scenery");
   }
-  function startScenery() { film.play().catch(updateMotion); }
-  film.addEventListener("play", updateMotion);
-  film.addEventListener("pause", updateMotion);
-  byId("motion").addEventListener("click", () => film.paused ? startScenery() : film.pause());
-  motionPreference.addEventListener("change", (event) => { if (event.matches) film.pause(); else startScenery(); });
-  if (!motionPreference.matches) startScenery();
-  updateMotion();
+  film.addEventListener("loadedmetadata", showFilm);
+  film.addEventListener("play", () => { if (film.readyState >= 1) showFilm(); });
+  film.addEventListener("pause", () => { if (film.readyState >= 1) showFilm(); });
+  film.addEventListener("error", () => {
+    id("motion").hidden = true;
+    id("video-message").textContent = "The ride video couldn't load.";
+  });
+  id("motion").addEventListener("click", () => film.paused ? film.play().catch(() => {}) : film.pause());
+  if (film.readyState >= 1) showFilm();
 
-  const header = document.querySelector(".site-header");
   function focusMode(on) {
     document.body.classList.toggle("focusing", on);
-    header.inert = on;
-    byId("soundtrack").inert = on;
-    document.querySelector(".skip").inert = on;
-    if (on) {
-      lastActiveElement = document.activeElement;
-      document.querySelector(".focus-exit").focus({preventScroll:true});
-    } else lastActiveElement?.focus({preventScroll:true});
+    document.querySelector(".deck").inert = on;
+    const button = id("focus-open");
+    button.setAttribute("aria-pressed", String(on));
+    nameButton(button, on ? "Exit focus mode" : "Enter focus mode");
+    setIcon(button, on ? "close" : "expand");
   }
-  document.querySelector(".focus-open").addEventListener("click", () => focusMode(true));
-  document.querySelector(".focus-exit").addEventListener("click", () => focusMode(false));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !recording.open && document.body.classList.contains("focusing")) focusMode(false);
+  id("focus-open").addEventListener("click", () => focusMode(!document.body.classList.contains("focusing")));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && document.body.classList.contains("focusing")) focusMode(false);
   });
-  const navLinks = [...document.querySelectorAll(".main-nav a")];
-  function updateNav() {
-    const onList = byId("soundtrack").getBoundingClientRect().top < window.innerHeight * .45 ||
-      (window.scrollY > 20 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2);
-    navLinks.forEach((link, i) => {
-      const active = i === (onList ? 1 : 0);
-      link.classList.toggle("active", active);
-      if (active) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-  }
-  window.addEventListener("scroll", updateNav, {passive:true});
-  const totalMinutes = Math.round(tracks.reduce((sum, track) => sum + track.duration, 0) / 60);
-  byId("playlist-length").textContent = Math.floor(totalMinutes / 60) + " hr " + totalMinutes % 60 + " min";
-  byId("track-count").textContent = tracks.length + " songs";
-  setVolume(readVolume());
-  renderLibrary();
-  updateSelection();
-  updateNav();
+
+  let initialVolume = 75;
+  try {
+    const saved = localStorage.getItem("himalayas-volume");
+    if (saved !== null && Number.isFinite(Number(saved))) initialVolume = Number(saved);
+  } catch {}
+  setVolume(initialVolume);
 })();

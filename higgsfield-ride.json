@@ -1,0 +1,8 @@
+{
+  "model": "magi_2",
+  "duration": 6,
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "generate_audio": false,
+  "prompt": "One uninterrupted, photorealistic forward ride seen through my own eyes from the saddle of a motorcycle in the Indian Himalayas. Camera fixed at a seated rider’s eye level, looking straight ahead at an immense snow-capped Himalayan massif. Compose the snowy summit and vast white ridgelines as the unmistakable subject, centered and filling the upper two thirds of the frame. Deep focus preserves crisp sunlit snow, shadowed rock and atmospheric depth. In the lower third, a narrow paved road glides toward the peaks with gentle natural parallax; only a thin edge of the handlebars is visible at the very bottom. No other bikes, people, riders ahead, or vehicle exterior shots. Steady slow forward motion, slight natural suspension movement, a level horizon and constant direction. Match the initial road geometry, horizon and framing at the end for a smooth repeating 6-second loop. Clear morning light, documentary realism, no cuts, no text, no sound."
+}
