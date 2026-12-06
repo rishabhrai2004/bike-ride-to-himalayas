@@ -64,20 +64,26 @@ button:disabled { opacity: .38; cursor: default; }
 .corner-button:hover, #motion:hover { background: radial-gradient(circle at center, rgb(24 28 25 / 92%) 0 49%, transparent 52%); }
 #beat-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
-  mix-blend-mode: screen; opacity: 0; transition: opacity .45s ease;
+  opacity: 0; transition: opacity .55s ease;
 }
+body.beat-lights .ride { background: #05050a; }
+body.beat-lights #ride-video { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+body.beat-lights .scene-tools { display: none; }
 body.beat-lights #beat-canvas { opacity: 1; }
 body.beat-lights .beat-button {
-  color: hsl(var(--beat-hue, 185) 100% 76%);
-  box-shadow: 0 0 18px hsl(var(--beat-hue, 185) 95% 60% / calc(.35 + var(--beat-energy, 0) * .55));
+  color: hsl(var(--beat-hue, 195) 100% 78%);
+  box-shadow: 0 0 18px hsl(var(--beat-hue, 195) 95% 60% / calc(.38 + var(--beat-energy, 0) * .5));
 }
 body.beat-lights .play-disc {
-  box-shadow: 0 0 calc(10px + var(--beat-energy, 0) * 24px) hsl(var(--beat-hue, 36) 95% 65% / calc(.28 + var(--beat-energy, 0) * .6));
+  box-shadow: 0 0 calc(12px + var(--beat-energy, 0) * 28px) hsl(var(--beat-hue, 195) 95% 66% / calc(.3 + var(--beat-energy, 0) * .58));
+}
+body.beat-lights .ride::before {
+  background: linear-gradient(to top, rgb(5 5 10 / 78%), rgb(5 5 10 / 16%) 28%, transparent 52%);
 }
 body.beat-lights .ride::after {
   opacity: 1;
   height: 100%;
-  background: radial-gradient(circle at 50% 44%, transparent 38%, hsl(var(--beat-hue2, 290) 90% 52% / calc(.06 + var(--beat-energy, 0) * .18)) 100%);
+  background: radial-gradient(circle at 50% 48%, transparent 45%, hsl(var(--beat-hue2, 275) 85% 42% / calc(.05 + var(--beat-energy, 0) * .16)) 100%);
 }
 .scene-tools { right: var(--edge); bottom: var(--base); display: flex; align-items: center; gap: 7px; }
 #motion .icon { width: 13px; height: 13px; }

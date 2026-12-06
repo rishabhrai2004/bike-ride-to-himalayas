@@ -782,6 +782,7 @@
 
   window.RIDE_BRIDGE = {
     audio,
+    film,
     getState: () => ({
       index,
       track: index >= 0 ? tracks[index] : null,

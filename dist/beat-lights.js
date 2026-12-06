@@ -5,7 +5,6 @@
   const button = document.getElementById("beat-open");
   if (!canvas || !button) return;
 
-  const ctx = canvas.getContext("2d", { alpha: true });
   const bridge = () => window.RIDE_BRIDGE;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -14,44 +13,279 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let videoWasPlaying = false;
 
-  // Web Audio API (connected lazily on user toggle so normal mode is 100% untouched)
+  // WebGL state (created lazily on first toggle so normal mode uses 0 GPU/CPU)
+  let gl = null;
+  let program = null;
+  let uniforms = null;
+  let glFailed = false;
+
+  // Web Audio API (connected lazily on toggle for local tracks)
   let audioCtx = null;
   let analyser = null;
   let freqData = null;
   let mediaSourceConnected = false;
 
-  // Beat & flow state
+  // Audio-reactive smoothed state
   let smoothBass = 0;
   let smoothMid = 0;
   let smoothTreble = 0;
-  let avgBass = 0.15;
-  let lastBeatTime = 0;
-  let hueBase = 190;
-  let flowPhase = 0;
+  let avgBass = 0.16;
+  let beatPulse = 0;
+  let beatWavePhase = 1.0;
+  let lastBeatAt = 0;
+  let flowTime = 0;
 
-  const shockwaves = [];
-  const streaks = Array.from({ length: 88 }, (_, i) => makeStreak(i, true));
+  // Luxury palettes (RGB 0..1) inspired by Apple Music Fluid Mesh & Stripe WebGL
+  const PALETTES = {
+    "Road Trip": [
+      [0.02, 0.03, 0.08], // Deep Midnight
+      [0.04, 0.56, 0.90], // Glacier Cyan
+      [0.08, 0.72, 0.65], // Alpine Teal
+      [0.95, 0.58, 0.14]  // Sunrise Amber
+    ],
+    "Vibe": [
+      [0.03, 0.02, 0.08], // Obsidian Plum
+      [0.32, 0.24, 0.88], // Deep Indigo
+      [0.72, 0.18, 0.78], // Velvet Orchid
+      [0.95, 0.42, 0.56]  // Dusk Rose
+    ],
+    "Energy": [
+      [0.03, 0.02, 0.06], // Carbon Obsidian
+      [0.48, 0.16, 0.92], // Electric Violet
+      [0.92, 0.20, 0.56], // Hyper Magenta
+      [0.98, 0.54, 0.18]  // Molten Gold
+    ]
+  };
 
-  function makeStreak(seed, randomProgress = false) {
-    const angle = (seed / 88) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-    return {
-      angle,
-      progress: randomProgress ? Math.random() : 0.02 + Math.random() * 0.06,
-      speed: 0.28 + Math.random() * 0.55,
-      size: 1.3 + Math.random() * 2.6,
-      hueOffset: Math.random() * 140,
-      curve: (Math.random() - 0.5) * 0.45
-    };
+  let curPalette = PALETTES["Road Trip"].map(c => [...c]);
+
+  const VERT_SRC = `
+    attribute vec2 a_pos;
+    varying vec2 v_uv;
+    void main() {
+      v_uv = a_pos * 0.5 + 0.5;
+      gl_Position = vec4(a_pos, 0.0, 1.0);
+    }
+  `;
+
+  const FRAG_SRC = `
+    precision highp float;
+    varying vec2 v_uv;
+
+    uniform vec2 u_res;
+    uniform float u_time;
+    uniform float u_flow;
+    uniform float u_bass;
+    uniform float u_mid;
+    uniform float u_treble;
+    uniform float u_beat;
+    uniform float u_wave;
+    uniform vec3 u_c0;
+    uniform vec3 u_c1;
+    uniform vec3 u_c2;
+    uniform vec3 u_c3;
+
+    vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+    vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+    float snoise(vec2 v) {
+      const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+      vec2 i = floor(v + dot(v, C.yy));
+      vec2 x0 = v - i + dot(i, C.xx);
+      vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+      vec4 x12 = x0.xyxy + C.xxzz;
+      x12.xy -= i1;
+      i = mod289(i);
+      vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+      vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+      m = m * m;
+      m = m * m;
+      vec3 x = 2.0 * fract(p * C.www) - 1.0;
+      vec3 h = abs(x) - 0.5;
+      vec3 ox = floor(x + 0.5);
+      vec3 a0 = x - ox;
+      m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+      vec3 g;
+      g.x = a0.x * x0.x + h.x * x0.y;
+      g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+      return 130.0 * dot(m, g);
+    }
+
+    float fbm(vec2 p) {
+      float f = 0.0;
+      float amp = 0.52;
+      mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+      for (int i = 0; i < 4; i++) {
+        f += amp * snoise(p);
+        p = rot * p * 2.02;
+        amp *= 0.5;
+      }
+      return f;
+    }
+
+    float hash12(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+
+    void main() {
+      vec2 uv = v_uv;
+      float aspect = u_res.x / max(1.0, u_res.y);
+      vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
+
+      // 1. Apple Music / Stripe-style Domain-Warped Fluid Mesh
+      float t = u_flow * 0.22;
+      vec2 q = vec2(
+        fbm(p * 1.15 + vec2(t * 0.42, -t * 0.28)),
+        fbm(p * 1.15 + vec2(-t * 0.31, t * 0.36) + vec2(3.1, 1.7))
+      );
+      vec2 r = vec2(
+        fbm(p * 1.35 + q * (1.25 + u_bass * 0.65) + vec2(t * 0.18, 1.9)),
+        fbm(p * 1.35 + q * (1.25 + u_mid * 0.55) + vec2(5.2, -t * 0.22))
+      );
+      float f = fbm(p * 1.1 + r * (1.15 + u_beat * 0.45));
+
+      // Moving fluid color orbs
+      vec2 cPos1 = vec2(cos(t * 0.85) * 0.48, sin(t * 0.65) * 0.28);
+      vec2 cPos2 = vec2(sin(t * 0.62 + 2.1) * 0.54, cos(t * 0.74 + 1.1) * 0.30);
+      vec2 cPos3 = vec2(cos(t * 0.52 + 4.2) * 0.40, sin(t * 0.90 + 3.0) * 0.24);
+
+      vec2 wp = p + r * (0.28 + u_bass * 0.14);
+      float w1 = exp(-length(wp - cPos1) * (1.65 - u_bass * 0.35));
+      float w2 = exp(-length(wp - cPos2) * (1.75 - u_mid * 0.30));
+      float w3 = exp(-length(wp - cPos3) * (1.90 - u_treble * 0.30));
+
+      vec3 mesh = u_c0;
+      mesh = mix(mesh, u_c1, clamp(w1 * 0.92 + smoothstep(-0.3, 0.7, f) * 0.35, 0.0, 1.0));
+      mesh = mix(mesh, u_c2, clamp(w2 * 0.85 + smoothstep(0.0, 0.8, length(q)) * 0.28, 0.0, 1.0));
+      mesh = mix(mesh, u_c3, clamp(w3 * (0.55 + u_beat * 0.40) + smoothstep(0.25, 0.95, f) * 0.25, 0.0, 1.0));
+
+      // Specular liquid glass folds along noise ridges
+      float fold = pow(clamp(1.0 - abs(f * 1.6 - 0.15), 0.0, 1.0), 4.0);
+      mesh += mix(u_c1, u_c3, 0.5) * fold * (0.14 + u_treble * 0.26 + u_beat * 0.18);
+
+      // 2. Himalayan Sonic Horizon Waves (5 luminous optical-bloom silk ridges)
+      float horizon = 0.0;
+      vec3 waveColor = vec3(0.0);
+      for (int i = 0; i < 5; i++) {
+        float fi = float(i);
+        float layerScale = 1.0 - fi * 0.14;
+        float speed = u_flow * (0.75 + fi * 0.16);
+        float ridgeNoise = snoise(vec2(p.x * (1.4 + fi * 0.45) + speed * 0.35, fi * 2.3 + u_time * 0.08));
+        float harmonic = sin(p.x * (2.6 + fi * 1.1) - speed * 1.3 + fi) * (0.045 + u_bass * 0.095);
+        float fineRipple = sin(p.x * (7.5 + fi * 2.5) + speed * 2.2) * (0.008 + u_treble * 0.032);
+        float envelope = exp(-p.x * p.x * (0.55 + fi * 0.12));
+        float yWave = (0.03 * (fi - 2.0) * 0.55) + (harmonic + ridgeNoise * (0.045 + u_mid * 0.065) + fineRipple) * envelope;
+
+        float dist = abs(p.y - yWave);
+        float core = (0.0014 + u_bass * 0.0014) / (dist + 0.0016);
+        float halo = (0.008 + u_mid * 0.008) / (dist * dist * 24.0 + 0.015);
+        float intensity = (core * 0.42 + halo * 0.18) * layerScale * envelope;
+
+        vec3 wCol = mix(u_c1, u_c2, fi / 4.0);
+        wCol = mix(wCol, u_c3, 0.28 + 0.25 * sin(fi + u_time * 0.5));
+        waveColor += wCol * intensity;
+        horizon += intensity;
+      }
+
+      // Subtle alpine lake reflection shimmer below horizon
+      if (p.y < 0.0) {
+        float reflMask = exp(p.y * 5.5) * 0.35;
+        float shimmer = 0.75 + 0.25 * snoise(vec2(p.x * 8.0, p.y * 28.0 - u_flow * 2.2));
+        waveColor += mix(u_c1, u_c2, 0.5) * reflMask * shimmer * (0.08 + u_bass * 0.18);
+      }
+
+      // 3. Beat Shockwave Glass Refraction Ring
+      float distCenter = length(p * vec2(0.85, 1.15));
+      float waveRadius = u_wave * 1.25;
+      float ringDist = abs(distCenter - waveRadius);
+      float ringGlow = exp(-ringDist * 18.0) * (1.0 - smoothstep(0.35, 1.0, u_wave)) * (0.28 + u_beat * 0.35);
+      vec3 ringCol = mix(u_c2, u_c3, 0.6) * ringGlow;
+
+      // 4. Composite, soft vignette & anti-banding film grain
+      vec3 col = mesh * (0.52 + u_bass * 0.22) + waveColor * 0.65 + ringCol;
+      float vignette = smoothstep(1.25, 0.22, length(p * vec2(0.75, 1.0)));
+      col *= 0.42 + 0.68 * vignette;
+
+      // Tone map softly so highlights stay silky instead of clipping harsh white
+      col = col / (1.0 + col * 0.42);
+      col += (hash12(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * (2.2 / 255.0);
+
+      gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+    }
+  `;
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      gl.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  function initWebGL() {
+    if (gl || glFailed) return Boolean(gl);
+    try {
+      gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" }) ||
+           canvas.getContext("experimental-webgl", { alpha: false, antialias: false });
+      if (!gl) { glFailed = true; return false; }
+
+      const vs = compileShader(gl.VERTEX_SHADER, VERT_SRC);
+      const fs = compileShader(gl.FRAGMENT_SHADER, FRAG_SRC);
+      if (!vs || !fs) { glFailed = true; gl = null; return false; }
+
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        glFailed = true; gl = null; return false;
+      }
+
+      gl.useProgram(program);
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(program, "a_pos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      uniforms = {
+        res: gl.getUniformLocation(program, "u_res"),
+        time: gl.getUniformLocation(program, "u_time"),
+        flow: gl.getUniformLocation(program, "u_flow"),
+        bass: gl.getUniformLocation(program, "u_bass"),
+        mid: gl.getUniformLocation(program, "u_mid"),
+        treble: gl.getUniformLocation(program, "u_treble"),
+        beat: gl.getUniformLocation(program, "u_beat"),
+        wave: gl.getUniformLocation(program, "u_wave"),
+        c0: gl.getUniformLocation(program, "u_c0"),
+        c1: gl.getUniformLocation(program, "u_c1"),
+        c2: gl.getUniformLocation(program, "u_c2"),
+        c3: gl.getUniformLocation(program, "u_c3")
+      };
+      return true;
+    } catch {
+      glFailed = true;
+      gl = null;
+      return false;
+    }
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = canvas.clientWidth || window.innerWidth;
     height = canvas.clientHeight || window.innerHeight;
     canvas.width = Math.max(1, Math.floor(width * dpr));
     canvas.height = Math.max(1, Math.floor(height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
   function ensureAudioAnalyser() {
@@ -72,9 +306,7 @@
         freqData = new Uint8Array(analyser.frequencyBinCount);
         mediaSourceConnected = true;
       }
-    } catch {
-      // Fallback to synced beat synthesis if Web Audio cannot attach.
-    }
+    } catch {}
   }
 
   function hashTrack(str) {
@@ -93,201 +325,51 @@
     return sum / Math.max(1, (clampedEnd - start) * 255);
   }
 
-  function sampleEnergy(now) {
+  function sampleAudio(now) {
     const state = bridge()?.getState() || { playing: false, source: "idle", track: null, position: 0, positionAt: now };
 
     if (state.source === "local" && analyser && freqData && state.playing) {
       if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
       analyser.getByteFrequencyData(freqData);
-      const bass = bandAverage(freqData, 1, 9);
-      const mid = bandAverage(freqData, 9, 44);
-      const treble = bandAverage(freqData, 44, 150);
+      const bass = bandAverage(freqData, 1, 8);
+      const mid = bandAverage(freqData, 8, 42);
+      const treble = bandAverage(freqData, 42, 140);
       if (bass + mid + treble > 0.015) {
-        return { bass: Math.min(1, bass * 1.35), mid: Math.min(1, mid * 1.45), treble: Math.min(1, treble * 1.65), active: true };
+        return {
+          bass: Math.min(1, bass * 1.4),
+          mid: Math.min(1, mid * 1.5),
+          treble: Math.min(1, treble * 1.7),
+          genre: state.track?.genre || "Road Trip",
+          playing: true
+        };
       }
     }
 
     if (!state.playing) {
-      const idle = 0.08 + 0.04 * Math.sin(now * 0.0014);
-      return { bass: idle, mid: idle * 1.1, treble: idle * 0.7, active: false };
+      const rest = 0.1 + 0.04 * Math.sin(now * 0.0012);
+      return { bass: rest, mid: rest, treble: rest * 0.6, genre: state.track?.genre || "Road Trip", playing: false };
     }
 
-    // Synced beat & phrase flow for YouTube / SoundCloud / buffered streams
     const songTime = Math.max(0, state.position + (now - state.positionAt) / 1000);
     const genre = state.track?.genre || "Road Trip";
     const seed = hashTrack(state.track?.title || "Himalayas");
-    const baseBpm = genre === "Energy" ? 124 + (seed % 11) : genre === "Vibe" ? 84 + (seed % 12) : 108 + (seed % 12);
-    const beatPos = (songTime * baseBpm) / 60;
+    const bpm = genre === "Energy" ? 124 + (seed % 10) : genre === "Vibe" ? 84 + (seed % 10) : 108 + (seed % 10);
+    const beatPos = (songTime * bpm) / 60;
     const beatFrac = beatPos % 1;
     const barFrac = (beatPos / 4) % 1;
 
-    // Kick on every beat, brighter accent on offbeats/backbeats, phrase swell across 8 bars
-    const kick = Math.pow(Math.max(0, 1 - beatFrac * 2.8), 2.1);
-    const snare = Math.pow(Math.max(0, 1 - ((beatFrac + 0.5) % 1) * 3.4), 2.4) * 0.55;
-    const phrase = 0.62 + 0.38 * Math.sin(songTime * 0.34 + (seed % 7));
-    const dropBoost = genre === "Energy" ? 1.12 : genre === "Road Trip" ? 1.0 : 0.85;
+    const kick = Math.pow(Math.max(0, 1 - beatFrac * 2.9), 2.2);
+    const snare = Math.pow(Math.max(0, 1 - ((beatFrac + 0.5) % 1) * 3.5), 2.4) * 0.55;
+    const phrase = 0.62 + 0.38 * Math.sin(songTime * 0.32 + (seed % 7));
+    const gain = genre === "Energy" ? 1.12 : genre === "Road Trip" ? 1.0 : 0.86;
 
     return {
-      bass: Math.min(1, (0.18 + kick * 0.78 * phrase) * dropBoost),
-      mid: Math.min(1, (0.24 + (0.5 + 0.5 * Math.sin(barFrac * Math.PI * 2)) * 0.45 + snare * 0.45) * phrase),
-      treble: Math.min(1, 0.16 + snare * 0.65 + (0.5 + 0.5 * Math.cos(beatPos * Math.PI * 2)) * 0.32 * phrase),
-      active: true
+      bass: Math.min(1, (0.16 + kick * 0.78 * phrase) * gain),
+      mid: Math.min(1, (0.22 + (0.5 + 0.5 * Math.sin(barFrac * Math.PI * 2)) * 0.45 + snare * 0.4) * phrase),
+      treble: Math.min(1, 0.15 + snare * 0.6 + (0.5 + 0.5 * Math.cos(beatPos * Math.PI * 2)) * 0.3 * phrase),
+      genre,
+      playing: true
     };
-  }
-
-  function spawnShockwave(hue, power) {
-    if (shockwaves.length > 7) shockwaves.shift();
-    shockwaves.push({
-      radius: 10,
-      alpha: 0.55 + power * 0.42,
-      hue,
-      lineWidth: 2.2 + power * 5.5,
-      speed: 320 + power * 420
-    });
-  }
-
-  function drawAurora(cx, cy, t, bass, mid, treble) {
-    const ribbons = 4;
-    for (let r = 0; r < ribbons; r++) {
-      const yBase = height * (0.16 + r * 0.085);
-      const amp = (18 + r * 9) * (0.65 + mid * 1.45);
-      const ribbonHue = (hueBase + r * 54 + Math.sin(t * 0.4 + r) * 28) % 360;
-      const alpha = (0.16 + mid * 0.24 + bass * 0.14) * (1 - r * 0.12);
-
-      const grad = ctx.createLinearGradient(0, yBase - amp * 2.2, 0, yBase + amp * 1.4);
-      grad.addColorStop(0, `hsla(${ribbonHue}, 95%, 65%, 0)`);
-      grad.addColorStop(0.45, `hsla(${ribbonHue}, 96%, 62%, ${alpha})`);
-      grad.addColorStop(0.75, `hsla(${(ribbonHue + 48) % 360}, 95%, 58%, ${alpha * 0.65})`);
-      grad.addColorStop(1, `hsla(${(ribbonHue + 80) % 360}, 90%, 50%, 0)`);
-
-      ctx.beginPath();
-      const steps = 28;
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        const x = u * width;
-        const wave =
-          Math.sin(u * 5.2 + flowPhase * (0.9 + r * 0.15) + r * 1.4) * amp +
-          Math.cos(u * 9.5 - flowPhase * 0.65 + r) * (amp * 0.42 * (0.5 + treble));
-        const y = yBase + wave;
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.lineTo(width, yBase - amp * 2.8 - bass * 55);
-      ctx.lineTo(0, yBase - amp * 2.8 - bass * 55);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Glowing crest line along each aurora ribbon
-      ctx.beginPath();
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        const x = u * width;
-        const wave =
-          Math.sin(u * 5.2 + flowPhase * (0.9 + r * 0.15) + r * 1.4) * amp +
-          Math.cos(u * 9.5 - flowPhase * 0.65 + r) * (amp * 0.42 * (0.5 + treble));
-        const y = yBase + wave;
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.strokeStyle = `hsla(${(ribbonHue + 20) % 360}, 100%, 74%, ${0.22 + bass * 0.45})`;
-      ctx.lineWidth = 1.6 + bass * 2.6;
-      ctx.stroke();
-    }
-  }
-
-  function drawBeamsAndHalo(cx, cy, t, bass, mid, treble) {
-    const maxR = Math.max(width, height) * 0.65;
-    const haloR = maxR * (0.28 + bass * 0.24);
-    const halo = ctx.createRadialGradient(cx, cy, 4, cx, cy, haloR);
-    halo.addColorStop(0, `hsla(${hueBase}, 100%, 76%, ${0.26 + bass * 0.42})`);
-    halo.addColorStop(0.35, `hsla(${(hueBase + 62) % 360}, 95%, 60%, ${0.14 + mid * 0.24})`);
-    halo.addColorStop(1, "hsla(0, 0%, 0%, 0)");
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Sweeping laser fans rising from behind the Himalayan horizon
-    const beamCount = 7;
-    for (let i = 0; i < beamCount; i++) {
-      const spread = -Math.PI * 0.88 + (i / (beamCount - 1)) * Math.PI * 0.76;
-      const sway = Math.sin(flowPhase * 0.55 + i * 1.1) * 0.14;
-      const angle = spread + sway;
-      const len = maxR * (0.62 + bass * 0.34 + (i % 2) * treble * 0.18);
-      const beamWidth = 0.045 + mid * 0.055;
-      const bHue = (hueBase + i * 42) % 360;
-
-      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, len);
-      grad.addColorStop(0, `hsla(${bHue}, 100%, 72%, ${0.14 + bass * 0.22})`);
-      grad.addColorStop(1, `hsla(${bHue}, 100%, 55%, 0)`);
-
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.arc(cx, cy, len, angle - beamWidth, angle + beamWidth);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-    }
-  }
-
-  function drawShockwaves(dt, cx, cy) {
-    const maxDist = Math.hypot(width, height) * 0.72;
-    for (let i = shockwaves.length - 1; i >= 0; i--) {
-      const sw = shockwaves[i];
-      sw.radius += sw.speed * dt;
-      sw.alpha *= Math.pow(0.28, dt);
-      if (sw.radius > maxDist || sw.alpha < 0.015) {
-        shockwaves.splice(i, 1);
-        continue;
-      }
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, sw.radius, sw.radius * 0.62, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `hsla(${sw.hue}, 100%, 70%, ${sw.alpha})`;
-      ctx.lineWidth = sw.lineWidth;
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, sw.radius * 0.88, sw.radius * 0.54, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = `hsla(${(sw.hue + 90) % 360}, 100%, 76%, ${sw.alpha * 0.45})`;
-      ctx.lineWidth = Math.max(1, sw.lineWidth * 0.45);
-      ctx.stroke();
-    }
-  }
-
-  function drawFlowStreaks(dt, cx, cy, bass, mid, treble) {
-    const maxR = Math.hypot(width, height) * 0.62;
-    const speedBoost = 0.45 + bass * 2.1 + mid * 0.9;
-    for (let i = 0; i < streaks.length; i++) {
-      const st = streaks[i];
-      const prevProg = st.progress;
-      st.progress += st.speed * speedBoost * dt * (0.4 + st.progress * 1.8);
-      if (st.progress >= 1) {
-        streaks[i] = makeStreak(i, false);
-        continue;
-      }
-      const swirl = st.curve * Math.sin(flowPhase * 0.8 + st.progress * 4) * (0.4 + mid);
-      const a1 = st.angle + swirl * 0.5;
-      const a2 = st.angle + swirl;
-      const r1 = Math.pow(prevProg, 1.45) * maxR;
-      const r2 = Math.pow(st.progress, 1.45) * maxR;
-
-      const x1 = cx + Math.cos(a1) * r1;
-      const y1 = cy + Math.sin(a1) * r1 * 0.72;
-      const x2 = cx + Math.cos(a2) * r2;
-      const y2 = cy + Math.sin(a2) * r2 * 0.72;
-
-      const alpha = Math.sin(st.progress * Math.PI) * (0.28 + treble * 0.5 + bass * 0.32);
-      const sHue = (hueBase + st.hueOffset) % 360;
-
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.strokeStyle = `hsla(${sHue}, 100%, 72%, ${alpha})`;
-      ctx.lineWidth = st.size * (0.55 + st.progress * 1.4 + bass * 0.9);
-      ctx.lineCap = "round";
-      ctx.stroke();
-    }
   }
 
   let prevTime = performance.now();
@@ -296,51 +378,70 @@
     const dt = Math.min(0.05, Math.max(0.004, (now - prevTime) / 1000));
     prevTime = now;
 
-    const energy = sampleEnergy(now);
-    smoothBass += (energy.bass - smoothBass) * 0.28;
-    smoothMid += (energy.mid - smoothMid) * 0.18;
-    smoothTreble += (energy.treble - smoothTreble) * 0.24;
+    const s = sampleAudio(now);
+    smoothBass += (s.bass - smoothBass) * 0.24;
+    smoothMid += (s.mid - smoothMid) * 0.14;
+    smoothTreble += (s.treble - smoothTreble) * 0.2;
     avgBass += (smoothBass - avgBass) * 0.04;
 
-    hueBase = (hueBase + dt * (18 + smoothMid * 46 + smoothBass * 42)) % 360;
-    flowPhase += dt * (1.2 + smoothMid * 2.4 + smoothBass * 1.6);
+    if (!reducedMotion.matches && s.playing && smoothBass > avgBass * 1.16 + 0.12 && now - lastBeatAt > 240) {
+      lastBeatAt = now;
+      beatPulse = 1.0;
+      beatWavePhase = 0.0;
+    } else {
+      beatPulse *= Math.pow(0.06, dt);
+    }
+    beatWavePhase = Math.min(1.0, beatWavePhase + dt * (0.85 + smoothBass * 0.55));
+    flowTime += dt * (0.65 + smoothMid * 1.45 + smoothBass * 0.85);
 
-    // Trigger beat shockwave on bass transient peak
-    if (!reducedMotion.matches && energy.active && smoothBass > avgBass * 1.18 + 0.14 && now - lastBeatTime > 210) {
-      lastBeatTime = now;
-      spawnShockwave((hueBase + 35) % 360, smoothBass);
+    const targetPalette = PALETTES[s.genre] || PALETTES["Road Trip"];
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 3; j++) {
+        curPalette[i][j] += (targetPalette[i][j] - curPalette[i][j]) * Math.min(1, dt * 1.8);
+      }
     }
 
-    document.body.style.setProperty("--beat-hue", String(Math.round(hueBase)));
-    document.body.style.setProperty("--beat-hue2", String(Math.round((hueBase + 130) % 360)));
+    const hue = s.genre === "Energy" ? 315 : s.genre === "Vibe" ? 258 : 196;
+    const hue2 = (hue + 95) % 360;
+    document.body.style.setProperty("--beat-hue", String(hue));
+    document.body.style.setProperty("--beat-hue2", String(hue2));
     document.body.style.setProperty("--beat-energy", smoothBass.toFixed(3));
 
-    ctx.clearRect(0, 0, width, height);
-    ctx.save();
-    ctx.globalCompositeOperation = "lighter";
-
-    const cx = width * 0.5;
-    const cy = height * 0.44;
-
-    drawBeamsAndHalo(cx, cy, now * 0.001, smoothBass, smoothMid, smoothTreble);
-    drawAurora(cx, cy, now * 0.001, smoothBass, smoothMid, smoothTreble);
-    if (!reducedMotion.matches) {
-      drawShockwaves(dt, cx, cy);
-      drawFlowStreaks(dt, cx, cy, smoothBass, smoothMid, smoothTreble);
+    if (gl && program) {
+      gl.useProgram(program);
+      gl.uniform2f(uniforms.res, canvas.width, canvas.height);
+      gl.uniform1f(uniforms.time, now * 0.001);
+      gl.uniform1f(uniforms.flow, reducedMotion.matches ? now * 0.0003 : flowTime);
+      gl.uniform1f(uniforms.bass, smoothBass);
+      gl.uniform1f(uniforms.mid, smoothMid);
+      gl.uniform1f(uniforms.treble, smoothTreble);
+      gl.uniform1f(uniforms.beat, beatPulse);
+      gl.uniform1f(uniforms.wave, beatWavePhase);
+      gl.uniform3fv(uniforms.c0, curPalette[0]);
+      gl.uniform3fv(uniforms.c1, curPalette[1]);
+      gl.uniform3fv(uniforms.c2, curPalette[2]);
+      gl.uniform3fv(uniforms.c3, curPalette[3]);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
-    ctx.restore();
     rafId = requestAnimationFrame(frame);
   }
 
-  function setBeatMode(on) {
+  function setAuraMode(on) {
     active = on;
     document.body.classList.toggle("beat-lights", on);
     button.setAttribute("aria-pressed", String(on));
-    button.title = on ? "Exit beat lights mode" : "Beat lights mode";
-    button.setAttribute("aria-label", on ? "Exit beat lights mode" : "Enter beat lights mode");
+    button.title = on ? "Exit sonic aura mode" : "Sonic aura mode";
+    button.setAttribute("aria-label", on ? "Exit sonic aura mode" : "Enter sonic aura mode");
+
+    const b = bridge();
     if (on) {
+      if (b?.film) {
+        videoWasPlaying = !b.film.paused;
+        if (videoWasPlaying) b.film.pause();
+      }
       canvas.hidden = false;
+      initWebGL();
       resize();
       ensureAudioAnalyser();
       prevTime = performance.now();
@@ -349,15 +450,17 @@
     } else {
       cancelAnimationFrame(rafId);
       rafId = 0;
-      shockwaves.length = 0;
-      ctx.clearRect(0, 0, width, height);
       canvas.hidden = true;
       document.body.style.removeProperty("--beat-hue");
       document.body.style.removeProperty("--beat-hue2");
       document.body.style.removeProperty("--beat-energy");
+      if (b?.film && videoWasPlaying) {
+        b.film.play().catch(() => {});
+      }
+      videoWasPlaying = false;
     }
   }
 
-  button.addEventListener("click", () => setBeatMode(!active));
+  button.addEventListener("click", () => setAuraMode(!active));
   window.addEventListener("resize", () => { if (active) resize(); });
 })();
