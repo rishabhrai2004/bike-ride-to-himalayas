@@ -31,6 +31,7 @@
   const songIds = tracks.map(track => track.savedAudioId || track.youtubeId);
   let rotation = {heard: [], last: null};
   let counted = false;
+  let autoSkipStreak = 0;
   const triedSources = new Set();
   const blockedUntil = new Map();
   let queue = [];
@@ -165,6 +166,7 @@
     if (playing && startPosition !== null && position > startPosition + 0.05) {
       cancelStartup();
       pending = false;
+      autoSkipStreak = 0;
       countCurrentSong();
       blockedUntil.delete(source);
       id("audio-recovery").hidden = true;
@@ -255,6 +257,11 @@
     if (backend) blockedUntil.set(backend, Date.now() + 45000);
     stop();
     if (advance && remainingSources().length) { play(); return; }
+    if (advance && autoSkipStreak < 5) {
+      autoSkipStreak++;
+      countCurrentSong();
+      if (nextTrack()) return;
+    }
     timeline();
     showRecovery(message + ". Press Play to retry or skip this song.");
   }
@@ -407,6 +414,7 @@
 
   function skipSong() {
     // A deliberate skip passes on this song even if it is still buffering.
+    autoSkipStreak = 0;
     countCurrentSong();
     nextTrack();
   }
@@ -674,6 +682,7 @@
   function toggle() {
     if (pending || playing) { pause(); return; }
     if (source === "idle") triedSources.clear();
+    autoSkipStreak = 0;
     id("audio-recovery").hidden = true;
     blockedUntil.clear();
     play();

@@ -691,9 +691,9 @@ window.RIDE_TRACKS = [
     "album": "Dil Dhadakne Do",
     "year": 2015,
     "genre": "Energy",
-    "duration": 171,
-    "youtubeId": "6f0sFCGBW_k",
-    "artwork": "https://i.ytimg.com/vi/6f0sFCGBW_k/hqdefault.jpg"
+    "duration": 278,
+    "youtubeId": "jCEdTq3j-0U",
+    "artwork": "https://i.ytimg.com/vi/jCEdTq3j-0U/hqdefault.jpg"
   },
   {
     "title": "Subha Hone Na De",
