@@ -1272,11 +1272,12 @@
   <link rel="preload" href="assets/himalayan-ride-poster.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="assets/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=genres-queue-1">
+  <link rel="stylesheet" href="style.css?v=no-yt-ui-2">
   <script defer src="tracks.js?v=genres-queue-1"></script>
-  <script defer src="app.js?v=genres-queue-1"></script>
+  <script defer src="app.js?v=no-yt-ui-2"></script>
 </head>
 <body>
+  <div id="youtube-pool" aria-hidden="true"></div>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8c0-.8.9-1.2 1.6-.8l12 7.2c.6.4.6 1.2 0 1.6l-12 7.2c-.7.4-1.6 0-1.6-.8z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zm7.5 0H18v16h-4.5z" fill="currentColor" stroke="none"/></symbol>
@@ -1299,7 +1300,6 @@
         <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
       </button>
     </div>
-    <div id="youtube-pool" aria-label="Video radio player"></div>
     <div class="media-stage" id="media-stage" hidden>
       <div id="youtube-frame" class="yt-wrap" hidden><div id="youtube-player"></div></div>
       <div id="recording-player" class="recording-wrap" hidden></div>

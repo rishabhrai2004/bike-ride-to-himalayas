@@ -335,7 +335,7 @@
           .then(blob => { if (blob && (queue.includes(qIdx) || index === qIdx)) preloadedBlobs.set(qIdx, blob); })
           .catch(() => {})
           .finally(() => preloadingBlobs.delete(qIdx));
-      } else if (track.youtubeId && index >= 0) {
+      } else if (track.youtubeId) {
         preloadYouTubeSlot(qIdx);
       }
     }
@@ -481,7 +481,7 @@
         },
         onAutoplayBlocked: event => {
           if (event.target !== player || !relevantVideo() || !pending) return;
-          gestureBlocked("Press Play in the video player");
+          gestureBlocked("Press Play to allow audio in this browser");
         },
         onError: event => {
           slot.failed = true;
@@ -496,42 +496,47 @@
     return slot;
   }
 
-  async function youtube(token) {
-    source = "youtube";
-    try {
-      await loadAPI();
-      if (generation !== token || source !== "youtube") return;
-      if (player) return;
-      const cached = preloadedYT.get(index);
-      if (cached && !cached.failed && !cached.loading && cached.player) {
-        preloadedYT.delete(index);
-        activeYTSlot = cached;
-        player = cached.player;
-        ready = cached.ready;
-        displayMedia("youtube");
-        if (ready) {
-          setVolume(volume.value);
-          if (pending) player.playVideo();
-        }
-        return;
-      }
-      if (cached) {
-        preloadedYT.delete(index);
-        if (cached.el) destroyYTSlot(cached);
-      }
-      activeYTSlot = createYTSlot(index, true);
-      player = activeYTSlot.player;
-      ready = false;
+  function mountYouTube(token) {
+    if (generation !== token || source !== "youtube" || player) return;
+    const cached = preloadedYT.get(index);
+    if (cached && !cached.failed && !cached.loading && cached.player) {
+      preloadedYT.delete(index);
+      activeYTSlot = cached;
+      player = cached.player;
+      ready = cached.ready;
       displayMedia("youtube");
-    } catch { if (generation === token && source === "youtube") unavailable("YouTube couldn't connect", "youtube"); }
+      if (ready) {
+        setVolume(volume.value);
+        if (pending) player.playVideo();
+      }
+      return;
+    }
+    if (cached) {
+      preloadedYT.delete(index);
+      if (cached.el) destroyYTSlot(cached);
+    }
+    activeYTSlot = createYTSlot(index, true);
+    player = activeYTSlot.player;
+    ready = false;
+    displayMedia("youtube");
+  }
+
+  function youtube(token) {
+    source = "youtube";
+    if (window.YT?.Player) {
+      mountYouTube(token);
+      return;
+    }
+    loadAPI()
+      .then(() => mountYouTube(token))
+      .catch(() => { if (generation === token && source === "youtube") unavailable("YouTube couldn't connect", "youtube"); });
   }
 
   function gestureBlocked(message) {
     if (remainingSources().length) { unavailable(message, source); return; }
     cancelStartup(); pending = playing = false;
     showRecovery(message);
-    if (activeYTSlot?.el.classList.contains("is-active")) activeYTSlot.el.scrollIntoView({block:"nearest"});
-    else if (!mediaStage.hidden) mediaStage.scrollIntoView({block:"nearest"});
+    if (!mediaStage.hidden) mediaStage.scrollIntoView({block:"nearest"});
   }
 
   function loadSoundCloudAPI() {
@@ -608,7 +613,7 @@
     watchStartup();
     refreshStatus();
     const track = tracks[index];
-    if (restoring && !track.localAudio) await restored;
+    if (restoring && !track.localAudio && !track.youtubeId) await restored;
     if (token !== generation || !pending) return;
     if (source === "idle") {
       const nextSource = remainingSources()[0];
@@ -633,7 +638,7 @@
         audio.src = localURL || track.localAudio;
       } else if (nextSource === "soundcloud") { await openSoundCloud(token); return; }
       else {
-        await youtube(token);
+        youtube(token);
         return;
       }
     }

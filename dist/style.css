@@ -26,7 +26,7 @@ button:disabled { opacity: .38; cursor: default; }
 [hidden] { display: none !important; }
 .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.ride { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100dvh; min-height: 272px; overflow: hidden; }
+.ride { position: relative; isolation: isolate; width: 100%; height: 100vh; height: 100dvh; min-height: 272px; overflow: hidden; background: #201f1c; }
 #ride-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 51%; }
 .ride::before, .ride::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
 .ride::before { z-index: 1; background: linear-gradient(to top, rgb(12 15 14 / 74%), rgb(12 15 14 / 24%) 26%, transparent 48%); }
@@ -112,15 +112,12 @@ input[type=range]::-moz-range-thumb { width: 9px; height: 9px; border: 0; backgr
 .media-stage iframe, .yt-slot iframe { display: block; width: 100%; height: 100%; border: 0; }
 .yt-wrap { height: 200px; }
 .recording-wrap { height: 166px; }
-.yt-slot { position: fixed; left: -9999px; top: 0; width: 340px; height: 200px; opacity: 0; pointer-events: none; z-index: 0; }
-.yt-slot.is-active {
-  position: absolute; left: auto; top: auto; right: var(--edge); bottom: calc(var(--base) + 160px);
-  width: clamp(240px, 22vw, 340px); height: 200px; opacity: 1; pointer-events: auto; z-index: 2;
-}
+#youtube-pool { position: fixed; right: 0; bottom: 0; width: 240px; height: 135px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+.yt-slot { position: absolute; inset: 0; width: 240px; height: 135px; }
 .focusing .ride::before, .focusing .ride::after, .focusing #ride-title, .focusing .deck { visibility: hidden; }
 .focusing #ride-video { object-fit: contain; }
 .focusing .scene-tools { bottom: var(--base); }
-.focusing .media-stage, .focusing .yt-slot.is-active { bottom: calc(var(--base) + 48px); }
+.focusing .media-stage { bottom: calc(var(--base) + 48px); }
 @media (max-width: 740px) {
   :root { --edge: 20px; --base: max(24px, env(safe-area-inset-bottom)); }
   #ride-title { font-size: clamp(2.7rem, 9vw, 4rem); max-width: min(9em, calc(100% - 2 * var(--edge))); bottom: calc(var(--base) + 108px); }
@@ -137,12 +134,12 @@ input[type=range]::-moz-range-thumb { width: 9px; height: 9px; border: 0; backgr
   #volume { display: none; }
   .progress { grid-column: 1/-1; grid-row: 3; }
   .tuned-in .scene-tools { bottom: calc(var(--base) + 132px); }
-  .media-stage, .yt-slot.is-active { width: min(240px, calc(100% - 2 * var(--edge))); bottom: calc(var(--base) + 178px); }
+  .media-stage { width: min(240px, calc(100% - 2 * var(--edge))); bottom: calc(var(--base) + 178px); }
   .focusing .scene-tools { bottom: var(--base); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --base: 12px; --edge: 16px; }
-  .media-stage, .focusing .media-stage, .yt-slot.is-active, .focusing .yt-slot.is-active { width: 200px; bottom: calc(var(--base) + 110px); }
+  .media-stage, .focusing .media-stage { width: 200px; bottom: calc(var(--base) + 110px); }
   .tuned-in .scene-tools { right: auto; left: var(--edge); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
