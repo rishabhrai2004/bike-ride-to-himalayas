@@ -86,6 +86,16 @@ body.beat-lights .ride::after, body.bass-mode .ride::after {
   height: 100%;
   background: radial-gradient(circle at 50% 48%, transparent 45%, hsl(var(--beat-hue2, 275) 95% 50% / calc(.05 + var(--beat-energy, 0) * .22)) 100%);
 }
+.tap-beat {
+  position: absolute; right: var(--edge); bottom: calc(var(--base) + 116px); z-index: 3;
+  padding: 5px 12px; border-radius: 999px; font-size: .78rem; font-weight: 600; letter-spacing: .02em;
+  color: var(--paper); background: rgb(14 12 24 / 72%);
+  border: 1px solid hsl(var(--beat-hue, 195) 95% 65% / calc(.35 + var(--beat-energy, 0) * .65));
+  box-shadow: 0 0 calc(8px + var(--beat-energy, 0) * 16px) hsl(var(--beat-hue, 195) 95% 60% / calc(.18 + var(--beat-energy, 0) * .45));
+  backdrop-filter: blur(8px); transition: transform .1s, border-color .15s;
+}
+.tap-beat:active { transform: scale(.93); }
+.focusing .tap-beat { visibility: hidden; }
 .scene-tools { right: var(--edge); bottom: var(--base); display: flex; align-items: center; gap: 7px; }
 #motion .icon { width: 13px; height: 13px; }
 #video-message:not(:empty) { padding: 5px 8px; background: #262925; font-size: .85rem; }
@@ -172,7 +182,7 @@ body.beat-lights.focusing .ride::after, body.bass-mode.focusing .ride::after { v
   .volume-controls .icon-btn { width: 31px; }
   #volume { display: none; }
   .progress { grid-column: 1/-1; grid-row: 3; }
-  .tuned-in .scene-tools { bottom: calc(var(--base) + 132px); }
+  .tuned-in .scene-tools, .tap-beat { bottom: calc(var(--base) + 132px); }
   .media-stage { width: min(240px, calc(100% - 2 * var(--edge))); bottom: calc(var(--base) + 178px); }
   .focusing .scene-tools { bottom: var(--base); }
 }

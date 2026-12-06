@@ -4,6 +4,7 @@
   const canvas = document.getElementById("beat-canvas");
   const auraBtn = document.getElementById("beat-open");
   const bassBtn = document.getElementById("bass-open");
+  const tapBtn = document.getElementById("tap-beat");
   if (!canvas || !auraBtn || !bassBtn) return;
 
   const bridge = () => window.RIDE_BRIDGE;
@@ -17,13 +18,13 @@
   let dpr = 1;
   let videoWasPlaying = false;
 
-  // WebGL state (created lazily on first mode toggle so normal mode uses 0 GPU/CPU)
+  // WebGL state
   let gl = null;
   let program = null;
   let uniforms = null;
   let glFailed = false;
 
-  // Web Audio API (connected lazily on toggle for local tracks)
+  // Web Audio API (fftSize = 2048 -> ~23.4 Hz/bin so bins 1..5 are pure 23-117Hz sub-bass!)
   let audioCtx = null;
   let analyser = null;
   let freqData = null;
@@ -40,7 +41,12 @@
   let flowTime = 0;
   let bassStepPhase = 0;
 
-  // Luxury palettes (RGB 0..1)
+  // Tap-to-Sync state per track for exact YouTube beat locking
+  let syncedTrackIndex = -1;
+  let tapTimes = [];
+  let manualBpm = null;
+  let manualAnchorPos = 0;
+
   const PALETTES = {
     "Road Trip": [
       [0.02, 0.03, 0.08],
@@ -62,11 +68,11 @@
     ]
   };
 
-  // Vibrant electric palettes for Bass Prism Mode
+  // Electric high-contrast palettes for Bass Reactor Mode
   const BASS_PALETTES = [
-    [[0.01, 0.01, 0.03], [0.00, 0.94, 1.00], [1.00, 0.08, 0.58], [1.00, 0.78, 0.04]],
-    [[0.01, 0.01, 0.03], [0.54, 0.12, 1.00], [0.00, 1.00, 0.64], [1.00, 0.20, 0.48]],
-    [[0.01, 0.01, 0.03], [1.00, 0.14, 0.44], [0.10, 0.86, 1.00], [0.76, 1.00, 0.12]]
+    [[0.01, 0.01, 0.03], [0.00, 0.95, 1.00], [1.00, 0.08, 0.62], [1.00, 0.78, 0.05]],
+    [[0.01, 0.01, 0.03], [0.58, 0.14, 1.00], [0.00, 1.00, 0.66], [1.00, 0.18, 0.48]],
+    [[0.01, 0.01, 0.03], [1.00, 0.16, 0.42], [0.08, 0.88, 1.00], [0.76, 1.00, 0.10]]
   ];
 
   let curPalette = PALETTES["Road Trip"].map(c => [...c]);
@@ -208,66 +214,79 @@
       return mesh * (0.52 + u_bass * 0.22) + waveColor * 0.65 + ringCol;
     }
 
-    vec3 renderBassPrism(vec2 p) {
-      // Strictly bass-driven movement & luminance (u_flow only advances on bass)
+    vec3 renderBassReactor(vec2 p) {
       float b = u_bass;
       float k = u_beat;
-      float t = u_flow * 0.35;
+      float t = u_flow * 0.45;
 
-      // Warp UV space strictly on bass energy
-      vec2 q = vec2(
-        fbm(p * 1.3 + vec2(t * 0.6, -t * 0.4)),
-        fbm(p * 1.3 + vec2(-t * 0.5, t * 0.55) + vec2(2.4, 4.1))
-      );
-      vec2 wp = p + q * (0.14 + b * 0.42 + k * 0.18);
+      vec3 col = vec3(0.008, 0.006, 0.018);
 
-      // Vibrant multi-polar plasma lobes blooming on bass hits
-      vec2 c1 = vec2(cos(t * 1.1) * 0.44, sin(t * 0.8) * 0.26);
-      vec2 c2 = vec2(sin(t * 0.9 + 2.0) * 0.48, cos(t * 1.05 + 1.4) * 0.26);
-      vec2 c3 = vec2(cos(t * 0.75 + 4.0) * 0.36, sin(t * 1.2 + 3.1) * 0.22);
+      // 1. 3D Perspective Neon Cyber-Highway Grid (strictly below horizon y = -0.10)
+      float horizonY = -0.10;
+      if (p.y < horizonY) {
+        float depthY = horizonY - p.y;
+        float z = 0.32 / (depthY + 0.025);
+        float gx = p.x * z * 2.4;
+        float gz = z + t * 1.8;
 
-      float d1 = exp(-length(wp - c1) * (2.4 - b * 1.15));
-      float d2 = exp(-length(wp - c2) * (2.5 - b * 1.10));
-      float d3 = exp(-length(wp - c3) * (2.6 - k * 1.05));
+        float lineX = smoothstep(0.055, 0.0, abs(fract(gx) - 0.5));
+        float lineZ = smoothstep(0.055, 0.0, abs(fract(gz) - 0.5));
+        float grid = max(lineX, lineZ);
 
-      float bassGlow = 0.28 + pow(b, 1.05) * 1.55 + k * 0.72;
-      vec3 col = u_c0;
-      col += u_c1 * d1 * bassGlow * 1.25;
-      col += u_c2 * d2 * bassGlow * 1.25;
-      col += u_c3 * d3 * bassGlow * 1.15;
+        // Bass shockwave sweeping across the 3D highway grid
+        float pulseSweep = exp(-abs(depthY - u_wave * 0.48) * 14.0) * (0.2 + k * 1.2);
+        float distFade = exp(-depthY * 1.4) * smoothstep(0.0, 0.08, depthY);
+        vec3 gridCol = mix(u_c1, u_c2, clamp(0.35 + sin(z * 0.6 - t) * 0.35, 0.0, 1.0));
+        col += gridCol * grid * distFade * (0.14 + b * 0.95 + pulseSweep);
 
-      // Sharp electric liquid folds lit exclusively by bass
-      float f = fbm(wp * 1.55);
-      float ridge = pow(clamp(1.0 - abs(f * 2.0), 0.0, 1.0), 4.2);
-      col += mix(u_c1, u_c2, 0.5 + 0.5 * sin(t)) * ridge * (0.14 + b * 0.95 + k * 0.55);
-
-      // Sub-bass horizon seismic waves (calm baseline, erupting strictly on bass)
-      for (int i = 0; i < 4; i++) {
-        float fi = float(i);
-        float amp = (0.012 + b * 0.19 + k * 0.09) * (1.0 - fi * 0.16);
-        float n = snoise(vec2(p.x * (1.6 + fi * 0.55) + t * 0.9, fi * 3.1));
-        float wave = sin(p.x * (3.2 + fi * 1.4) - t * (1.5 + fi * 0.3)) * amp + n * amp * 0.55;
-        float env = exp(-p.x * p.x * 0.45);
-        float yPos = wave * env;
-        float dist = abs(p.y - yPos);
-        float beam = (0.0020 + b * 0.0055) / (dist + 0.0016);
-        vec3 lineCol = i == 0 ? u_c1 : (i == 1 ? u_c2 : (i == 2 ? u_c3 : mix(u_c1, u_c3, 0.5)));
-        col += lineCol * beam * env * (0.28 + b * 1.15 + k * 0.55);
+        // Subtle highway neon mist right along horizon line
+        float hGlow = exp(-depthY * 18.0);
+        col += mix(u_c2, u_c3, 0.5) * hGlow * (0.08 + b * 0.55 + k * 0.35);
       }
 
-      // Prismatic RGB chromatic shockwave on bass kick
-      float distCenter = length(p * vec2(0.82, 1.12));
-      float rRadius = u_wave * 1.35;
-      float disp = 0.022 * (0.35 + k);
-      float ringR = exp(-abs(distCenter - (rRadius + disp)) * 22.0);
-      float ringG = exp(-abs(distCenter - rRadius) * 22.0);
-      float ringB = exp(-abs(distCenter - (rRadius - disp)) * 22.0);
-      float ringFade = (1.0 - smoothstep(0.30, 1.0, u_wave)) * (0.18 + k * 1.15 + b * 0.45);
-      col += (u_c2 * ringR + u_c3 * ringG + u_c1 * ringB) * ringFade * 0.95;
+      // 2. Central 3D Radial Bass Reactor Orb + Polar Spike Corona
+      vec2 center = vec2(0.0, 0.07);
+      vec2 d = p - center;
+      float rad = length(d);
+      float ang = atan(d.y, d.x + 1e-6);
 
-      // Central subwoofer core pulse
-      float coreHalo = exp(-distCenter * (3.8 - b * 1.8)) * (0.12 + b * 0.85 + k * 0.65);
-      col += mix(u_c1, u_c2, 0.5) * coreHalo;
+      // 24 symmetric radial bass spikes + 8 primary corona rays
+      float spikes24 = pow(0.5 + 0.5 * cos(ang * 24.0 + t * 0.7), 5.0);
+      float spikes8 = pow(0.5 + 0.5 * cos(ang * 8.0 - t * 0.4), 4.0);
+      float coreR = 0.13 + b * 0.085 + k * 0.045;
+      float coronaReach = coreR + (0.015 + b * 0.24 + k * 0.14) * spikes24 + (0.01 + b * 0.14) * spikes8;
+
+      // Dark obsidian inner core with vivid iridescent Fresnel rim
+      float insideCore = smoothstep(coreR + 0.004, coreR - 0.004, rad);
+      float fresnel = pow(clamp(rad / max(0.01, coreR), 0.0, 1.0), 3.6);
+      vec3 orbFill = mix(u_c1, u_c2, 0.5 + 0.5 * sin(ang * 2.0 + t));
+      col = mix(col, vec3(0.01, 0.01, 0.025) + orbFill * fresnel * (0.45 + b * 1.3 + k * 0.8), insideCore);
+
+      // Sharp glowing reactor ring
+      float ringGlow = (0.0025 + b * 0.005) / (abs(rad - coreR) + 0.0024);
+      vec3 ringTint = mix(u_c1, u_c3, 0.5 + 0.5 * cos(ang * 3.0 - t * 0.9));
+      col += ringTint * ringGlow * (0.35 + b * 1.15 + k * 0.65);
+
+      // Vibrant radial bass corona rays shooting out from the orb
+      float outsideMask = smoothstep(coreR - 0.008, coreR + 0.012, rad);
+      float spikeMask = smoothstep(coronaReach + 0.03, coronaReach - 0.02, rad);
+      float rayGlow = outsideMask * spikeMask * (spikes24 * 0.75 + spikes8 * 0.55);
+      vec3 rayTint = mix(u_c2, u_c3, 0.5 + 0.5 * sin(ang * 4.0 + t));
+      rayTint = mix(rayTint, u_c1, spikes8 * 0.6);
+      col += rayTint * rayGlow * (0.18 + b * 1.45 + k * 0.85);
+
+      // Outer luminous aura bloom around reactor
+      float auraBloom = exp(-max(0.0, rad - coreR) * (5.2 - b * 2.4));
+      col += mix(u_c1, u_c2, 0.5 + 0.5 * sin(ang + t)) * auraBloom * (0.08 + b * 0.65 + k * 0.45);
+
+      // 3. Expanding Chromatic RGB Shockwave Ring on bass kicks
+      float waveR = 0.14 + u_wave * 0.95;
+      float disp = 0.016 * (0.3 + k);
+      float wR = exp(-abs(rad - (waveR + disp)) * 28.0);
+      float wG = exp(-abs(rad - waveR) * 28.0);
+      float wB = exp(-abs(rad - (waveR - disp)) * 28.0);
+      float wFade = (1.0 - smoothstep(0.20, 1.0, u_wave)) * (0.05 + k * 1.25 + b * 0.30);
+      col += (u_c2 * wR + u_c3 * wG + u_c1 * wB) * wFade;
 
       return col;
     }
@@ -277,13 +296,12 @@
       float aspect = u_res.x / max(1.0, u_res.y);
       vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
 
-      vec3 col = (u_mode > 0.5) ? renderBassPrism(p) : renderAura(p);
+      vec3 col = (u_mode > 0.5) ? renderBassReactor(p) : renderAura(p);
 
-      float vignette = smoothstep(1.28, 0.20, length(p * vec2(0.75, 1.0)));
-      col *= 0.38 + 0.72 * vignette;
+      float vignette = smoothstep(1.32, 0.22, length(p * vec2(0.75, 1.0)));
+      col *= 0.42 + 0.68 * vignette;
 
-      // Filmic tone-mapping & micro-grain
-      col = col / (1.0 + col * 0.36);
+      col = col / (1.0 + col * 0.34);
       col += (hash12(gl_FragCoord.xy + fract(u_time) * 100.0) - 0.5) * (2.2 / 255.0);
 
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
@@ -371,23 +389,15 @@
       if (!mediaSourceConnected) {
         const source = audioCtx.createMediaElementSource(b.audio);
         analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.78;
+        // 2048 FFT gives ~23.4 Hz per bin so bins 1..5 isolate true 23-117Hz sub-bass/kick!
+        analyser.fftSize = 2048;
+        analyser.smoothingTimeConstant = 0.45;
         source.connect(analyser);
         analyser.connect(audioCtx.destination);
         freqData = new Uint8Array(analyser.frequencyBinCount);
         mediaSourceConnected = true;
       }
     } catch {}
-  }
-
-  function hashTrack(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return Math.abs(h);
   }
 
   function bandAverage(arr, start, end) {
@@ -398,24 +408,35 @@
   }
 
   function sampleAudio(now) {
-    const state = bridge()?.getState() || { playing: false, source: "idle", track: null, position: 0, positionAt: now };
+    const state = bridge()?.getState() || { index: -1, playing: false, source: "idle", track: null, position: 0, positionAt: now };
+    if (state.index !== syncedTrackIndex) {
+      syncedTrackIndex = state.index;
+      tapTimes = [];
+      manualBpm = null;
+      manualAnchorPos = 0;
+      if (tapBtn) tapBtn.textContent = "Tap Beat";
+    }
+    if (tapBtn) {
+      tapBtn.hidden = !(mode === "bass" && state.index >= 0 && state.source !== "local");
+    }
+
     const isBassMode = mode === "bass";
 
     if (state.source === "local" && analyser && freqData && state.playing) {
       if (audioCtx?.state === "suspended") audioCtx.resume().catch(() => {});
       analyser.getByteFrequencyData(freqData);
-      // In Bass Prism mode, isolate sub-bass & kick (bins 1..6 ~30-130Hz) strictly
+      // With fftSize=2048: bins 1..5 = 23-117Hz (pure sub-bass & kick), bins 10..65 = mids, 65..220 = highs
       const rawBass = bandAverage(freqData, 1, isBassMode ? 6 : 8);
-      const mid = isBassMode ? 0 : bandAverage(freqData, 8, 42);
-      const treble = isBassMode ? 0 : bandAverage(freqData, 42, 140);
-      if (rawBass + mid + treble > 0.012) {
+      const mid = isBassMode ? 0 : bandAverage(freqData, 10, 65);
+      const treble = isBassMode ? 0 : bandAverage(freqData, 65, 220);
+      if (rawBass + mid + treble > 0.01) {
         const bass = isBassMode
-          ? Math.min(1, Math.pow(Math.max(0, rawBass * 1.45 - 0.10), 1.45))
-          : Math.min(1, rawBass * 1.4);
+          ? Math.min(1, Math.pow(Math.max(0, rawBass * 1.45 - 0.14), 1.5))
+          : Math.min(1, rawBass * 1.35);
         return {
           bass,
           mid: Math.min(1, mid * 1.5),
-          treble: Math.min(1, treble * 1.7),
+          treble: Math.min(1, treble * 1.75),
           genre: state.track?.genre || "Road Trip",
           playing: true
         };
@@ -429,20 +450,18 @@
 
     const songTime = Math.max(0, state.position + (now - state.positionAt) / 1000);
     const genre = state.track?.genre || "Road Trip";
-    const seed = hashTrack(state.track?.title || "Himalayas");
-    const bpm = genre === "Energy" ? 124 + (seed % 10) : genre === "Vibe" ? 84 + (seed % 10) : 108 + (seed % 10);
-    const beatPos = (songTime * bpm) / 60;
+    const bpm = manualBpm || state.track?.bpm || (genre === "Energy" ? 120 : genre === "Vibe" ? 94 : 112);
+    const elapsedSinceAnchor = Math.max(0, songTime - manualAnchorPos);
+    const beatPos = (elapsedSinceAnchor * bpm) / 60;
     const beatFrac = beatPos % 1;
     const barFrac = (beatPos / 4) % 1;
 
     if (isBassMode) {
-      // Pure punchy bass kick envelope only — zero mid/treble oscillation
-      const kick = Math.pow(Math.max(0, 1 - beatFrac * 4.2), 2.6);
-      const subHold = Math.pow(Math.max(0, 1 - beatFrac * 1.7), 2.0) * 0.25;
-      const phrase = 0.70 + 0.30 * Math.sin(songTime * 0.32 + (seed % 7));
-      const gain = genre === "Energy" ? 1.15 : genre === "Road Trip" ? 1.0 : 0.85;
+      const kick = Math.pow(Math.max(0, 1 - beatFrac * 4.5), 2.8);
+      const subHold = Math.pow(Math.max(0, 1 - beatFrac * 1.8), 2.2) * 0.22;
+      const gain = genre === "Energy" ? 1.12 : genre === "Road Trip" ? 1.0 : 0.88;
       return {
-        bass: Math.min(1, (kick * 0.92 + subHold) * phrase * gain),
+        bass: Math.min(1, (kick * 0.94 + subHold) * gain),
         mid: 0,
         treble: 0,
         genre,
@@ -452,7 +471,7 @@
 
     const kick = Math.pow(Math.max(0, 1 - beatFrac * 2.9), 2.2);
     const snare = Math.pow(Math.max(0, 1 - ((beatFrac + 0.5) % 1) * 3.5), 2.4) * 0.55;
-    const phrase = 0.62 + 0.38 * Math.sin(songTime * 0.32 + (seed % 7));
+    const phrase = 0.65 + 0.35 * Math.sin(songTime * 0.32);
     const gain = genre === "Energy" ? 1.12 : genre === "Road Trip" ? 1.0 : 0.86;
 
     return {
@@ -474,8 +493,7 @@
     const isBassMode = mode === "bass";
 
     if (isBassMode) {
-      // Snappy attack, crisp decay for Bass-only mode
-      smoothBass += (s.bass - smoothBass) * (s.bass > smoothBass ? 0.55 : 0.18);
+      smoothBass += (s.bass - smoothBass) * (s.bass > smoothBass ? 0.65 : 0.20);
       smoothMid = 0;
       smoothTreble = 0;
     } else {
@@ -483,28 +501,27 @@
       smoothMid += (s.mid - smoothMid) * 0.14;
       smoothTreble += (s.treble - smoothTreble) * 0.2;
     }
-    avgBass += (smoothBass - avgBass) * 0.04;
+    avgBass += (smoothBass - avgBass) * 0.05;
 
-    if (!reducedMotion.matches && s.playing && smoothBass > avgBass * 1.15 + 0.11 && now - lastBeatAt > 220) {
+    if (!reducedMotion.matches && s.playing && smoothBass > avgBass * 1.18 + 0.10 && now - lastBeatAt > 210) {
       lastBeatAt = now;
       beatPulse = 1.0;
       beatWavePhase = 0.0;
       if (isBassMode) bassStepPhase++;
     } else {
-      beatPulse *= Math.pow(isBassMode ? 0.03 : 0.06, dt);
+      beatPulse *= Math.pow(isBassMode ? 0.025 : 0.06, dt);
     }
-    beatWavePhase = Math.min(1.0, beatWavePhase + dt * (isBassMode ? 1.15 + smoothBass * 0.8 : 0.85 + smoothBass * 0.55));
+    beatWavePhase = Math.min(1.0, beatWavePhase + dt * (isBassMode ? 1.25 + smoothBass * 0.9 : 0.85 + smoothBass * 0.55));
 
-    // In Bass Prism mode, flow advances ONLY from bass energy
     flowTime += isBassMode
-      ? dt * (smoothBass * 3.4 + beatPulse * 1.8)
+      ? dt * (smoothBass * 3.8 + beatPulse * 2.1)
       : dt * (0.65 + smoothMid * 1.45 + smoothBass * 0.85);
 
     const targetPalette = isBassMode
       ? BASS_PALETTES[Math.floor(bassStepPhase / 8) % BASS_PALETTES.length]
       : (PALETTES[s.genre] || PALETTES["Road Trip"]);
 
-    const lerpRate = isBassMode ? Math.min(1, dt * (0.4 + smoothBass * 4.5)) : Math.min(1, dt * 1.8);
+    const lerpRate = isBassMode ? Math.min(1, dt * (0.5 + smoothBass * 5.0)) : Math.min(1, dt * 1.8);
     for (let i = 0; i < 4; i++) {
       for (let j = 0; j < 3; j++) {
         curPalette[i][j] += (targetPalette[i][j] - curPalette[i][j]) * lerpRate;
@@ -540,6 +557,31 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  function handleTapBeat() {
+    const now = performance.now();
+    const state = bridge()?.getState();
+    if (!state) return;
+    const songTime = Math.max(0, state.position + (now - state.positionAt) / 1000);
+    if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2200) tapTimes = [];
+    tapTimes.push(now);
+    if (tapTimes.length > 6) tapTimes.shift();
+
+    manualAnchorPos = songTime;
+    if (tapTimes.length >= 2) {
+      const diffs = [];
+      for (let i = 1; i < tapTimes.length; i++) diffs.push(tapTimes[i] - tapTimes[i - 1]);
+      const avgMs = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+      const bpm = Math.max(60, Math.min(180, Math.round(60000 / avgMs)));
+      manualBpm = bpm;
+      if (tapBtn) tapBtn.textContent = `${bpm} BPM`;
+    } else if (tapBtn) {
+      tapBtn.textContent = "Tap again…";
+    }
+    beatPulse = 1.0;
+    beatWavePhase = 0.0;
+    bassStepPhase++;
+  }
+
   function setVisualMode(nextMode) {
     const wasOff = mode === "off";
     mode = nextMode;
@@ -553,8 +595,10 @@
     auraBtn.setAttribute("aria-label", mode === "aura" ? "Exit sonic aura mode" : "Enter sonic aura mode");
 
     bassBtn.setAttribute("aria-pressed", String(mode === "bass"));
-    bassBtn.title = mode === "bass" ? "Exit bass prism mode" : "Bass prism mode (vibrant bass-only)";
-    bassBtn.setAttribute("aria-label", mode === "bass" ? "Exit bass prism mode" : "Enter bass prism mode");
+    bassBtn.title = mode === "bass" ? "Exit bass reactor mode" : "Bass reactor mode (vibrant bass-only)";
+    bassBtn.setAttribute("aria-label", mode === "bass" ? "Exit bass reactor mode" : "Enter bass reactor mode");
+
+    if (tapBtn && mode !== "bass") tapBtn.hidden = true;
 
     const b = bridge();
     if (isOn) {
@@ -594,5 +638,6 @@
 
   auraBtn.addEventListener("click", () => setVisualMode(mode === "aura" ? "off" : "aura"));
   bassBtn.addEventListener("click", () => setVisualMode(mode === "bass" ? "off" : "bass"));
+  if (tapBtn) tapBtn.addEventListener("click", handleTapBeat);
   window.addEventListener("resize", () => { if (mode !== "off") resize(); });
 })();

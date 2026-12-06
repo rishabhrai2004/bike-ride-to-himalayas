@@ -8,7 +8,8 @@ window.RIDE_TRACKS = [
     "duration": 321,
     "youtubeId": "a7m_cLTszAQ",
     "artwork": "assets/album-01.jpg",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 90
   },
   {
     "title": "Humraah",
@@ -20,7 +21,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-02.jpg",
     "soundCloudTrack": "https://api.soundcloud.com/tracks/754105840",
     "localAudio": "assets/music/humraah.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 112
   },
   {
     "title": "Qaafirana",
@@ -31,7 +33,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "ZmcBC9-wAXM",
     "artwork": "assets/album-03.jpg",
     "localAudio": "assets/music/qaafirana.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 98
   },
   {
     "title": "Khuda Jaane",
@@ -44,7 +47,8 @@ window.RIDE_TRACKS = [
     "savedAudioId": "cmMiyZaSELo",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/259834321",
     "localAudio": "assets/music/khuda-jaane.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 106
   },
   {
     "title": "Safar",
@@ -56,7 +60,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-05.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/457018851",
     "localAudio": "assets/music/safar.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 96
   },
   {
     "title": "Dil Mere",
@@ -68,7 +73,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-06.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/245399596",
     "localAudio": "assets/music/dil-mere.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 118
   },
   {
     "title": "Jiya Re",
@@ -79,7 +85,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "avLW3oFwsgI",
     "artwork": "assets/album-07.jpg",
     "localAudio": "assets/music/jiya-re.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 116
   },
   {
     "title": "Journey Song",
@@ -90,7 +97,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "oZ7PnR_ZKRE",
     "artwork": "assets/album-08.jpg",
     "localAudio": "assets/music/journey-song.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 114
   },
   {
     "title": "Namo Namo",
@@ -102,7 +110,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-09.jpg",
     "savedAudioId": "dpQQW8hdSkI",
     "localAudio": "assets/music/namo-namo.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 92
   },
   {
     "title": "Patakha Guddi (Live)",
@@ -113,7 +122,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "LnYhERhArus",
     "artwork": "assets/album-10.jpg",
     "localAudio": "assets/music/patakha-guddi-live.m4a",
-    "genre": "Energy"
+    "genre": "Energy",
+    "bpm": 118
   },
   {
     "title": "Saiyaara",
@@ -124,7 +134,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "8PbIHTX8QZE",
     "artwork": "assets/album-11.jpg",
     "localAudio": "assets/music/saiyaara.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 94
   },
   {
     "title": "Kho Gaye Hum Kahan",
@@ -135,7 +146,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "vt4jX0iRgCg",
     "artwork": "assets/album-12.jpg",
     "localAudio": "assets/music/kho-gaye-hum-kahan.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 92
   },
   {
     "title": "Aaftaab",
@@ -147,7 +159,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-13.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/360282974",
     "localAudio": "assets/music/aaftaab.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 116
   },
   {
     "title": "Aahista",
@@ -158,7 +171,8 @@ window.RIDE_TRACKS = [
     "youtubeId": "m54o2IRV7e8",
     "artwork": "assets/album-14.jpg",
     "localAudio": "assets/music/aahista.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 84
   },
   {
     "title": "Hawayein",
@@ -171,7 +185,8 @@ window.RIDE_TRACKS = [
     "savedAudioId": "40ZVxZjCPcE",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/336677017",
     "localAudio": "assets/music/hawayein.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 92
   },
   {
     "title": "Udd Gaye",
@@ -183,7 +198,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-16.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/362398775",
     "localAudio": "assets/music/udd-gaye.m4a",
-    "genre": "Energy"
+    "genre": "Energy",
+    "bpm": 116
   },
   {
     "title": "Love You Zindagi",
@@ -195,7 +211,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-17.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/383176169",
     "localAudio": "assets/music/love-you-zindagi.m4a",
-    "genre": "Road Trip"
+    "genre": "Road Trip",
+    "bpm": 108
   },
   {
     "title": "Zinda",
@@ -208,7 +225,8 @@ window.RIDE_TRACKS = [
     "savedAudioId": "r2LiGO_aiMk",
     "soundCloudTrack": "https://api.soundcloud.com/tracks/1097214547",
     "localAudio": "assets/music/zinda.m4a",
-    "genre": "Energy"
+    "genre": "Energy",
+    "bpm": 134
   },
   {
     "title": "Bulleya",
@@ -221,7 +239,8 @@ window.RIDE_TRACKS = [
     "savedAudioId": "a9Hxkc9YxGE",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/279325036",
     "localAudio": "assets/music/bulleya.m4a",
-    "genre": "Energy"
+    "genre": "Energy",
+    "bpm": 116
   },
   {
     "title": "Kyon",
@@ -233,7 +252,8 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-20.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/132212437",
     "localAudio": "assets/music/kyon.m4a",
-    "genre": "Vibe"
+    "genre": "Vibe",
+    "bpm": 98
   },
   {
     "title": "Ilahi",
@@ -243,7 +263,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 203,
     "youtubeId": "fdubeMFwuGs",
-    "artwork": "https://i.ytimg.com/vi/fdubeMFwuGs/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/fdubeMFwuGs/hqdefault.jpg",
+    "bpm": 132
   },
   {
     "title": "Safarnama",
@@ -253,7 +274,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 245,
     "youtubeId": "3kUWhw7FivU",
-    "artwork": "https://i.ytimg.com/vi/3kUWhw7FivU/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/3kUWhw7FivU/hqdefault.jpg",
+    "bpm": 120
   },
   {
     "title": "Yun Hi Chala Chal",
@@ -263,7 +285,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 446,
     "youtubeId": "eEeX2QMlSlo",
-    "artwork": "https://i.ytimg.com/vi/eEeX2QMlSlo/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/eEeX2QMlSlo/hqdefault.jpg",
+    "bpm": 106
   },
   {
     "title": "Khwabon Ke Parindey",
@@ -273,7 +296,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 238,
     "youtubeId": "R0XjwtP_iTY",
-    "artwork": "https://i.ytimg.com/vi/R0XjwtP_iTY/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/R0XjwtP_iTY/hqdefault.jpg",
+    "bpm": 85
   },
   {
     "title": "Sooraj Dooba Hain",
@@ -283,7 +307,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 247,
     "youtubeId": "nJZcbidTutE",
-    "artwork": "https://i.ytimg.com/vi/nJZcbidTutE/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/nJZcbidTutE/hqdefault.jpg",
+    "bpm": 128
   },
   {
     "title": "Aao Milo Chalo",
@@ -293,7 +318,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 234,
     "youtubeId": "Mo5tQDcs__g",
-    "artwork": "https://i.ytimg.com/vi/Mo5tQDcs__g/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/Mo5tQDcs__g/hqdefault.jpg",
+    "bpm": 115
   },
   {
     "title": "Hairat",
@@ -303,7 +329,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 268,
     "youtubeId": "aHEbLVElUwY",
-    "artwork": "https://i.ytimg.com/vi/aHEbLVElUwY/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/aHEbLVElUwY/hqdefault.jpg",
+    "bpm": 104
   },
   {
     "title": "Dil Chahta Hai",
@@ -313,7 +340,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 151,
     "youtubeId": "9coA7bcpJII",
-    "artwork": "https://i.ytimg.com/vi/9coA7bcpJII/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/9coA7bcpJII/hqdefault.jpg",
+    "bpm": 104
   },
   {
     "title": "Phir Se Ud Chala",
@@ -323,7 +351,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 212,
     "youtubeId": "2mWaqsC3U7k",
-    "artwork": "https://i.ytimg.com/vi/2mWaqsC3U7k/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/2mWaqsC3U7k/hqdefault.jpg",
+    "bpm": 120
   },
   {
     "title": "Challa",
@@ -333,7 +362,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 311,
     "youtubeId": "9a4izd3Rvdw",
-    "artwork": "https://i.ytimg.com/vi/9a4izd3Rvdw/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/9a4izd3Rvdw/hqdefault.jpg",
+    "bpm": 118
   },
   {
     "title": "Maahi Ve",
@@ -343,7 +373,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 143,
     "youtubeId": "xHLnZMjJ8bY",
-    "artwork": "https://i.ytimg.com/vi/xHLnZMjJ8bY/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/xHLnZMjJ8bY/hqdefault.jpg",
+    "bpm": 101
   },
   {
     "title": "Musafir",
@@ -353,7 +384,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 180,
     "youtubeId": "Sh3rF46yoKU",
-    "artwork": "https://i.ytimg.com/vi/Sh3rF46yoKU/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/Sh3rF46yoKU/hqdefault.jpg",
+    "bpm": 81
   },
   {
     "title": "Sham",
@@ -363,7 +395,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 194,
     "youtubeId": "kl8T6tsOZJk",
-    "artwork": "https://i.ytimg.com/vi/kl8T6tsOZJk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/kl8T6tsOZJk/hqdefault.jpg",
+    "bpm": 118
   },
   {
     "title": "Roobaroo",
@@ -373,7 +406,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 281,
     "youtubeId": "OF688uk3Il0",
-    "artwork": "https://i.ytimg.com/vi/OF688uk3Il0/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/OF688uk3Il0/hqdefault.jpg",
+    "bpm": 121
   },
   {
     "title": "Aaj Kal Zindagi",
@@ -383,7 +417,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 246,
     "youtubeId": "KWA0_kI5PKk",
-    "artwork": "https://i.ytimg.com/vi/KWA0_kI5PKk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/KWA0_kI5PKk/hqdefault.jpg",
+    "bpm": 136
   },
   {
     "title": "Subah Subah",
@@ -393,7 +428,8 @@ window.RIDE_TRACKS = [
     "genre": "Road Trip",
     "duration": 155,
     "youtubeId": "ZgTKmRPWMq4",
-    "artwork": "https://i.ytimg.com/vi/ZgTKmRPWMq4/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/ZgTKmRPWMq4/hqdefault.jpg",
+    "bpm": 118
   },
   {
     "title": "Choo Lo",
@@ -403,7 +439,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 234,
     "youtubeId": "sFMRqxCexDk",
-    "artwork": "https://i.ytimg.com/vi/sFMRqxCexDk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/sFMRqxCexDk/hqdefault.jpg",
+    "bpm": 146
   },
   {
     "title": "Alag Aasmaan",
@@ -413,7 +450,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 225,
     "youtubeId": "vA86QFrXoho",
-    "artwork": "https://i.ytimg.com/vi/vA86QFrXoho/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/vA86QFrXoho/hqdefault.jpg",
+    "bpm": 119
   },
   {
     "title": "Kasoor",
@@ -423,7 +461,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 210,
     "youtubeId": "BmUe3-sfr7E",
-    "artwork": "https://i.ytimg.com/vi/BmUe3-sfr7E/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/BmUe3-sfr7E/hqdefault.jpg",
+    "bpm": 107
   },
   {
     "title": "Baarishein",
@@ -433,7 +472,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 207,
     "youtubeId": "PJWemSzExXs",
-    "artwork": "https://i.ytimg.com/vi/PJWemSzExXs/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/PJWemSzExXs/hqdefault.jpg",
+    "bpm": 94
   },
   {
     "title": "Gul",
@@ -443,7 +483,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 225,
     "youtubeId": "SmaY7RfBgas",
-    "artwork": "https://i.ytimg.com/vi/SmaY7RfBgas/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/SmaY7RfBgas/hqdefault.jpg",
+    "bpm": 87
   },
   {
     "title": "Husn",
@@ -453,7 +494,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 239,
     "youtubeId": "gJLVTKhTnog",
-    "artwork": "https://i.ytimg.com/vi/gJLVTKhTnog/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/gJLVTKhTnog/hqdefault.jpg",
+    "bpm": 76
   },
   {
     "title": "cold/mess",
@@ -463,7 +505,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 367,
     "youtubeId": "Il7Nv270zNk",
-    "artwork": "https://i.ytimg.com/vi/Il7Nv270zNk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/Il7Nv270zNk/hqdefault.jpg",
+    "bpm": 144
   },
   {
     "title": "Tum Ho",
@@ -473,7 +516,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 311,
     "youtubeId": "HIWZ07pSme8",
-    "artwork": "https://i.ytimg.com/vi/HIWZ07pSme8/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/HIWZ07pSme8/hqdefault.jpg",
+    "bpm": 94
   },
   {
     "title": "Jo Bhi Main",
@@ -483,7 +527,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 292,
     "youtubeId": "_kOzFMR9Hys",
-    "artwork": "https://i.ytimg.com/vi/_kOzFMR9Hys/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/_kOzFMR9Hys/hqdefault.jpg",
+    "bpm": 136
   },
   {
     "title": "Kun Faya Kun",
@@ -493,7 +538,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 488,
     "youtubeId": "0RDI9CMilhk",
-    "artwork": "https://i.ytimg.com/vi/0RDI9CMilhk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/0RDI9CMilhk/hqdefault.jpg",
+    "bpm": 88
   },
   {
     "title": "Nadaan Parinde",
@@ -503,7 +549,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 402,
     "youtubeId": "6MgsHSAcI9k",
-    "artwork": "https://i.ytimg.com/vi/6MgsHSAcI9k/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/6MgsHSAcI9k/hqdefault.jpg",
+    "bpm": 133
   },
   {
     "title": "Iktara",
@@ -513,7 +560,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 254,
     "youtubeId": "ZlOZktsODpA",
-    "artwork": "https://i.ytimg.com/vi/ZlOZktsODpA/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/ZlOZktsODpA/hqdefault.jpg",
+    "bpm": 81
   },
   {
     "title": "Kabira",
@@ -523,7 +571,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 251,
     "youtubeId": "jHNNMj5bNQw",
-    "artwork": "https://i.ytimg.com/vi/jHNNMj5bNQw/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/jHNNMj5bNQw/hqdefault.jpg",
+    "bpm": 84
   },
   {
     "title": "Tune Jo Na Kaha",
@@ -533,7 +582,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 306,
     "youtubeId": "N2uqwfcTktM",
-    "artwork": "https://i.ytimg.com/vi/N2uqwfcTktM/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/N2uqwfcTktM/hqdefault.jpg",
+    "bpm": 79
   },
   {
     "title": "Ranjha",
@@ -543,7 +593,8 @@ window.RIDE_TRACKS = [
     "genre": "Vibe",
     "duration": 194,
     "youtubeId": "V7LwfY5U5WI",
-    "artwork": "https://i.ytimg.com/vi/V7LwfY5U5WI/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/V7LwfY5U5WI/hqdefault.jpg",
+    "bpm": 83
   },
   {
     "title": "Liggi",
@@ -553,7 +604,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 192,
     "youtubeId": "6BYIKEH0RCQ",
-    "artwork": "https://i.ytimg.com/vi/6BYIKEH0RCQ/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/6BYIKEH0RCQ/hqdefault.jpg",
+    "bpm": 102
   },
   {
     "title": "Sage",
@@ -563,7 +615,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 244,
     "youtubeId": "_kUrW9SEaJc",
-    "artwork": "https://i.ytimg.com/vi/_kUrW9SEaJc/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/_kUrW9SEaJc/hqdefault.jpg",
+    "bpm": 98
   },
   {
     "title": "Jeet",
@@ -573,7 +626,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 195,
     "youtubeId": "97NWNz9kgxU",
-    "artwork": "https://i.ytimg.com/vi/97NWNz9kgxU/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/97NWNz9kgxU/hqdefault.jpg",
+    "bpm": 112
   },
   {
     "title": "Chalo Chalein",
@@ -583,7 +637,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 245,
     "youtubeId": "SMYlmmHQ2IQ",
-    "artwork": "https://i.ytimg.com/vi/SMYlmmHQ2IQ/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/SMYlmmHQ2IQ/hqdefault.jpg",
+    "bpm": 122
   },
   {
     "title": "Sadda Haq",
@@ -593,7 +648,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 380,
     "youtubeId": "QTQVG5rSMkQ",
-    "artwork": "https://i.ytimg.com/vi/QTQVG5rSMkQ/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/QTQVG5rSMkQ/hqdefault.jpg",
+    "bpm": 97
   },
   {
     "title": "Ziddi Dil",
@@ -603,7 +659,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 305,
     "youtubeId": "puKD3nkB1h4",
-    "artwork": "https://i.ytimg.com/vi/puKD3nkB1h4/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/puKD3nkB1h4/hqdefault.jpg",
+    "bpm": 128
   },
   {
     "title": "Aazaadiyan",
@@ -613,7 +670,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 342,
     "youtubeId": "quZhvPsP4Q4",
-    "artwork": "https://i.ytimg.com/vi/quZhvPsP4Q4/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/quZhvPsP4Q4/hqdefault.jpg",
+    "bpm": 108
   },
   {
     "title": "Dhoom Machale",
@@ -623,7 +681,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 301,
     "youtubeId": "2uUmHTgT65I",
-    "artwork": "https://i.ytimg.com/vi/2uUmHTgT65I/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/2uUmHTgT65I/hqdefault.jpg",
+    "bpm": 101
   },
   {
     "title": "Dil Dhadakne Do",
@@ -633,7 +692,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 231,
     "youtubeId": "56ZzM4mz4yY",
-    "artwork": "https://i.ytimg.com/vi/56ZzM4mz4yY/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/56ZzM4mz4yY/hqdefault.jpg",
+    "bpm": 160
   },
   {
     "title": "Senorita",
@@ -643,7 +703,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 231,
     "youtubeId": "yDv0WSgXJVg",
-    "artwork": "https://i.ytimg.com/vi/yDv0WSgXJVg/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/yDv0WSgXJVg/hqdefault.jpg",
+    "bpm": 124
   },
   {
     "title": "Matargashti",
@@ -653,7 +714,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 265,
     "youtubeId": "6vKucgAeF_Q",
-    "artwork": "https://i.ytimg.com/vi/6vKucgAeF_Q/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/6vKucgAeF_Q/hqdefault.jpg",
+    "bpm": 100
   },
   {
     "title": "Kholo Kholo",
@@ -663,7 +725,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 394,
     "youtubeId": "FIaUYKLg5S4",
-    "artwork": "https://i.ytimg.com/vi/FIaUYKLg5S4/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/FIaUYKLg5S4/hqdefault.jpg",
+    "bpm": 84
   },
   {
     "title": "Allah Ke Bande",
@@ -673,7 +736,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 254,
     "youtubeId": "lph2oHvfNPU",
-    "artwork": "https://i.ytimg.com/vi/lph2oHvfNPU/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/lph2oHvfNPU/hqdefault.jpg",
+    "bpm": 126
   },
   {
     "title": "Badtameez Dil",
@@ -683,7 +747,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 271,
     "youtubeId": "II2EO3Nw4m0",
-    "artwork": "https://i.ytimg.com/vi/II2EO3Nw4m0/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/II2EO3Nw4m0/hqdefault.jpg",
+    "bpm": 106
   },
   {
     "title": "Gallan Goodiyaan",
@@ -693,7 +758,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 278,
     "youtubeId": "jCEdTq3j-0U",
-    "artwork": "https://i.ytimg.com/vi/jCEdTq3j-0U/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/jCEdTq3j-0U/hqdefault.jpg",
+    "bpm": 120
   },
   {
     "title": "Subha Hone Na De",
@@ -703,7 +769,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 272,
     "youtubeId": "Y7G-tYRzwYY",
-    "artwork": "https://i.ytimg.com/vi/Y7G-tYRzwYY/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/Y7G-tYRzwYY/hqdefault.jpg",
+    "bpm": 131
   },
   {
     "title": "Mauja Hi Mauja",
@@ -713,7 +780,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 228,
     "youtubeId": "PaDaoNnOQaM",
-    "artwork": "https://i.ytimg.com/vi/PaDaoNnOQaM/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/PaDaoNnOQaM/hqdefault.jpg",
+    "bpm": 105
   },
   {
     "title": "Tanha Dil",
@@ -723,7 +791,8 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 240,
     "youtubeId": "64KSVbMDr0c",
-    "artwork": "https://i.ytimg.com/vi/64KSVbMDr0c/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/64KSVbMDr0c/hqdefault.jpg",
+    "bpm": 100
   },
   {
     "title": "Manja",
@@ -733,6 +802,7 @@ window.RIDE_TRACKS = [
     "genre": "Energy",
     "duration": 175,
     "youtubeId": "YKcmMmJlKNk",
-    "artwork": "https://i.ytimg.com/vi/YKcmMmJlKNk/hqdefault.jpg"
+    "artwork": "https://i.ytimg.com/vi/YKcmMmJlKNk/hqdefault.jpg",
+    "bpm": 106
   }
 ];
