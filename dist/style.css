@@ -4,6 +4,11 @@
   font-display: swap;
 }
 @font-face {
+  font-family: Allison;
+  src: url("assets/allison.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
   font-family: "Source Sans 3";
   src: url("assets/source-sans-3.woff2") format("woff2");
   font-weight: 200 900;
@@ -38,7 +43,12 @@ button:disabled { opacity: .38; cursor: default; }
   max-width: calc(100% - 2 * var(--edge)); font: 400 clamp(2.8rem, 5.3vw, 6.2rem)/1.05 Baskervville, Georgia, serif;
   letter-spacing: -.045em; text-wrap: balance; text-shadow: 0 1px 9px rgb(10 12 10 / 24%);
 }
-#ride-title span { white-space: nowrap; }
+#ride-title span {
+  display: inline-block; white-space: nowrap;
+  font-family: Allison, "Brush Script MT", cursive; font-size: 1.5em; font-weight: 400;
+  line-height: .82; letter-spacing: .01em; margin-left: .06em;
+  text-shadow: 0 2px 14px rgb(10 12 10 / 45%);
+}
 .tuned-in #ride-title {
   left: var(--edge); top: max(22px, env(safe-area-inset-top)); bottom: auto;
   font-size: clamp(1.15rem, 1.65vw, 1.65rem); line-height: 1.2; letter-spacing: -.035em;
