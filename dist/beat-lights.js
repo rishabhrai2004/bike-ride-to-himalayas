@@ -230,43 +230,43 @@
       float d2 = exp(-length(wp - c2) * (2.5 - b * 1.10));
       float d3 = exp(-length(wp - c3) * (2.6 - k * 1.05));
 
-      float bassGlow = 0.08 + pow(b, 1.15) * 1.05 + k * 0.38;
+      float bassGlow = 0.28 + pow(b, 1.05) * 1.55 + k * 0.72;
       vec3 col = u_c0;
-      col += u_c1 * d1 * bassGlow * 0.95;
-      col += u_c2 * d2 * bassGlow * 0.95;
-      col += u_c3 * d3 * bassGlow * 0.85;
+      col += u_c1 * d1 * bassGlow * 1.25;
+      col += u_c2 * d2 * bassGlow * 1.25;
+      col += u_c3 * d3 * bassGlow * 1.15;
 
       // Sharp electric liquid folds lit exclusively by bass
       float f = fbm(wp * 1.55);
-      float ridge = pow(clamp(1.0 - abs(f * 2.0), 0.0, 1.0), 5.0);
-      col += mix(u_c1, u_c2, 0.5 + 0.5 * sin(t)) * ridge * (0.04 + b * 0.62 + k * 0.35);
+      float ridge = pow(clamp(1.0 - abs(f * 2.0), 0.0, 1.0), 4.2);
+      col += mix(u_c1, u_c2, 0.5 + 0.5 * sin(t)) * ridge * (0.14 + b * 0.95 + k * 0.55);
 
-      // Sub-bass horizon seismic waves (flat when bass is 0, erupting strictly on bass)
+      // Sub-bass horizon seismic waves (calm baseline, erupting strictly on bass)
       for (int i = 0; i < 4; i++) {
         float fi = float(i);
-        float amp = (0.008 + b * 0.16 + k * 0.07) * (1.0 - fi * 0.16);
+        float amp = (0.012 + b * 0.19 + k * 0.09) * (1.0 - fi * 0.16);
         float n = snoise(vec2(p.x * (1.6 + fi * 0.55) + t * 0.9, fi * 3.1));
         float wave = sin(p.x * (3.2 + fi * 1.4) - t * (1.5 + fi * 0.3)) * amp + n * amp * 0.55;
-        float env = exp(-p.x * p.x * 0.48);
+        float env = exp(-p.x * p.x * 0.45);
         float yPos = wave * env;
         float dist = abs(p.y - yPos);
-        float beam = (0.0012 + b * 0.0042) / (dist + 0.0015);
+        float beam = (0.0020 + b * 0.0055) / (dist + 0.0016);
         vec3 lineCol = i == 0 ? u_c1 : (i == 1 ? u_c2 : (i == 2 ? u_c3 : mix(u_c1, u_c3, 0.5)));
-        col += lineCol * beam * env * (0.16 + b * 0.92 + k * 0.40);
+        col += lineCol * beam * env * (0.28 + b * 1.15 + k * 0.55);
       }
 
       // Prismatic RGB chromatic shockwave on bass kick
       float distCenter = length(p * vec2(0.82, 1.12));
       float rRadius = u_wave * 1.35;
-      float disp = 0.018 * (0.3 + k);
-      float ringR = exp(-abs(distCenter - (rRadius + disp)) * 24.0);
-      float ringG = exp(-abs(distCenter - rRadius) * 24.0);
-      float ringB = exp(-abs(distCenter - (rRadius - disp)) * 24.0);
-      float ringFade = (1.0 - smoothstep(0.30, 1.0, u_wave)) * (0.12 + k * 0.85 + b * 0.35);
-      col += (u_c2 * ringR + u_c3 * ringG + u_c1 * ringB) * ringFade * 0.72;
+      float disp = 0.022 * (0.35 + k);
+      float ringR = exp(-abs(distCenter - (rRadius + disp)) * 22.0);
+      float ringG = exp(-abs(distCenter - rRadius) * 22.0);
+      float ringB = exp(-abs(distCenter - (rRadius - disp)) * 22.0);
+      float ringFade = (1.0 - smoothstep(0.30, 1.0, u_wave)) * (0.18 + k * 1.15 + b * 0.45);
+      col += (u_c2 * ringR + u_c3 * ringG + u_c1 * ringB) * ringFade * 0.95;
 
       // Central subwoofer core pulse
-      float coreHalo = exp(-distCenter * (4.2 - b * 1.8)) * (0.06 + b * 0.65 + k * 0.45);
+      float coreHalo = exp(-distCenter * (3.8 - b * 1.8)) * (0.12 + b * 0.85 + k * 0.65);
       col += mix(u_c1, u_c2, 0.5) * coreHalo;
 
       return col;
