@@ -59,31 +59,32 @@ button:disabled { opacity: .38; cursor: default; }
 }
 .corner-button { top: max(12px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); z-index: 4; }
 .beat-button { right: calc(max(14px, env(safe-area-inset-right)) + 52px); }
+.bass-button { right: calc(max(14px, env(safe-area-inset-right)) + 104px); }
 .corner-button .icon { width: 15px; height: 15px; }
-.beat-button .icon { width: 17px; height: 17px; }
+.beat-button .icon, .bass-button .icon { width: 17px; height: 17px; }
 .corner-button:hover, #motion:hover { background: radial-gradient(circle at center, rgb(24 28 25 / 92%) 0 49%, transparent 52%); }
 #beat-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
   opacity: 0; transition: opacity .55s ease;
 }
-body.beat-lights .ride { background: #05050a; }
-body.beat-lights #ride-video { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
-body.beat-lights .scene-tools { display: none; }
-body.beat-lights #beat-canvas { opacity: 1; }
-body.beat-lights .beat-button {
+body.beat-lights .ride, body.bass-mode .ride { background: #040308; }
+body.beat-lights #ride-video, body.bass-mode #ride-video { opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+body.beat-lights .scene-tools, body.bass-mode .scene-tools { display: none; }
+body.beat-lights #beat-canvas, body.bass-mode #beat-canvas { opacity: 1; }
+body.beat-lights .beat-button, body.bass-mode .bass-button {
   color: hsl(var(--beat-hue, 195) 100% 78%);
-  box-shadow: 0 0 18px hsl(var(--beat-hue, 195) 95% 60% / calc(.38 + var(--beat-energy, 0) * .5));
+  box-shadow: 0 0 18px hsl(var(--beat-hue, 195) 95% 60% / calc(.38 + var(--beat-energy, 0) * .55));
 }
-body.beat-lights .play-disc {
-  box-shadow: 0 0 calc(12px + var(--beat-energy, 0) * 28px) hsl(var(--beat-hue, 195) 95% 66% / calc(.3 + var(--beat-energy, 0) * .58));
+body.beat-lights .play-disc, body.bass-mode .play-disc {
+  box-shadow: 0 0 calc(12px + var(--beat-energy, 0) * 32px) hsl(var(--beat-hue, 195) 100% 66% / calc(.3 + var(--beat-energy, 0) * .65));
 }
-body.beat-lights .ride::before {
-  background: linear-gradient(to top, rgb(5 5 10 / 78%), rgb(5 5 10 / 16%) 28%, transparent 52%);
+body.beat-lights .ride::before, body.bass-mode .ride::before {
+  background: linear-gradient(to top, rgb(4 3 8 / 78%), rgb(4 3 8 / 16%) 28%, transparent 52%);
 }
-body.beat-lights .ride::after {
+body.beat-lights .ride::after, body.bass-mode .ride::after {
   opacity: 1;
   height: 100%;
-  background: radial-gradient(circle at 50% 48%, transparent 45%, hsl(var(--beat-hue2, 275) 85% 42% / calc(.05 + var(--beat-energy, 0) * .16)) 100%);
+  background: radial-gradient(circle at 50% 48%, transparent 45%, hsl(var(--beat-hue2, 275) 95% 50% / calc(.05 + var(--beat-energy, 0) * .22)) 100%);
 }
 .scene-tools { right: var(--edge); bottom: var(--base); display: flex; align-items: center; gap: 7px; }
 #motion .icon { width: 13px; height: 13px; }
@@ -150,14 +151,16 @@ input[type=range]::-moz-range-thumb { width: 9px; height: 9px; border: 0; backgr
 #youtube-pool { position: fixed; right: 0; bottom: 0; width: 240px; height: 135px; opacity: 0; pointer-events: none; z-index: -1; overflow: hidden; }
 .yt-slot { position: absolute; inset: 0; width: 240px; height: 135px; }
 .focusing .ride::before, .focusing .ride::after, .focusing #ride-title, .focusing .deck { visibility: hidden; }
-body.beat-lights.focusing .ride::after { visibility: visible; }
+body.beat-lights.focusing .ride::after, body.bass-mode.focusing .ride::after { visibility: visible; }
 .focusing #ride-video { object-fit: contain; }
 .focusing .scene-tools { bottom: var(--base); }
 .focusing .media-stage { bottom: calc(var(--base) + 48px); }
 @media (max-width: 740px) {
   :root { --edge: 20px; --base: max(24px, env(safe-area-inset-bottom)); }
   #ride-title { font-size: clamp(2.7rem, 9vw, 4rem); max-width: min(9em, calc(100% - 2 * var(--edge))); bottom: calc(var(--base) + 108px); }
-  .tuned-in #ride-title { max-width: calc(100% - 135px); font-size: 1.27rem; }
+  .tuned-in #ride-title { max-width: calc(100% - 176px); font-size: 1.2rem; }
+  .beat-button { right: calc(max(14px, env(safe-area-inset-right)) + 48px); }
+  .bass-button { right: calc(max(14px, env(safe-area-inset-right)) + 96px); }
   .tuned-in .deck { grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px 5px; padding-top: 10px; }
   .track-now { gap: 8px; }
   #current-art { width: 36px; height: 36px; }

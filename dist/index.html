@@ -1273,10 +1273,10 @@
   <link rel="preload" href="assets/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/allison.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=sonic-aura-7">
+  <link rel="stylesheet" href="style.css?v=bass-prism-8">
   <script defer src="tracks.js?v=fix-gallan-5"></script>
   <script defer src="app.js?v=sonic-aura-7"></script>
-  <script defer src="beat-lights.js?v=sonic-aura-7"></script>
+  <script defer src="beat-lights.js?v=bass-prism-8"></script>
 </head>
 <body>
   <div id="youtube-pool" aria-hidden="true"></div>
@@ -1289,11 +1289,15 @@
     <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="i-lights" viewBox="0 0 24 24"><path d="M12 2.5 14.3 9l6.7 2.5-6.7 2.5L12 20.5 9.7 14 3 11.5 9.7 9z"/><path d="M18.8 3.6v3.2m-1.6-1.6h3.2M5.2 17.2v3.2m-1.6-1.6h3.2"/></symbol>
+    <symbol id="i-bass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7" stroke-dasharray="3.2 2.4"/><path d="M3.5 12h1.8m13.4 0h1.8M12 3.5v1.8m0 13.4v1.8"/></symbol>
   </svg>
   <main class="ride" aria-labelledby="ride-title">
     <video id="ride-video" src="assets/himalayan-ride-loop.mp4" poster="assets/himalayan-ride-poster.jpg"
            autoplay muted loop playsinline preload="auto" aria-label="A motorcycle ride toward the snow-capped Himalayas"></video>
     <canvas id="beat-canvas" aria-hidden="true" hidden></canvas>
+    <button id="bass-open" class="corner-button bass-button" type="button" aria-label="Enter bass prism mode" title="Bass prism mode" aria-pressed="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-bass"/></svg>
+    </button>
     <button id="beat-open" class="corner-button beat-button" type="button" aria-label="Enter sonic aura mode" title="Sonic aura mode" aria-pressed="false">
       <svg class="icon" aria-hidden="true"><use href="#i-lights"/></svg>
     </button>
