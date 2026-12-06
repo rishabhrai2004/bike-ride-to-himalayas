@@ -1,0 +1,19 @@
+{
+  "name": "Bike Ride to Himalayas",
+  "short_name": "Himalayas Ride",
+  "description": "A motorcycle rider's first-person view of the Indian Himalayas paired with a 20-song Hindi travel radio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#201f1c",
+  "theme_color": "#25231f",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "assets/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

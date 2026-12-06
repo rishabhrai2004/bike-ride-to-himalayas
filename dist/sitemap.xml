@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://bike-ride-to-himalayas.vercel.app/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg</image:loc>
+      <image:title>Bike Ride to Himalayas — First-Person Motorcycle View</image:title>
+      <image:caption>First-person motorcycle rider view heading toward the snow-capped Indian Himalayas at sunrise.</image:caption>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg</video:thumbnail_loc>
+      <video:title>Bike Ride to Himalayas — POV Motorcycle Ride Loop</video:title>
+      <video:description>Uninterrupted first-person motorcycle ride on a mountain road heading straight toward a snow-capped Himalayan massif in clear morning light.</video:description>
+      <video:content_loc>https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-loop.mp4</video:content_loc>
+      <video:duration>6</video:duration>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://bike-ride-to-himalayas.vercel.app/llms.txt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://bike-ride-to-himalayas.vercel.app/llms-full.txt</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>

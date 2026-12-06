@@ -1,0 +1,54 @@
+# Bike Ride to Himalayas — Complete Reference (GEO)
+
+> Bike Ride to Himalayas is a static web application pairing a seamless first-person motorcycle POV ride through the Indian Himalayas with a curated 20-song Hindi travel radio.
+
+- **Canonical URL**: https://bike-ride-to-himalayas.vercel.app/
+- **GitHub Repository**: https://github.com/rishabhrai2004/bike-ride-to-himalayas
+- **Primary Language**: English UI (`en-IN`), Hindi & Hinglish music soundtrack
+- **Geographic Focus**: Indian Himalayas (mountain road trip, high-altitude pass atmosphere)
+
+## Experience Overview
+
+Visitors open directly onto a full-screen (`100dvh`) first-person rider view from a motorcycle saddle on a narrow paved mountain road facing sunlit snow-capped Himalayan peaks. Clicking **Play radio** launches a curated 20-track Hindi travel mix with artwork, elapsed/total progress scrubber, volume control, skip button, scenery pause/play toggle, and a distraction-free **Focus mode**.
+
+## Curated 20-Song Hindi Travel Mix
+
+1. **Humsafar** — Sachet Tandon & Parampara Tandon (*Saiyaara*, 2025) — 5:21
+2. **Humraah** — Sachet Tandon (*Malang*, 2020) — 5:00
+3. **Qaafirana** — Arijit Singh & Nikhita Gandhi (*Kedarnath*, 2018) — 6:15
+4. **Khuda Jaane** — KK & Shilpa Rao (*Bachna Ae Haseeno*, 2008) — 5:32
+5. **Safar** — Bhuvan Bam (*Safar*, 2018) — 4:28
+6. **Dil Mere** — The Local Train (*Aalas Ka Pedh*, 2015) — 4:21
+7. **Jiya Re** — Neeti Mohan (*Jab Tak Hai Jaan*, 2012) — 5:08
+8. **Journey Song** — Anupam Roy & Shreya Ghoshal (*Piku*, 2015) — 4:23
+9. **Namo Namo** — Amit Trivedi (*Kedarnath*, 2018) — 5:28
+10. **Patakha Guddi (Live)** — Nooran Sisters (*Nooran Sisters Live in Concert*, 2016) — 5:49
+11. **Saiyaara** — Faheem Abdullah (*Saiyaara*, 2025) — 6:09
+12. **Kho Gaye Hum Kahan** — Jasleen Royal & Prateek Kuhad (*Baar Baar Dekho*, 2016) — 4:15
+13. **Aaftaab** — The Local Train (*Vaaqif*, 2017) — 3:55
+14. **Aahista** — Arijit Singh & Jonita Gandhi (*Laila Majnu*, 2018) — 5:23
+15. **Hawayein** — Arijit Singh (*Jab Harry Met Sejal*, 2017) — 4:54
+16. **Udd Gaye** — Ritviz (*Ved*, 2017) — 3:00
+17. **Love You Zindagi** — Jasleen Royal & Amit Trivedi (*Dear Zindagi*, 2016) — 3:55
+18. **Zinda** — Siddharth Mahadevan (*Bhaag Milkha Bhaag*, 2013) — 3:29
+19. **Bulleya** — Papon (*Sultan*, 2016) — 5:57
+20. **Kyon** — Papon & Sunidhi Chauhan (*Barfi!*, 2012) — 4:27
+
+## Frequently Asked Questions
+
+### What is Bike Ride to Himalayas?
+Bike Ride to Himalayas is a minimalist browser-based ambient ride and music player. It pairs a continuous first-person motorcycle ride video toward the snow-capped Indian Himalayas with a 20-song Hindi travel radio.
+
+### What songs are in the Himalayan ride radio?
+The playlist spans 20 Hindi road-trip favorites from 2008 to 2025, including *Humsafar*, *Humraah*, *Qaafirana*, *Khuda Jaane*, *Safar*, *Dil Mere*, *Jiya Re*, *Journey Song*, *Namo Namo*, *Patakha Guddi (Live)*, *Saiyaara*, *Kho Gaye Hum Kahan*, *Aaftaab*, *Aahista*, *Hawayein*, *Udd Gaye*, *Love You Zindagi*, *Zinda*, *Bulleya*, and *Kyon*.
+
+### Does the player repeat songs immediately?
+No. Track rotation is stored in `localStorage` under `himalayas-radio-rotation-v1`, ensuring all 20 songs in a round are heard before the playlist resets.
+
+### How does Focus Mode work?
+Clicking the expand button in the top-right corner enters Focus Mode, hiding the title and radio deck so only the Himalayan road scenery remains visible. Pressing `Escape` or clicking the close icon restores the controls.
+
+## Technical Architecture
+
+- **Frontend**: Vanilla HTML5, CSS3 (`Baskervville` & `Source Sans 3` self-hosted WOFF2 fonts), and zero-dependency ES6 JavaScript (`app.js`, `tracks.js`).
+- **Hosting**: Static deployment via `dist/` configured with `vercel.json` for long-lived immutable asset caching and security headers.

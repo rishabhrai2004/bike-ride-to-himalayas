@@ -1,13 +1,167 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#25231f">
-  <meta name="description" content="A motorcycle rider’s view of the Himalayas and a twenty-song Hindi travel mix.">
+  <title>Bike Ride to Himalayas — POV Motorcycle Ride &amp; 20-Song Hindi Travel Radio</title>
+  <meta name="description" content="A first-person motorcycle ride toward the snow-capped Indian Himalayas paired with a curated twenty-song Hindi travel mix featuring Arijit Singh, The Local Train, Ritviz, KK, and Papon.">
+  <meta name="keywords" content="Bike Ride to Himalayas, Himalayan bike ride, Indian Himalayas motorcycle POV, Hindi travel songs, Hindi road trip playlist, ambient ride radio, Leh Ladakh vibe, mountain road trip music">
+  <meta name="author" content="Rishabh Rai">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Bike Ride to Himalayas</title>
+  <meta http-equiv="content-language" content="en-IN">
+
+  <!-- Geographic / Regional Metadata (GEO) -->
+  <meta name="geo.region" content="IN">
+  <meta name="geo.placename" content="Indian Himalayas">
+  <meta name="geo.position" content="32.2432;77.1892">
+  <meta name="ICBM" content="32.2432, 77.1892">
+
+  <!-- Canonical & Discovery Links -->
+  <link rel="canonical" href="https://bike-ride-to-himalayas.vercel.app/">
+  <link rel="alternate" hreflang="en-IN" href="https://bike-ride-to-himalayas.vercel.app/">
+  <link rel="alternate" hreflang="x-default" href="https://bike-ride-to-himalayas.vercel.app/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Context">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/mark.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/mark.svg?v=2">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Bike Ride to Himalayas">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="https://bike-ride-to-himalayas.vercel.app/">
+  <meta property="og:title" content="Bike Ride to Himalayas — POV Motorcycle Ride &amp; Hindi Travel Radio">
+  <meta property="og:description" content="Experience a motorcycle rider’s view of the snow-capped Indian Himalayas paired with a curated 20-song Hindi travel mix.">
+  <meta property="og:image" content="https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="First-person motorcycle rider view heading toward snow-capped Himalayan mountains at sunrise">
+  <meta property="og:video" content="https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-loop.mp4">
+  <meta property="og:video:type" content="video/mp4">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bike Ride to Himalayas — POV Motorcycle Ride &amp; Hindi Travel Radio">
+  <meta name="twitter:description" content="A motorcycle rider’s first-person view of the Indian Himalayas paired with a 20-song Hindi road trip mix.">
+  <meta name="twitter:image" content="https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg">
+  <meta name="twitter:image:alt" content="First-person motorcycle rider view heading toward snow-capped Himalayan peaks">
+
+  <!-- Structured Data for Search & Generative Engines (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://bike-ride-to-himalayas.vercel.app/#website",
+        "url": "https://bike-ride-to-himalayas.vercel.app/",
+        "name": "Bike Ride to Himalayas",
+        "description": "A motorcycle rider’s first-person view of the Indian Himalayas paired with a curated 20-song Hindi travel mix.",
+        "inLanguage": "en-IN"
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://bike-ride-to-himalayas.vercel.app/#app",
+        "url": "https://bike-ride-to-himalayas.vercel.app/",
+        "name": "Bike Ride to Himalayas",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "browserRequirements": "Requires HTML5 audio and video",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en-IN", "hi-IN"],
+        "spatialCoverage": {
+          "@type": "Place",
+          "name": "Indian Himalayas",
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "IN"
+          }
+        },
+        "image": "https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg",
+        "mainEntity": { "@id": "https://bike-ride-to-himalayas.vercel.app/#playlist" },
+        "subjectOf": { "@id": "https://bike-ride-to-himalayas.vercel.app/#video" }
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://bike-ride-to-himalayas.vercel.app/#video",
+        "name": "Bike Ride to Himalayas — First-Person Motorcycle POV Loop",
+        "description": "Uninterrupted forward ride from the saddle of a motorcycle in the Indian Himalayas, looking straight ahead at snow-capped peaks in clear morning light.",
+        "thumbnailUrl": "https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-poster.jpg",
+        "contentUrl": "https://bike-ride-to-himalayas.vercel.app/assets/himalayan-ride-loop.mp4",
+        "uploadDate": "2026-12-05T00:00:00+05:30",
+        "duration": "PT6S",
+        "encodingFormat": "video/mp4",
+        "contentLocation": {
+          "@type": "Place",
+          "name": "Indian Himalayas"
+        }
+      },
+      {
+        "@type": "MusicPlaylist",
+        "@id": "https://bike-ride-to-himalayas.vercel.app/#playlist",
+        "name": "Bike Ride to Himalayas — 20-Song Hindi Travel Mix",
+        "description": "A twenty-song Hindi travel and road trip radio mix featuring Bollywood, indie rock, Sufi, and electronic tracks.",
+        "numTracks": 20,
+        "track": [
+          { "@type": "MusicRecording", "position": 1, "name": "Humsafar", "byArtist": { "@type": "MusicGroup", "name": "Sachet Tandon & Parampara Tandon" }, "inAlbum": { "@type": "MusicAlbum", "name": "Saiyaara" }, "datePublished": "2025", "duration": "PT5M21S" },
+          { "@type": "MusicRecording", "position": 2, "name": "Humraah", "byArtist": { "@type": "MusicGroup", "name": "Sachet Tandon" }, "inAlbum": { "@type": "MusicAlbum", "name": "Malang" }, "datePublished": "2020", "duration": "PT5M" },
+          { "@type": "MusicRecording", "position": 3, "name": "Qaafirana", "byArtist": { "@type": "MusicGroup", "name": "Arijit Singh & Nikhita Gandhi" }, "inAlbum": { "@type": "MusicAlbum", "name": "Kedarnath" }, "datePublished": "2018", "duration": "PT6M15S" },
+          { "@type": "MusicRecording", "position": 4, "name": "Khuda Jaane", "byArtist": { "@type": "MusicGroup", "name": "KK & Shilpa Rao" }, "inAlbum": { "@type": "MusicAlbum", "name": "Bachna Ae Haseeno" }, "datePublished": "2008", "duration": "PT5M32S" },
+          { "@type": "MusicRecording", "position": 5, "name": "Safar", "byArtist": { "@type": "MusicGroup", "name": "Bhuvan Bam" }, "inAlbum": { "@type": "MusicAlbum", "name": "Safar" }, "datePublished": "2018", "duration": "PT4M28S" },
+          { "@type": "MusicRecording", "position": 6, "name": "Dil Mere", "byArtist": { "@type": "MusicGroup", "name": "The Local Train" }, "inAlbum": { "@type": "MusicAlbum", "name": "Aalas Ka Pedh" }, "datePublished": "2015", "duration": "PT4M21S" },
+          { "@type": "MusicRecording", "position": 7, "name": "Jiya Re", "byArtist": { "@type": "MusicGroup", "name": "Neeti Mohan" }, "inAlbum": { "@type": "MusicAlbum", "name": "Jab Tak Hai Jaan" }, "datePublished": "2012", "duration": "PT5M8S" },
+          { "@type": "MusicRecording", "position": 8, "name": "Journey Song", "byArtist": { "@type": "MusicGroup", "name": "Anupam Roy & Shreya Ghoshal" }, "inAlbum": { "@type": "MusicAlbum", "name": "Piku" }, "datePublished": "2015", "duration": "PT4M23S" },
+          { "@type": "MusicRecording", "position": 9, "name": "Namo Namo", "byArtist": { "@type": "MusicGroup", "name": "Amit Trivedi" }, "inAlbum": { "@type": "MusicAlbum", "name": "Kedarnath" }, "datePublished": "2018", "duration": "PT5M28S" },
+          { "@type": "MusicRecording", "position": 10, "name": "Patakha Guddi (Live)", "byArtist": { "@type": "MusicGroup", "name": "Nooran Sisters" }, "inAlbum": { "@type": "MusicAlbum", "name": "Nooran Sisters Live in Concert" }, "datePublished": "2016", "duration": "PT5M49S" },
+          { "@type": "MusicRecording", "position": 11, "name": "Saiyaara", "byArtist": { "@type": "MusicGroup", "name": "Faheem Abdullah" }, "inAlbum": { "@type": "MusicAlbum", "name": "Saiyaara" }, "datePublished": "2025", "duration": "PT6M9S" },
+          { "@type": "MusicRecording", "position": 12, "name": "Kho Gaye Hum Kahan", "byArtist": { "@type": "MusicGroup", "name": "Jasleen Royal & Prateek Kuhad" }, "inAlbum": { "@type": "MusicAlbum", "name": "Baar Baar Dekho" }, "datePublished": "2016", "duration": "PT4M15S" },
+          { "@type": "MusicRecording", "position": 13, "name": "Aaftaab", "byArtist": { "@type": "MusicGroup", "name": "The Local Train" }, "inAlbum": { "@type": "MusicAlbum", "name": "Vaaqif" }, "datePublished": "2017", "duration": "PT3M55S" },
+          { "@type": "MusicRecording", "position": 14, "name": "Aahista", "byArtist": { "@type": "MusicGroup", "name": "Arijit Singh & Jonita Gandhi" }, "inAlbum": { "@type": "MusicAlbum", "name": "Laila Majnu" }, "datePublished": "2018", "duration": "PT5M23S" },
+          { "@type": "MusicRecording", "position": 15, "name": "Hawayein", "byArtist": { "@type": "MusicGroup", "name": "Arijit Singh" }, "inAlbum": { "@type": "MusicAlbum", "name": "Jab Harry Met Sejal" }, "datePublished": "2017", "duration": "PT4M54S" },
+          { "@type": "MusicRecording", "position": 16, "name": "Udd Gaye", "byArtist": { "@type": "MusicGroup", "name": "Ritviz" }, "inAlbum": { "@type": "MusicAlbum", "name": "Ved" }, "datePublished": "2017", "duration": "PT3M" },
+          { "@type": "MusicRecording", "position": 17, "name": "Love You Zindagi", "byArtist": { "@type": "MusicGroup", "name": "Jasleen Royal & Amit Trivedi" }, "inAlbum": { "@type": "MusicAlbum", "name": "Dear Zindagi" }, "datePublished": "2016", "duration": "PT3M55S" },
+          { "@type": "MusicRecording", "position": 18, "name": "Zinda", "byArtist": { "@type": "MusicGroup", "name": "Siddharth Mahadevan" }, "inAlbum": { "@type": "MusicAlbum", "name": "Bhaag Milkha Bhaag" }, "datePublished": "2013", "duration": "PT3M29S" },
+          { "@type": "MusicRecording", "position": 19, "name": "Bulleya", "byArtist": { "@type": "MusicGroup", "name": "Papon" }, "inAlbum": { "@type": "MusicAlbum", "name": "Sultan" }, "datePublished": "2016", "duration": "PT5M57S" },
+          { "@type": "MusicRecording", "position": 20, "name": "Kyon", "byArtist": { "@type": "MusicGroup", "name": "Papon & Sunidhi Chauhan" }, "inAlbum": { "@type": "MusicAlbum", "name": "Barfi!" }, "datePublished": "2012", "duration": "PT4M27S" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bike-ride-to-himalayas.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Bike Ride to Himalayas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bike Ride to Himalayas is a minimalist interactive web experience combining a first-person motorcycle ride toward the snow-capped Indian Himalayas with a curated 20-song Hindi travel radio."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which songs are included in the Himalayan ride radio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 20-track Hindi travel mix includes Humsafar, Humraah, Qaafirana, Khuda Jaane, Safar, Dil Mere, Jiya Re, Journey Song, Namo Namo, Patakha Guddi (Live), Saiyaara, Kho Gaye Hum Kahan, Aaftaab, Aahista, Hawayein, Udd Gaye, Love You Zindagi, Zinda, Bulleya, and Kyon."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Focus Mode work on Bike Ride to Himalayas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clicking the expand icon in the top-right corner enters Focus Mode, hiding the title and player deck to display only the Himalayan motorcycle road scenery while your music keeps playing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <link rel="preload" href="assets/himalayan-ride-poster.jpg" as="image" fetchpriority="high">
   <link rel="preload" href="assets/baskervville.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
@@ -58,5 +212,33 @@
     </section>
   </main>
   <audio id="song-audio" preload="none"></audio>
+  <noscript>
+    <section aria-label="About Bike Ride to Himalayas and Tracklist">
+      <h2>Bike Ride to Himalayas — 20-Song Hindi Travel Mix</h2>
+      <p>Enable JavaScript to listen to the interactive ride radio alongside the first-person motorcycle ride through the Indian Himalayas.</p>
+      <ol>
+        <li>Humsafar — Sachet Tandon &amp; Parampara Tandon (Saiyaara, 2025)</li>
+        <li>Humraah — Sachet Tandon (Malang, 2020)</li>
+        <li>Qaafirana — Arijit Singh &amp; Nikhita Gandhi (Kedarnath, 2018)</li>
+        <li>Khuda Jaane — KK &amp; Shilpa Rao (Bachna Ae Haseeno, 2008)</li>
+        <li>Safar — Bhuvan Bam (Safar, 2018)</li>
+        <li>Dil Mere — The Local Train (Aalas Ka Pedh, 2015)</li>
+        <li>Jiya Re — Neeti Mohan (Jab Tak Hai Jaan, 2012)</li>
+        <li>Journey Song — Anupam Roy &amp; Shreya Ghoshal (Piku, 2015)</li>
+        <li>Namo Namo — Amit Trivedi (Kedarnath, 2018)</li>
+        <li>Patakha Guddi (Live) — Nooran Sisters (Nooran Sisters Live in Concert, 2016)</li>
+        <li>Saiyaara — Faheem Abdullah (Saiyaara, 2025)</li>
+        <li>Kho Gaye Hum Kahan — Jasleen Royal &amp; Prateek Kuhad (Baar Baar Dekho, 2016)</li>
+        <li>Aaftaab — The Local Train (Vaaqif, 2017)</li>
+        <li>Aahista — Arijit Singh &amp; Jonita Gandhi (Laila Majnu, 2018)</li>
+        <li>Hawayein — Arijit Singh (Jab Harry Met Sejal, 2017)</li>
+        <li>Udd Gaye — Ritviz (Ved, 2017)</li>
+        <li>Love You Zindagi — Jasleen Royal &amp; Amit Trivedi (Dear Zindagi, 2016)</li>
+        <li>Zinda — Siddharth Mahadevan (Bhaag Milkha Bhaag, 2013)</li>
+        <li>Bulleya — Papon (Sultan, 2016)</li>
+        <li>Kyon — Papon &amp; Sunidhi Chauhan (Barfi!, 2012)</li>
+      </ol>
+    </section>
+  </noscript>
 </body>
 </html>
