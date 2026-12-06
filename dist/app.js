@@ -11,7 +11,7 @@
   const upNextEl = id("up-next");
   const seek = id("seek");
   const volume = id("volume");
-  const GENRES = ["All", "Road Trip", "Indie & Folk", "Sufi & Soulful", "Romantic & Acoustic", "Rock & High-Energy"];
+  const GENRES = ["All", "Road Trip", "Vibe", "Energy"];
   const genreKey = "himalayas-radio-genre-v1";
   const rotationKey = "himalayas-radio-rotation-v1";
   let activeGenre = "All";

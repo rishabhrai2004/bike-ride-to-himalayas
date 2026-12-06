@@ -1,6 +1,6 @@
 # Bike Ride to Himalayas — Complete Reference (GEO)
 
-> Bike Ride to Himalayas is a static web application pairing a seamless first-person motorcycle POV ride through the Indian Himalayas with a curated 70-song Hindi travel radio organized into five genres.
+> Bike Ride to Himalayas is a static web application pairing a seamless first-person motorcycle POV ride through the Indian Himalayas with a curated 70-song Hindi radio across Road Trip, Vibe, and Energy moods.
 
 - **Canonical URL**: https://bike-ride-to-himalayas.vercel.app/
 - **GitHub Repository**: https://github.com/rishabhrai2004/bike-ride-to-himalayas
@@ -9,108 +9,88 @@
 
 ## Experience Overview
 
-Visitors open directly onto a full-screen (`100dvh`) first-person rider view from a motorcycle saddle on a narrow paved mountain road facing sunlit snow-capped Himalayan peaks. Riders can select a genre pill (**All**, **Road Trip**, **Indie & Folk**, **Sufi & Soulful**, **Romantic & Acoustic**, or **Rock & High-Energy**) and click **Play radio** to stream the soundtrack while the player automatically preloads the next 2 upcoming tracks.
+Visitors open directly onto a full-screen (`100dvh`) first-person rider view from a motorcycle saddle on a narrow paved mountain road facing sunlit snow-capped Himalayan peaks. Riders can select **All**, **Road Trip**, **Vibe**, or **Energy** and click **Play radio** while the player preloads the next 2 upcoming tracks invisibly in the background.
 
-## Curated 70-Song Hindi Travel Mix by Genre
+## Curated 70-Song Ride Mix by Mood
 
-### Road Trip (14 Songs)
+### Road Trip (23 Songs)
 
 1. **Humraah** — Sachet Tandon (*Malang*, 2020) — 5:00
-2. **Jiya Re** — Neeti Mohan (*Jab Tak Hai Jaan*, 2012) — 5:08
-3. **Journey Song** — Anupam Roy & Shreya Ghoshal (*Piku*, 2015) — 4:23
-4. **Love You Zindagi** — Jasleen Royal & Amit Trivedi (*Dear Zindagi*, 2016) — 3:55
-5. **Ilahi** — Arijit Singh (*Yeh Jawaani Hai Deewani*, 2013) — 3:23
-6. **Safarnama** — Lucky Ali (*Tamasha*, 2015) — 4:05
-7. **Yun Hi Chala Chal** — Udit Narayan, Hariharan & Kailash Kher (*Swades*, 2004) — 7:26
-8. **Dil Chahta Hai** — Shankar Mahadevan (*Dil Chahta Hai*, 2001) — 2:31
-9. **Khwabon Ke Parindey** — Alyssa Mendonsa & Mohit Chauhan (*Zindagi Na Milegi Dobara*, 2011) — 3:58
-10. **Sooraj Dooba Hain** — Arijit Singh & Aditi Singh Sharma (*Roy*, 2015) — 4:07
-11. **Aao Milo Chalo** — Shaan & Ustad Sultan Khan (*Jab We Met*, 2007) — 3:54
-12. **Hairat** — Lucky Ali (*Anjaana Anjaani*, 2010) — 4:28
-13. **Matargashti** — Mohit Chauhan (*Tamasha*, 2015) — 4:25
-14. **Tanha Dil** — Shaan (*Tanha Dil*, 2000) — 4:00
+2. **Qaafirana** — Arijit Singh & Nikhita Gandhi (*Kedarnath*, 2018) — 6:15
+3. **Safar** — Bhuvan Bam (*Safar*, 2018) — 4:28
+4. **Jiya Re** — Neeti Mohan (*Jab Tak Hai Jaan*, 2012) — 5:08
+5. **Journey Song** — Anupam Roy & Shreya Ghoshal (*Piku*, 2015) — 4:23
+6. **Namo Namo** — Amit Trivedi (*Kedarnath*, 2018) — 5:28
+7. **Love You Zindagi** — Jasleen Royal & Amit Trivedi (*Dear Zindagi*, 2016) — 3:55
+8. **Ilahi** — Arijit Singh (*Yeh Jawaani Hai Deewani*, 2013) — 3:23
+9. **Safarnama** — Lucky Ali (*Tamasha*, 2015) — 4:05
+10. **Yun Hi Chala Chal** — Udit Narayan, Hariharan & Kailash Kher (*Swades*, 2004) — 7:26
+11. **Khwabon Ke Parindey** — Alyssa Mendonsa & Mohit Chauhan (*Zindagi Na Milegi Dobara*, 2011) — 3:58
+12. **Sooraj Dooba Hain** — Arijit Singh & Aditi Singh Sharma (*Roy*, 2015) — 4:07
+13. **Aao Milo Chalo** — Shaan & Ustad Sultan Khan (*Jab We Met*, 2007) — 3:54
+14. **Hairat** — Lucky Ali (*Anjaana Anjaani*, 2010) — 4:28
+15. **Dil Chahta Hai** — Shankar Mahadevan (*Dil Chahta Hai*, 2001) — 2:31
+16. **Phir Se Ud Chala** — Mohit Chauhan (*Rockstar*, 2011) — 3:32
+17. **Challa** — Rabbi Shergill (*Jab Tak Hai Jaan*, 2012) — 5:11
+18. **Maahi Ve** — A.R. Rahman (*Highway*, 2014) — 2:23
+19. **Musafir** — Atif Aslam (*Sweetiee Weds NRI*, 2017) — 3:00
+20. **Sham** — Amit Trivedi & Nikhil D'Souza (*Aisha*, 2010) — 3:14
+21. **Roobaroo** — A.R. Rahman & Naresh Iyer (*Rang De Basanti*, 2006) — 4:41
+22. **Aaj Kal Zindagi** — Shankar Mahadevan (*Wake Up Sid*, 2009) — 4:06
+23. **Subah Subah** — Arijit Singh & Prakriti Kakar (*Sonu Ke Titu Ki Sweety*, 2018) — 2:35
 
-### Indie & Folk (14 Songs)
-
-1. **Safar** — Bhuvan Bam (*Safar*, 2018) — 4:28
-2. **Dil Mere** — The Local Train (*Aalas Ka Pedh*, 2015) — 4:21
-3. **Saiyaara** — Faheem Abdullah (*Saiyaara*, 2025) — 6:09
-4. **Kho Gaye Hum Kahan** — Jasleen Royal & Prateek Kuhad (*Baar Baar Dekho*, 2016) — 4:15
-5. **Aaftaab** — The Local Train (*Vaaqif*, 2017) — 3:55
-6. **Udd Gaye** — Ritviz (*Ved*, 2017) — 3:00
-7. **Choo Lo** — The Local Train (*Aalas Ka Pedh*, 2015) — 3:54
-8. **Alag Aasmaan** — Anuv Jain (*Alag Aasmaan*, 2020) — 3:45
-9. **Kasoor** — Prateek Kuhad (*Kasoor*, 2020) — 3:30
-10. **Baarishein** — Anuv Jain (*Baarishein*, 2018) — 3:27
-11. **Liggi** — Ritviz (*Dev*, 2019) — 3:12
-12. **Sage** — Ritviz (*Dev*, 2019) — 4:04
-13. **Husn** — Anuv Jain (*Husn*, 2023) — 3:59
-14. **Gul** — Anuv Jain (*Gul*, 2021) — 3:45
-
-### Sufi & Soulful (14 Songs)
-
-1. **Namo Namo** — Amit Trivedi (*Kedarnath*, 2018) — 5:28
-2. **Patakha Guddi (Live)** — Nooran Sisters (*Nooran Sisters Live in Concert*, 2016) — 5:49
-3. **Bulleya** — Papon (*Sultan*, 2016) — 5:57
-4. **Kun Faya Kun** — A.R. Rahman, Javed Ali & Mohit Chauhan (*Rockstar*, 2011) — 8:08
-5. **Nadaan Parinde** — A.R. Rahman & Mohit Chauhan (*Rockstar*, 2011) — 6:42
-6. **Arziyan** — Javed Ali & Kailash Kher (*Delhi-6*, 2009) — 3:11
-7. **Maula Mere Maula** — Roop Kumar Rathod (*Anwar*, 2007) — 4:48
-8. **Tere Bin** — Rabbi Shergill (*Delhi Heights*, 2007) — 5:23
-9. **Bulla Ki Jaana** — Rabbi Shergill (*Rabbi*, 2004) — 5:14
-10. **Tajdar-e-Haram** — Atif Aslam (*Coke Studio Season 8*, 2015) — 10:28
-11. **Afreen Afreen** — Rahat Fateh Ali Khan & Momina Mustehsan (*Coke Studio Season 9*, 2016) — 6:45
-12. **Aaj Ibadat** — Javed Bashir (*Bajirao Mastani*, 2015) — 4:38
-13. **Khwaja Mere Khwaja** — A.R. Rahman (*Jodhaa Akbar*, 2008) — 6:36
-14. **Iktara** — Kavita Seth & Amitabh Bhattacharya (*Wake Up Sid*, 2009) — 4:14
-
-### Romantic & Acoustic (14 Songs)
+### Vibe (24 Songs)
 
 1. **Humsafar** — Sachet Tandon & Parampara Tandon (*Saiyaara*, 2025) — 5:21
-2. **Qaafirana** — Arijit Singh & Nikhita Gandhi (*Kedarnath*, 2018) — 6:15
-3. **Khuda Jaane** — KK & Shilpa Rao (*Bachna Ae Haseeno*, 2008) — 5:32
-4. **Aahista** — Arijit Singh & Jonita Gandhi (*Laila Majnu*, 2018) — 5:23
-5. **Hawayein** — Arijit Singh (*Jab Harry Met Sejal*, 2017) — 4:54
-6. **Kyon** — Papon & Sunidhi Chauhan (*Barfi!*, 2012) — 4:27
-7. **Agar Tum Saath Ho** — Alka Yagnik & Arijit Singh (*Tamasha*, 2015) — 5:41
-8. **Kabira** — Tochi Raina & Rekha Bhardwaj (*Yeh Jawaani Hai Deewani*, 2013) — 4:11
-9. **Tune Jo Na Kaha** — Mohit Chauhan (*New York*, 2009) — 5:06
-10. **Shayad** — Arijit Singh (*Love Aaj Kal*, 2020) — 3:10
-11. **Kesariya** — Arijit Singh (*Brahmastra*, 2022) — 4:25
-12. **Tera Ban Jaunga** — Akhil Sachdeva & Tulsi Kumar (*Kabir Singh*, 2019) — 4:16
-13. **Phir Le Aya Dil (Reprise)** — Arijit Singh (*Barfi!*, 2012) — 2:20
-14. **Raabta** — Arijit Singh (*Agent Vinod*, 2012) — 3:13
+2. **Khuda Jaane** — KK & Shilpa Rao (*Bachna Ae Haseeno*, 2008) — 5:32
+3. **Dil Mere** — The Local Train (*Aalas Ka Pedh*, 2015) — 4:21
+4. **Saiyaara** — Faheem Abdullah (*Saiyaara*, 2025) — 6:09
+5. **Kho Gaye Hum Kahan** — Jasleen Royal & Prateek Kuhad (*Baar Baar Dekho*, 2016) — 4:15
+6. **Aaftaab** — The Local Train (*Vaaqif*, 2017) — 3:55
+7. **Aahista** — Arijit Singh & Jonita Gandhi (*Laila Majnu*, 2018) — 5:23
+8. **Hawayein** — Arijit Singh (*Jab Harry Met Sejal*, 2017) — 4:54
+9. **Kyon** — Papon & Sunidhi Chauhan (*Barfi!*, 2012) — 4:27
+10. **Choo Lo** — The Local Train (*Aalas Ka Pedh*, 2015) — 3:54
+11. **Alag Aasmaan** — Anuv Jain (*Alag Aasmaan*, 2020) — 3:45
+12. **Kasoor** — Prateek Kuhad (*Kasoor*, 2020) — 3:30
+13. **Baarishein** — Anuv Jain (*Baarishein*, 2018) — 3:27
+14. **Gul** — Anuv Jain (*Gul*, 2021) — 3:45
+15. **Husn** — Anuv Jain (*Husn*, 2023) — 3:59
+16. **cold/mess** — Prateek Kuhad (*cold/mess*, 2018) — 6:07
+17. **Tum Ho** — Mohit Chauhan & Suzanne D'Mello (*Rockstar*, 2011) — 5:11
+18. **Jo Bhi Main** — Mohit Chauhan (*Rockstar*, 2011) — 4:52
+19. **Kun Faya Kun** — A.R. Rahman, Javed Ali & Mohit Chauhan (*Rockstar*, 2011) — 8:08
+20. **Nadaan Parinde** — A.R. Rahman & Mohit Chauhan (*Rockstar*, 2011) — 6:42
+21. **Iktara** — Kavita Seth & Amitabh Bhattacharya (*Wake Up Sid*, 2009) — 4:14
+22. **Kabira** — Tochi Raina & Rekha Bhardwaj (*Yeh Jawaani Hai Deewani*, 2013) — 4:11
+23. **Tune Jo Na Kaha** — Mohit Chauhan (*New York*, 2009) — 5:06
+24. **Ranjha** — B Praak & Jasleen Royal (*Shershaah*, 2021) — 3:14
 
-### Rock & High-Energy (14 Songs)
+### Energy (23 Songs)
 
-1. **Zinda** — Siddharth Mahadevan (*Bhaag Milkha Bhaag*, 2013) — 3:29
-2. **Sadda Haq** — Mohit Chauhan (*Rockstar*, 2011) — 6:20
-3. **Phir Se Ud Chala** — Mohit Chauhan (*Rockstar*, 2011) — 3:32
-4. **Rock On!!** — Farhan Akhtar (*Rock On!!*, 2008) — 2:58
-5. **Socha Hai** — Farhan Akhtar (*Rock On!!*, 2008) — 3:43
-6. **Ziddi Dil** — Vishal Dadlani (*Mary Kom*, 2014) — 5:05
-7. **Aazaadiyan** — Amit Trivedi & Neuman Pinto (*Udaan*, 2010) — 5:42
-8. **Kar Har Maidaan Fateh** — Sukhwinder Singh & Shreya Ghoshal (*Sanju*, 2018) — 5:31
-9. **Roobaroo** — A.R. Rahman & Naresh Iyer (*Rang De Basanti*, 2006) — 4:41
-10. **Bhaag D.K. Bose** — Ram Sampath (*Delhi Belly*, 2011) — 3:10
-11. **Chak Lein De** — Kailash Kher (*Chandni Chowk to China*, 2009) — 4:23
-12. **Maeri** — Euphoria (*Dhoom Pichuck*, 2000) — 5:31
-13. **Dooba Dooba** — Silk Route (*Boondein*, 1998) — 5:10
-14. **Manja** — Amit Trivedi & Mohan Kannan (*Kai Po Che!*, 2013) — 2:55
-
-## Frequently Asked Questions
-
-### What is Bike Ride to Himalayas?
-Bike Ride to Himalayas is a minimalist browser-based ambient ride and music player. It pairs a continuous first-person motorcycle ride video toward the snow-capped Indian Himalayas with a 70-song Hindi travel radio.
-
-### What genres are included?
-The 70 songs are organized into five genres (14 tracks each): **Road Trip**, **Indie & Folk**, **Sufi & Soulful**, **Romantic & Acoustic**, and **Rock & High-Energy**.
-
-### How does the next-2-songs preloading work?
-As soon as a track plays or the genre changes, the player selects the next 2 upcoming tracks in that genre, displays them in the `Up next` line, and preloads their artwork, local audio blobs, and standby YouTube players in the background.
-
-### How does Focus Mode work?
-Clicking the expand button in the top-right corner enters Focus Mode, hiding the title and radio deck so only the Himalayan road scenery remains visible. Pressing `Escape` or clicking the close icon restores the controls.
+1. **Patakha Guddi (Live)** — Nooran Sisters (*Nooran Sisters Live in Concert*, 2016) — 5:49
+2. **Udd Gaye** — Ritviz (*Ved*, 2017) — 3:00
+3. **Zinda** — Siddharth Mahadevan (*Bhaag Milkha Bhaag*, 2013) — 3:29
+4. **Bulleya** — Papon (*Sultan*, 2016) — 5:57
+5. **Liggi** — Ritviz (*Dev*, 2019) — 3:12
+6. **Sage** — Ritviz (*Dev*, 2019) — 4:04
+7. **Jeet** — Ritviz (*Yuv*, 2018) — 3:15
+8. **Chalo Chalein** — Ritviz & Seedhe Maut (*Chalo Chalein*, 2019) — 4:05
+9. **Sadda Haq** — Mohit Chauhan (*Rockstar*, 2011) — 6:20
+10. **Ziddi Dil** — Vishal Dadlani (*Mary Kom*, 2014) — 5:05
+11. **Aazaadiyan** — Amit Trivedi & Neuman Pinto (*Udaan*, 2010) — 5:42
+12. **Dhoom Machale** — Sunidhi Chauhan (*Dhoom*, 2004) — 5:01
+13. **Dil Dhadakne Do** — Priyanka Chopra & Farhan Akhtar (*Dil Dhadakne Do*, 2015) — 3:51
+14. **Senorita** — Farhan Akhtar, Hrithik Roshan & Abhay Deol (*Zindagi Na Milegi Dobara*, 2011) — 3:51
+15. **Matargashti** — Mohit Chauhan (*Tamasha*, 2015) — 4:25
+16. **Kholo Kholo** — Raman Mahadevan (*Taare Zameen Par*, 2007) — 6:34
+17. **Allah Ke Bande** — Kailash Kher (*Waisa Bhi Hota Hai Part II*, 2003) — 4:14
+18. **Badtameez Dil** — Benny Dayal & Shefali Alvares (*Yeh Jawaani Hai Deewani*, 2013) — 4:31
+19. **Gallan Goodiyaan** — Shankar-Ehsaan-Loy & Farhan Akhtar (*Dil Dhadakne Do*, 2015) — 2:51
+20. **Subha Hone Na De** — Mika Singh & Shefali Alvares (*Desi Boyz*, 2011) — 4:32
+21. **Mauja Hi Mauja** — Mika Singh (*Jab We Met*, 2007) — 3:48
+22. **Tanha Dil** — Shaan (*Tanha Dil*, 2000) — 4:00
+23. **Manja** — Amit Trivedi & Mohan Kannan (*Kai Po Che!*, 2013) — 2:55
 
 ## Technical Architecture
 

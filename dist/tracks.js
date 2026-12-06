@@ -8,7 +8,7 @@ window.RIDE_TRACKS = [
     "duration": 321,
     "youtubeId": "a7m_cLTszAQ",
     "artwork": "assets/album-01.jpg",
-    "genre": "Romantic & Acoustic"
+    "genre": "Vibe"
   },
   {
     "title": "Humraah",
@@ -31,7 +31,7 @@ window.RIDE_TRACKS = [
     "youtubeId": "ZmcBC9-wAXM",
     "artwork": "assets/album-03.jpg",
     "localAudio": "assets/music/qaafirana.m4a",
-    "genre": "Romantic & Acoustic"
+    "genre": "Road Trip"
   },
   {
     "title": "Khuda Jaane",
@@ -44,7 +44,7 @@ window.RIDE_TRACKS = [
     "savedAudioId": "cmMiyZaSELo",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/259834321",
     "localAudio": "assets/music/khuda-jaane.m4a",
-    "genre": "Romantic & Acoustic"
+    "genre": "Vibe"
   },
   {
     "title": "Safar",
@@ -56,7 +56,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-05.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/457018851",
     "localAudio": "assets/music/safar.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Road Trip"
   },
   {
     "title": "Dil Mere",
@@ -68,7 +68,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-06.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/245399596",
     "localAudio": "assets/music/dil-mere.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Vibe"
   },
   {
     "title": "Jiya Re",
@@ -102,7 +102,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-09.jpg",
     "savedAudioId": "dpQQW8hdSkI",
     "localAudio": "assets/music/namo-namo.m4a",
-    "genre": "Sufi & Soulful"
+    "genre": "Road Trip"
   },
   {
     "title": "Patakha Guddi (Live)",
@@ -113,7 +113,7 @@ window.RIDE_TRACKS = [
     "youtubeId": "LnYhERhArus",
     "artwork": "assets/album-10.jpg",
     "localAudio": "assets/music/patakha-guddi-live.m4a",
-    "genre": "Sufi & Soulful"
+    "genre": "Energy"
   },
   {
     "title": "Saiyaara",
@@ -124,7 +124,7 @@ window.RIDE_TRACKS = [
     "youtubeId": "8PbIHTX8QZE",
     "artwork": "assets/album-11.jpg",
     "localAudio": "assets/music/saiyaara.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Vibe"
   },
   {
     "title": "Kho Gaye Hum Kahan",
@@ -135,7 +135,7 @@ window.RIDE_TRACKS = [
     "youtubeId": "vt4jX0iRgCg",
     "artwork": "assets/album-12.jpg",
     "localAudio": "assets/music/kho-gaye-hum-kahan.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Vibe"
   },
   {
     "title": "Aaftaab",
@@ -147,7 +147,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-13.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/360282974",
     "localAudio": "assets/music/aaftaab.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Vibe"
   },
   {
     "title": "Aahista",
@@ -158,7 +158,7 @@ window.RIDE_TRACKS = [
     "youtubeId": "m54o2IRV7e8",
     "artwork": "assets/album-14.jpg",
     "localAudio": "assets/music/aahista.m4a",
-    "genre": "Romantic & Acoustic"
+    "genre": "Vibe"
   },
   {
     "title": "Hawayein",
@@ -171,7 +171,7 @@ window.RIDE_TRACKS = [
     "savedAudioId": "40ZVxZjCPcE",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/336677017",
     "localAudio": "assets/music/hawayein.m4a",
-    "genre": "Romantic & Acoustic"
+    "genre": "Vibe"
   },
   {
     "title": "Udd Gaye",
@@ -183,7 +183,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-16.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/362398775",
     "localAudio": "assets/music/udd-gaye.m4a",
-    "genre": "Indie & Folk"
+    "genre": "Energy"
   },
   {
     "title": "Love You Zindagi",
@@ -208,7 +208,7 @@ window.RIDE_TRACKS = [
     "savedAudioId": "r2LiGO_aiMk",
     "soundCloudTrack": "https://api.soundcloud.com/tracks/1097214547",
     "localAudio": "assets/music/zinda.m4a",
-    "genre": "Rock & High-Energy"
+    "genre": "Energy"
   },
   {
     "title": "Bulleya",
@@ -221,7 +221,7 @@ window.RIDE_TRACKS = [
     "savedAudioId": "a9Hxkc9YxGE",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/279325036",
     "localAudio": "assets/music/bulleya.m4a",
-    "genre": "Sufi & Soulful"
+    "genre": "Energy"
   },
   {
     "title": "Kyon",
@@ -233,7 +233,7 @@ window.RIDE_TRACKS = [
     "artwork": "assets/album-20.jpg",
     "backupSoundCloudTrack": "https://api.soundcloud.com/tracks/132212437",
     "localAudio": "assets/music/kyon.m4a",
-    "genre": "Romantic & Acoustic"
+    "genre": "Vibe"
   },
   {
     "title": "Ilahi",
@@ -264,16 +264,6 @@ window.RIDE_TRACKS = [
     "duration": 446,
     "youtubeId": "eEeX2QMlSlo",
     "artwork": "https://i.ytimg.com/vi/eEeX2QMlSlo/hqdefault.jpg"
-  },
-  {
-    "title": "Dil Chahta Hai",
-    "artist": "Shankar Mahadevan",
-    "album": "Dil Chahta Hai",
-    "year": 2001,
-    "genre": "Road Trip",
-    "duration": 151,
-    "youtubeId": "9coA7bcpJII",
-    "artwork": "https://i.ytimg.com/vi/9coA7bcpJII/hqdefault.jpg"
   },
   {
     "title": "Khwabon Ke Parindey",
@@ -316,31 +306,101 @@ window.RIDE_TRACKS = [
     "artwork": "https://i.ytimg.com/vi/aHEbLVElUwY/hqdefault.jpg"
   },
   {
-    "title": "Matargashti",
-    "artist": "Mohit Chauhan",
-    "album": "Tamasha",
-    "year": 2015,
+    "title": "Dil Chahta Hai",
+    "artist": "Shankar Mahadevan",
+    "album": "Dil Chahta Hai",
+    "year": 2001,
     "genre": "Road Trip",
-    "duration": 265,
-    "youtubeId": "6vKucgAeF_Q",
-    "artwork": "https://i.ytimg.com/vi/6vKucgAeF_Q/hqdefault.jpg"
+    "duration": 151,
+    "youtubeId": "9coA7bcpJII",
+    "artwork": "https://i.ytimg.com/vi/9coA7bcpJII/hqdefault.jpg"
   },
   {
-    "title": "Tanha Dil",
-    "artist": "Shaan",
-    "album": "Tanha Dil",
-    "year": 2000,
+    "title": "Phir Se Ud Chala",
+    "artist": "Mohit Chauhan",
+    "album": "Rockstar",
+    "year": 2011,
     "genre": "Road Trip",
-    "duration": 240,
-    "youtubeId": "64KSVbMDr0c",
-    "artwork": "https://i.ytimg.com/vi/64KSVbMDr0c/hqdefault.jpg"
+    "duration": 212,
+    "youtubeId": "2mWaqsC3U7k",
+    "artwork": "https://i.ytimg.com/vi/2mWaqsC3U7k/hqdefault.jpg"
+  },
+  {
+    "title": "Challa",
+    "artist": "Rabbi Shergill",
+    "album": "Jab Tak Hai Jaan",
+    "year": 2012,
+    "genre": "Road Trip",
+    "duration": 311,
+    "youtubeId": "9a4izd3Rvdw",
+    "artwork": "https://i.ytimg.com/vi/9a4izd3Rvdw/hqdefault.jpg"
+  },
+  {
+    "title": "Maahi Ve",
+    "artist": "A.R. Rahman",
+    "album": "Highway",
+    "year": 2014,
+    "genre": "Road Trip",
+    "duration": 143,
+    "youtubeId": "xHLnZMjJ8bY",
+    "artwork": "https://i.ytimg.com/vi/xHLnZMjJ8bY/hqdefault.jpg"
+  },
+  {
+    "title": "Musafir",
+    "artist": "Atif Aslam",
+    "album": "Sweetiee Weds NRI",
+    "year": 2017,
+    "genre": "Road Trip",
+    "duration": 180,
+    "youtubeId": "Sh3rF46yoKU",
+    "artwork": "https://i.ytimg.com/vi/Sh3rF46yoKU/hqdefault.jpg"
+  },
+  {
+    "title": "Sham",
+    "artist": "Amit Trivedi & Nikhil D'Souza",
+    "album": "Aisha",
+    "year": 2010,
+    "genre": "Road Trip",
+    "duration": 194,
+    "youtubeId": "kl8T6tsOZJk",
+    "artwork": "https://i.ytimg.com/vi/kl8T6tsOZJk/hqdefault.jpg"
+  },
+  {
+    "title": "Roobaroo",
+    "artist": "A.R. Rahman & Naresh Iyer",
+    "album": "Rang De Basanti",
+    "year": 2006,
+    "genre": "Road Trip",
+    "duration": 281,
+    "youtubeId": "OF688uk3Il0",
+    "artwork": "https://i.ytimg.com/vi/OF688uk3Il0/hqdefault.jpg"
+  },
+  {
+    "title": "Aaj Kal Zindagi",
+    "artist": "Shankar Mahadevan",
+    "album": "Wake Up Sid",
+    "year": 2009,
+    "genre": "Road Trip",
+    "duration": 246,
+    "youtubeId": "KWA0_kI5PKk",
+    "artwork": "https://i.ytimg.com/vi/KWA0_kI5PKk/hqdefault.jpg"
+  },
+  {
+    "title": "Subah Subah",
+    "artist": "Arijit Singh & Prakriti Kakar",
+    "album": "Sonu Ke Titu Ki Sweety",
+    "year": 2018,
+    "genre": "Road Trip",
+    "duration": 155,
+    "youtubeId": "ZgTKmRPWMq4",
+    "artwork": "https://i.ytimg.com/vi/ZgTKmRPWMq4/hqdefault.jpg"
   },
   {
     "title": "Choo Lo",
     "artist": "The Local Train",
     "album": "Aalas Ka Pedh",
     "year": 2015,
-    "genre": "Indie & Folk",
+    "genre": "Vibe",
     "duration": 234,
     "youtubeId": "sFMRqxCexDk",
     "artwork": "https://i.ytimg.com/vi/sFMRqxCexDk/hqdefault.jpg"
@@ -350,7 +410,7 @@ window.RIDE_TRACKS = [
     "artist": "Anuv Jain",
     "album": "Alag Aasmaan",
     "year": 2020,
-    "genre": "Indie & Folk",
+    "genre": "Vibe",
     "duration": 225,
     "youtubeId": "vA86QFrXoho",
     "artwork": "https://i.ytimg.com/vi/vA86QFrXoho/hqdefault.jpg"
@@ -360,7 +420,7 @@ window.RIDE_TRACKS = [
     "artist": "Prateek Kuhad",
     "album": "Kasoor",
     "year": 2020,
-    "genre": "Indie & Folk",
+    "genre": "Vibe",
     "duration": 210,
     "youtubeId": "BmUe3-sfr7E",
     "artwork": "https://i.ytimg.com/vi/BmUe3-sfr7E/hqdefault.jpg"
@@ -370,57 +430,67 @@ window.RIDE_TRACKS = [
     "artist": "Anuv Jain",
     "album": "Baarishein",
     "year": 2018,
-    "genre": "Indie & Folk",
+    "genre": "Vibe",
     "duration": 207,
     "youtubeId": "PJWemSzExXs",
     "artwork": "https://i.ytimg.com/vi/PJWemSzExXs/hqdefault.jpg"
-  },
-  {
-    "title": "Liggi",
-    "artist": "Ritviz",
-    "album": "Dev",
-    "year": 2019,
-    "genre": "Indie & Folk",
-    "duration": 192,
-    "youtubeId": "6BYIKEH0RCQ",
-    "artwork": "https://i.ytimg.com/vi/6BYIKEH0RCQ/hqdefault.jpg"
-  },
-  {
-    "title": "Sage",
-    "artist": "Ritviz",
-    "album": "Dev",
-    "year": 2019,
-    "genre": "Indie & Folk",
-    "duration": 244,
-    "youtubeId": "_kUrW9SEaJc",
-    "artwork": "https://i.ytimg.com/vi/_kUrW9SEaJc/hqdefault.jpg"
-  },
-  {
-    "title": "Husn",
-    "artist": "Anuv Jain",
-    "album": "Husn",
-    "year": 2023,
-    "genre": "Indie & Folk",
-    "duration": 239,
-    "youtubeId": "gJLVTKhTnog",
-    "artwork": "https://i.ytimg.com/vi/gJLVTKhTnog/hqdefault.jpg"
   },
   {
     "title": "Gul",
     "artist": "Anuv Jain",
     "album": "Gul",
     "year": 2021,
-    "genre": "Indie & Folk",
+    "genre": "Vibe",
     "duration": 225,
     "youtubeId": "SmaY7RfBgas",
     "artwork": "https://i.ytimg.com/vi/SmaY7RfBgas/hqdefault.jpg"
+  },
+  {
+    "title": "Husn",
+    "artist": "Anuv Jain",
+    "album": "Husn",
+    "year": 2023,
+    "genre": "Vibe",
+    "duration": 239,
+    "youtubeId": "gJLVTKhTnog",
+    "artwork": "https://i.ytimg.com/vi/gJLVTKhTnog/hqdefault.jpg"
+  },
+  {
+    "title": "cold/mess",
+    "artist": "Prateek Kuhad",
+    "album": "cold/mess",
+    "year": 2018,
+    "genre": "Vibe",
+    "duration": 367,
+    "youtubeId": "Il7Nv270zNk",
+    "artwork": "https://i.ytimg.com/vi/Il7Nv270zNk/hqdefault.jpg"
+  },
+  {
+    "title": "Tum Ho",
+    "artist": "Mohit Chauhan & Suzanne D'Mello",
+    "album": "Rockstar",
+    "year": 2011,
+    "genre": "Vibe",
+    "duration": 311,
+    "youtubeId": "HIWZ07pSme8",
+    "artwork": "https://i.ytimg.com/vi/HIWZ07pSme8/hqdefault.jpg"
+  },
+  {
+    "title": "Jo Bhi Main",
+    "artist": "Mohit Chauhan",
+    "album": "Rockstar",
+    "year": 2011,
+    "genre": "Vibe",
+    "duration": 292,
+    "youtubeId": "_kOzFMR9Hys",
+    "artwork": "https://i.ytimg.com/vi/_kOzFMR9Hys/hqdefault.jpg"
   },
   {
     "title": "Kun Faya Kun",
     "artist": "A.R. Rahman, Javed Ali & Mohit Chauhan",
     "album": "Rockstar",
     "year": 2011,
-    "genre": "Sufi & Soulful",
+    "genre": "Vibe",
     "duration": 488,
     "youtubeId": "0RDI9CMilhk",
     "artwork": "https://i.ytimg.com/vi/0RDI9CMilhk/hqdefault.jpg"
@@ -430,117 +500,27 @@ window.RIDE_TRACKS = [
     "artist": "A.R. Rahman & Mohit Chauhan",
     "album": "Rockstar",
     "year": 2011,
-    "genre": "Sufi & Soulful",
+    "genre": "Vibe",
     "duration": 402,
     "youtubeId": "6MgsHSAcI9k",
     "artwork": "https://i.ytimg.com/vi/6MgsHSAcI9k/hqdefault.jpg"
-  },
-  {
-    "title": "Arziyan",
-    "artist": "Javed Ali & Kailash Kher",
-    "album": "Delhi-6",
-    "year": 2009,
-    "genre": "Sufi & Soulful",
-    "duration": 191,
-    "youtubeId": "JA09HEGTzCU",
-    "artwork": "https://i.ytimg.com/vi/JA09HEGTzCU/hqdefault.jpg"
-  },
-  {
-    "title": "Maula Mere Maula",
-    "artist": "Roop Kumar Rathod",
-    "album": "Anwar",
-    "year": 2007,
-    "genre": "Sufi & Soulful",
-    "duration": 288,
-    "youtubeId": "l5sgIqzlPXc",
-    "artwork": "https://i.ytimg.com/vi/l5sgIqzlPXc/hqdefault.jpg"
-  },
-  {
-    "title": "Tere Bin",
-    "artist": "Rabbi Shergill",
-    "album": "Delhi Heights",
-    "year": 2007,
-    "genre": "Sufi & Soulful",
-    "duration": 323,
-    "youtubeId": "_trU-Wt9ucI",
-    "artwork": "https://i.ytimg.com/vi/_trU-Wt9ucI/hqdefault.jpg"
-  },
-  {
-    "title": "Bulla Ki Jaana",
-    "artist": "Rabbi Shergill",
-    "album": "Rabbi",
-    "year": 2004,
-    "genre": "Sufi & Soulful",
-    "duration": 314,
-    "youtubeId": "VzsQ55-LL80",
-    "artwork": "https://i.ytimg.com/vi/VzsQ55-LL80/hqdefault.jpg"
-  },
-  {
-    "title": "Tajdar-e-Haram",
-    "artist": "Atif Aslam",
-    "album": "Coke Studio Season 8",
-    "year": 2015,
-    "genre": "Sufi & Soulful",
-    "duration": 628,
-    "youtubeId": "a18py61_F_w",
-    "artwork": "https://i.ytimg.com/vi/a18py61_F_w/hqdefault.jpg"
-  },
-  {
-    "title": "Afreen Afreen",
-    "artist": "Rahat Fateh Ali Khan & Momina Mustehsan",
-    "album": "Coke Studio Season 9",
-    "year": 2016,
-    "genre": "Sufi & Soulful",
-    "duration": 405,
-    "youtubeId": "kw4tT7SCmaY",
-    "artwork": "https://i.ytimg.com/vi/kw4tT7SCmaY/hqdefault.jpg"
-  },
-  {
-    "title": "Aaj Ibadat",
-    "artist": "Javed Bashir",
-    "album": "Bajirao Mastani",
-    "year": 2015,
-    "genre": "Sufi & Soulful",
-    "duration": 278,
-    "youtubeId": "jvYNKUqMK_g",
-    "artwork": "https://i.ytimg.com/vi/jvYNKUqMK_g/hqdefault.jpg"
-  },
-  {
-    "title": "Khwaja Mere Khwaja",
-    "artist": "A.R. Rahman",
-    "album": "Jodhaa Akbar",
-    "year": 2008,
-    "genre": "Sufi & Soulful",
-    "duration": 396,
-    "youtubeId": "4YbAaRFk70o",
-    "artwork": "https://i.ytimg.com/vi/4YbAaRFk70o/hqdefault.jpg"
   },
   {
     "title": "Iktara",
     "artist": "Kavita Seth & Amitabh Bhattacharya",
     "album": "Wake Up Sid",
     "year": 2009,
-    "genre": "Sufi & Soulful",
+    "genre": "Vibe",
     "duration": 254,
     "youtubeId": "ZlOZktsODpA",
     "artwork": "https://i.ytimg.com/vi/ZlOZktsODpA/hqdefault.jpg"
-  },
-  {
-    "title": "Agar Tum Saath Ho",
-    "artist": "Alka Yagnik & Arijit Singh",
-    "album": "Tamasha",
-    "year": 2015,
-    "genre": "Romantic & Acoustic",
-    "duration": 341,
-    "youtubeId": "dhY8jRNELUc",
-    "artwork": "https://i.ytimg.com/vi/dhY8jRNELUc/hqdefault.jpg"
   },
   {
     "title": "Kabira",
     "artist": "Tochi Raina & Rekha Bhardwaj",
     "album": "Yeh Jawaani Hai Deewani",
     "year": 2013,
-    "genre": "Romantic & Acoustic",
+    "genre": "Vibe",
     "duration": 251,
     "youtubeId": "jHNNMj5bNQw",
     "artwork": "https://i.ytimg.com/vi/jHNNMj5bNQw/hqdefault.jpg"
@@ -550,107 +530,77 @@ window.RIDE_TRACKS = [
     "artist": "Mohit Chauhan",
     "album": "New York",
     "year": 2009,
-    "genre": "Romantic & Acoustic",
+    "genre": "Vibe",
     "duration": 306,
     "youtubeId": "N2uqwfcTktM",
     "artwork": "https://i.ytimg.com/vi/N2uqwfcTktM/hqdefault.jpg"
   },
   {
-    "title": "Shayad",
-    "artist": "Arijit Singh",
-    "album": "Love Aaj Kal",
-    "year": 2020,
-    "genre": "Romantic & Acoustic",
-    "duration": 190,
-    "youtubeId": "MJyKN-8UncM",
-    "artwork": "https://i.ytimg.com/vi/MJyKN-8UncM/hqdefault.jpg"
+    "title": "Ranjha",
+    "artist": "B Praak & Jasleen Royal",
+    "album": "Shershaah",
+    "year": 2021,
+    "genre": "Vibe",
+    "duration": 194,
+    "youtubeId": "V7LwfY5U5WI",
+    "artwork": "https://i.ytimg.com/vi/V7LwfY5U5WI/hqdefault.jpg"
   },
   {
-    "title": "Kesariya",
-    "artist": "Arijit Singh",
-    "album": "Brahmastra",
-    "year": 2022,
-    "genre": "Romantic & Acoustic",
-    "duration": 265,
-    "youtubeId": "W1S9AbHpWFY",
-    "artwork": "https://i.ytimg.com/vi/W1S9AbHpWFY/hqdefault.jpg"
-  },
-  {
-    "title": "Tera Ban Jaunga",
-    "artist": "Akhil Sachdeva & Tulsi Kumar",
-    "album": "Kabir Singh",
+    "title": "Liggi",
+    "artist": "Ritviz",
+    "album": "Dev",
     "year": 2019,
-    "genre": "Romantic & Acoustic",
-    "duration": 256,
-    "youtubeId": "Qdz5n1Xe5Qo",
-    "artwork": "https://i.ytimg.com/vi/Qdz5n1Xe5Qo/hqdefault.jpg"
+    "genre": "Energy",
+    "duration": 192,
+    "youtubeId": "6BYIKEH0RCQ",
+    "artwork": "https://i.ytimg.com/vi/6BYIKEH0RCQ/hqdefault.jpg"
   },
   {
-    "title": "Phir Le Aya Dil (Reprise)",
-    "artist": "Arijit Singh",
-    "album": "Barfi!",
-    "year": 2012,
-    "genre": "Romantic & Acoustic",
-    "duration": 140,
-    "youtubeId": "k6BnSIs3XUQ",
-    "artwork": "https://i.ytimg.com/vi/k6BnSIs3XUQ/hqdefault.jpg"
+    "title": "Sage",
+    "artist": "Ritviz",
+    "album": "Dev",
+    "year": 2019,
+    "genre": "Energy",
+    "duration": 244,
+    "youtubeId": "_kUrW9SEaJc",
+    "artwork": "https://i.ytimg.com/vi/_kUrW9SEaJc/hqdefault.jpg"
   },
   {
-    "title": "Raabta",
-    "artist": "Arijit Singh",
-    "album": "Agent Vinod",
-    "year": 2012,
-    "genre": "Romantic & Acoustic",
-    "duration": 193,
-    "youtubeId": "-d9nvq3402M",
-    "artwork": "https://i.ytimg.com/vi/-d9nvq3402M/hqdefault.jpg"
+    "title": "Jeet",
+    "artist": "Ritviz",
+    "album": "Yuv",
+    "year": 2018,
+    "genre": "Energy",
+    "duration": 195,
+    "youtubeId": "97NWNz9kgxU",
+    "artwork": "https://i.ytimg.com/vi/97NWNz9kgxU/hqdefault.jpg"
+  },
+  {
+    "title": "Chalo Chalein",
+    "artist": "Ritviz & Seedhe Maut",
+    "album": "Chalo Chalein",
+    "year": 2019,
+    "genre": "Energy",
+    "duration": 245,
+    "youtubeId": "SMYlmmHQ2IQ",
+    "artwork": "https://i.ytimg.com/vi/SMYlmmHQ2IQ/hqdefault.jpg"
   },
   {
     "title": "Sadda Haq",
     "artist": "Mohit Chauhan",
     "album": "Rockstar",
     "year": 2011,
-    "genre": "Rock & High-Energy",
+    "genre": "Energy",
     "duration": 380,
     "youtubeId": "QTQVG5rSMkQ",
     "artwork": "https://i.ytimg.com/vi/QTQVG5rSMkQ/hqdefault.jpg"
-  },
-  {
-    "title": "Phir Se Ud Chala",
-    "artist": "Mohit Chauhan",
-    "album": "Rockstar",
-    "year": 2011,
-    "genre": "Rock & High-Energy",
-    "duration": 212,
-    "youtubeId": "2mWaqsC3U7k",
-    "artwork": "https://i.ytimg.com/vi/2mWaqsC3U7k/hqdefault.jpg"
-  },
-  {
-    "title": "Rock On!!",
-    "artist": "Farhan Akhtar",
-    "album": "Rock On!!",
-    "year": 2008,
-    "genre": "Rock & High-Energy",
-    "duration": 178,
-    "youtubeId": "EOyyVT31cCM",
-    "artwork": "https://i.ytimg.com/vi/EOyyVT31cCM/hqdefault.jpg"
-  },
-  {
-    "title": "Socha Hai",
-    "artist": "Farhan Akhtar",
-    "album": "Rock On!!",
-    "year": 2008,
-    "genre": "Rock & High-Energy",
-    "duration": 223,
-    "youtubeId": "F3O3akbY8UU",
-    "artwork": "https://i.ytimg.com/vi/F3O3akbY8UU/hqdefault.jpg"
   },
   {
     "title": "Ziddi Dil",
     "artist": "Vishal Dadlani",
     "album": "Mary Kom",
     "year": 2014,
-    "genre": "Rock & High-Energy",
+    "genre": "Energy",
     "duration": 305,
     "youtubeId": "puKD3nkB1h4",
     "artwork": "https://i.ytimg.com/vi/puKD3nkB1h4/hqdefault.jpg"
@@ -660,77 +610,127 @@ window.RIDE_TRACKS = [
     "artist": "Amit Trivedi & Neuman Pinto",
     "album": "Udaan",
     "year": 2010,
-    "genre": "Rock & High-Energy",
+    "genre": "Energy",
     "duration": 342,
     "youtubeId": "quZhvPsP4Q4",
     "artwork": "https://i.ytimg.com/vi/quZhvPsP4Q4/hqdefault.jpg"
   },
   {
-    "title": "Kar Har Maidaan Fateh",
-    "artist": "Sukhwinder Singh & Shreya Ghoshal",
-    "album": "Sanju",
-    "year": 2018,
-    "genre": "Rock & High-Energy",
-    "duration": 331,
-    "youtubeId": "RCgbE6eS-DU",
-    "artwork": "https://i.ytimg.com/vi/RCgbE6eS-DU/hqdefault.jpg"
+    "title": "Dhoom Machale",
+    "artist": "Sunidhi Chauhan",
+    "album": "Dhoom",
+    "year": 2004,
+    "genre": "Energy",
+    "duration": 301,
+    "youtubeId": "2uUmHTgT65I",
+    "artwork": "https://i.ytimg.com/vi/2uUmHTgT65I/hqdefault.jpg"
   },
   {
-    "title": "Roobaroo",
-    "artist": "A.R. Rahman & Naresh Iyer",
-    "album": "Rang De Basanti",
-    "year": 2006,
-    "genre": "Rock & High-Energy",
-    "duration": 281,
-    "youtubeId": "OF688uk3Il0",
-    "artwork": "https://i.ytimg.com/vi/OF688uk3Il0/hqdefault.jpg"
+    "title": "Dil Dhadakne Do",
+    "artist": "Priyanka Chopra & Farhan Akhtar",
+    "album": "Dil Dhadakne Do",
+    "year": 2015,
+    "genre": "Energy",
+    "duration": 231,
+    "youtubeId": "56ZzM4mz4yY",
+    "artwork": "https://i.ytimg.com/vi/56ZzM4mz4yY/hqdefault.jpg"
   },
   {
-    "title": "Bhaag D.K. Bose",
-    "artist": "Ram Sampath",
-    "album": "Delhi Belly",
+    "title": "Senorita",
+    "artist": "Farhan Akhtar, Hrithik Roshan & Abhay Deol",
+    "album": "Zindagi Na Milegi Dobara",
     "year": 2011,
-    "genre": "Rock & High-Energy",
-    "duration": 190,
-    "youtubeId": "IQEDu8SPHao",
-    "artwork": "https://i.ytimg.com/vi/IQEDu8SPHao/hqdefault.jpg"
+    "genre": "Energy",
+    "duration": 231,
+    "youtubeId": "yDv0WSgXJVg",
+    "artwork": "https://i.ytimg.com/vi/yDv0WSgXJVg/hqdefault.jpg"
   },
   {
-    "title": "Chak Lein De",
+    "title": "Matargashti",
+    "artist": "Mohit Chauhan",
+    "album": "Tamasha",
+    "year": 2015,
+    "genre": "Energy",
+    "duration": 265,
+    "youtubeId": "6vKucgAeF_Q",
+    "artwork": "https://i.ytimg.com/vi/6vKucgAeF_Q/hqdefault.jpg"
+  },
+  {
+    "title": "Kholo Kholo",
+    "artist": "Raman Mahadevan",
+    "album": "Taare Zameen Par",
+    "year": 2007,
+    "genre": "Energy",
+    "duration": 394,
+    "youtubeId": "FIaUYKLg5S4",
+    "artwork": "https://i.ytimg.com/vi/FIaUYKLg5S4/hqdefault.jpg"
+  },
+  {
+    "title": "Allah Ke Bande",
     "artist": "Kailash Kher",
-    "album": "Chandni Chowk to China",
-    "year": 2009,
-    "genre": "Rock & High-Energy",
-    "duration": 263,
-    "youtubeId": "kd-6aw99DpA",
-    "artwork": "https://i.ytimg.com/vi/kd-6aw99DpA/hqdefault.jpg"
+    "album": "Waisa Bhi Hota Hai Part II",
+    "year": 2003,
+    "genre": "Energy",
+    "duration": 254,
+    "youtubeId": "lph2oHvfNPU",
+    "artwork": "https://i.ytimg.com/vi/lph2oHvfNPU/hqdefault.jpg"
   },
   {
-    "title": "Maeri",
-    "artist": "Euphoria",
-    "album": "Dhoom Pichuck",
+    "title": "Badtameez Dil",
+    "artist": "Benny Dayal & Shefali Alvares",
+    "album": "Yeh Jawaani Hai Deewani",
+    "year": 2013,
+    "genre": "Energy",
+    "duration": 271,
+    "youtubeId": "II2EO3Nw4m0",
+    "artwork": "https://i.ytimg.com/vi/II2EO3Nw4m0/hqdefault.jpg"
+  },
+  {
+    "title": "Gallan Goodiyaan",
+    "artist": "Shankar-Ehsaan-Loy & Farhan Akhtar",
+    "album": "Dil Dhadakne Do",
+    "year": 2015,
+    "genre": "Energy",
+    "duration": 171,
+    "youtubeId": "6f0sFCGBW_k",
+    "artwork": "https://i.ytimg.com/vi/6f0sFCGBW_k/hqdefault.jpg"
+  },
+  {
+    "title": "Subha Hone Na De",
+    "artist": "Mika Singh & Shefali Alvares",
+    "album": "Desi Boyz",
+    "year": 2011,
+    "genre": "Energy",
+    "duration": 272,
+    "youtubeId": "Y7G-tYRzwYY",
+    "artwork": "https://i.ytimg.com/vi/Y7G-tYRzwYY/hqdefault.jpg"
+  },
+  {
+    "title": "Mauja Hi Mauja",
+    "artist": "Mika Singh",
+    "album": "Jab We Met",
+    "year": 2007,
+    "genre": "Energy",
+    "duration": 228,
+    "youtubeId": "PaDaoNnOQaM",
+    "artwork": "https://i.ytimg.com/vi/PaDaoNnOQaM/hqdefault.jpg"
+  },
+  {
+    "title": "Tanha Dil",
+    "artist": "Shaan",
+    "album": "Tanha Dil",
     "year": 2000,
-    "genre": "Rock & High-Energy",
-    "duration": 331,
-    "youtubeId": "Jf2HVLWFFx8",
-    "artwork": "https://i.ytimg.com/vi/Jf2HVLWFFx8/hqdefault.jpg"
-  },
-  {
-    "title": "Dooba Dooba",
-    "artist": "Silk Route",
-    "album": "Boondein",
-    "year": 1998,
-    "genre": "Rock & High-Energy",
-    "duration": 310,
-    "youtubeId": "ecPMVO7JuTo",
-    "artwork": "https://i.ytimg.com/vi/ecPMVO7JuTo/hqdefault.jpg"
+    "genre": "Energy",
+    "duration": 240,
+    "youtubeId": "64KSVbMDr0c",
+    "artwork": "https://i.ytimg.com/vi/64KSVbMDr0c/hqdefault.jpg"
   },
   {
     "title": "Manja",
     "artist": "Amit Trivedi & Mohan Kannan",
     "album": "Kai Po Che!",
     "year": 2013,
-    "genre": "Rock & High-Energy",
+    "genre": "Energy",
     "duration": 175,
     "youtubeId": "YKcmMmJlKNk",
     "artwork": "https://i.ytimg.com/vi/YKcmMmJlKNk/hqdefault.jpg"
