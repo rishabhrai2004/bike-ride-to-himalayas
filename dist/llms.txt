@@ -1,21 +1,21 @@
 # Bike Ride to Himalayas
 
-> An atmospheric, full-viewport web experience combining a first-person motorcycle ride toward the snow-capped Indian Himalayas with a curated 20-song Hindi travel radio.
+> An atmospheric, full-viewport web experience combining a first-person motorcycle ride toward the snow-capped Indian Himalayas with a curated 70-song Hindi travel radio organized across five genres.
 
 - **Live URL**: https://bike-ride-to-himalayas.vercel.app/
 - **Source Repository**: https://github.com/rishabhrai2004/bike-ride-to-himalayas
 - **Region / Setting**: Indian Himalayas (high-altitude mountain highway POV)
-- **Category**: Interactive ambient travel experience, Hindi road trip radio, visual focus web app
+- **Category**: Interactive ambient travel experience, genre-filtered Hindi road trip radio, visual focus web app
 
 ## Key Features
 
 - **First-Person Himalayan Ride Loop**: Seamless 1080p morning motorcycle POV video heading toward snow-capped Himalayan peaks (`assets/himalayan-ride-loop.mp4`).
-- **20-Song Hindi Travel Radio**: Curated Indian road-trip soundtrack featuring Bollywood, indie, Sufi-rock, and electronic artists including Arijit Singh, The Local Train, Ritviz, KK, Papon, Amit Trivedi, and Nooran Sisters.
-- **Smart Non-Repeating Shuffle**: Tracks rotation in browser storage so every song in the 20-track mix plays before repeating.
-- **Resilient Playback**: Plays bundled local audio first with automatic YouTube and SoundCloud fallback, plus Media Session lock-screen controls.
+- **70-Song Hindi Travel Radio Across 5 Genres**: Filter between **All**, **Road Trip**, **Indie & Folk**, **Sufi & Soulful**, **Romantic & Acoustic**, and **Rock & High-Energy** (14 curated tracks per genre).
+- **Next-2-Songs Preloading Queue**: Always queues and preloads the next 2 upcoming songs (artwork, local audio blobs, and standby YouTube players) in the background for instant transitions.
+- **Smart Non-Repeating Shuffle**: Tracks rotation in browser storage so every song in the active genre plays before repeating.
 - **Focus Mode**: Distraction-free full-screen view hiding UI overlays for pure mountain scenery and music (`Escape` key or corner button).
 
 ## Documentation & Extended Context
 
-- [Full Tracklist & Technical Details](https://bike-ride-to-himalayas.vercel.app/llms-full.txt): Complete 20-song metadata (artists, albums, release years, durations) and playback architecture.
+- [Full 70-Song Tracklist by Genre & Technical Details](https://bike-ride-to-himalayas.vercel.app/llms-full.txt): Complete 70-song metadata (artists, albums, release years, genres, durations) and playback architecture.
 - [Main Experience](https://bike-ride-to-himalayas.vercel.app/): Interactive ride video and radio player.

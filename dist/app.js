@@ -6,8 +6,20 @@
   const audio = id("song-audio");
   const film = id("ride-video");
   const mediaStage = id("media-stage");
+  const youtubePool = id("youtube-pool");
+  const genreBar = id("genre-bar");
+  const upNextEl = id("up-next");
   const seek = id("seek");
   const volume = id("volume");
+  const GENRES = ["All", "Road Trip", "Indie & Folk", "Sufi & Soulful", "Romantic & Acoustic", "Rock & High-Energy"];
+  const genreKey = "himalayas-radio-genre-v1";
+  const rotationKey = "himalayas-radio-rotation-v1";
+  let activeGenre = "All";
+  try {
+    const savedGenre = localStorage.getItem(genreKey);
+    if (savedGenre && GENRES.includes(savedGenre)) activeGenre = savedGenre;
+  } catch {}
+
   let index = -1;
   let source = "idle";
   let playing = false;
@@ -17,11 +29,16 @@
   let scrubbing = false;
   const allSongs = tracks.map((_, i) => i);
   const songIds = tracks.map(track => track.savedAudioId || track.youtubeId);
-  const rotationKey = "himalayas-radio-rotation-v1";
   let rotation = {heard: [], last: null};
   let counted = false;
   const triedSources = new Set();
   const blockedUntil = new Map();
+  let queue = [];
+  const preloadedBlobs = new Map();
+  const preloadingBlobs = new Set();
+  const preloadedArt = new Set();
+  const preloadedYT = new Map();
+  let activeYTSlot = null;
   let localURL;
   let lastVolume = 75;
   let youtubeAPI;
@@ -42,6 +59,12 @@
   function nameButton(button, text) {
     button.title = text;
     button.setAttribute("aria-label", text);
+  }
+  function matchesGenre(trackIndex, genre = activeGenre) {
+    return genre === "All" || tracks[trackIndex]?.genre === genre;
+  }
+  function genreIndices(genre = activeGenre) {
+    return allSongs.filter(i => matchesGenre(i, genre));
   }
 
   // Keep recordings that were attached in older versions available to the same browser.
@@ -75,8 +98,9 @@
   });
 
   function refreshStatus(message) {
+    if (index < 0) return;
     const action = pending ? "Cancel loading" : playing ? "Pause" : "Play";
-    id("now-label").textContent = message || (pending ? "Loading…" : "");
+    id("now-label").textContent = message || (pending ? "Loading…" : tracks[index].genre || "");
     id("play").classList.toggle("loading", pending);
     setIcon(id("play"), playing ? "pause" : "play");
     nameButton(id("play"), action + " " + tracks[index].title);
@@ -175,9 +199,11 @@
   }
   function showTrack() {
     const track = tracks[index];
+    const art = id("current-art");
+    delete art.dataset.fallback;
     id("current-title").textContent = track.title;
     id("current-artist").textContent = track.artist;
-    id("current-art").src = track.artwork;
+    art.src = track.artwork;
     knownDuration = track.duration;
     timeline();
     if ("mediaSession" in navigator && "MediaMetadata" in window) {
@@ -186,10 +212,17 @@
     refreshStatus();
   }
   function displayMedia(kind) {
-    mediaStage.hidden = !kind;
-    id("youtube-frame").hidden = kind !== "youtube";
+    mediaStage.hidden = kind !== "soundcloud";
+    id("youtube-frame").hidden = true;
     const recording = id("recording-player");
     recording.hidden = kind !== "soundcloud";
+    if (activeYTSlot) activeYTSlot.el.classList.toggle("is-active", kind === "youtube");
+  }
+  function destroyYTSlot(slot) {
+    if (!slot) return;
+    slot.el.classList.remove("is-active");
+    try { slot.player?.destroy(); } catch {}
+    slot.el.remove();
   }
   function stop() {
     generation++;
@@ -200,14 +233,14 @@
     audio.pause();
     if (audio.hasAttribute("src")) { audio.removeAttribute("src"); audio.load(); }
     if (localURL) { URL.revokeObjectURL(localURL); localURL = null; }
-    if (player) {
-      const discarded = player;
+    if (activeYTSlot || player) {
+      const discardedSlot = activeYTSlot;
+      const discardedPlayer = player;
+      activeYTSlot = null;
       player = null;
       ready = false;
-      discarded.destroy();
-      const mount = document.createElement("div");
-      mount.id = "youtube-player";
-      id("youtube-frame").replaceChildren(mount);
+      if (discardedSlot) destroyYTSlot(discardedSlot);
+      else if (discardedPlayer) { try { discardedPlayer.destroy(); } catch {} }
     }
     if (widget) {
       for (const event of Object.values(SC.Widget.Events)) widget.unbind(event);
@@ -231,6 +264,122 @@
     id("audio-recovery").hidden = window.top === window.self;
   }
 
+  function pickNextIndex(exclude = new Set()) {
+    const pool = genreIndices();
+    if (!pool.length) return -1;
+    const round = readRotation();
+    const unheard = pool.filter(i => !round.heard.includes(songIds[i]) && !exclude.has(i));
+    let choices = unheard;
+    if (!choices.length) {
+      choices = pool.filter(i => !exclude.has(i));
+      if (unheard.length === 0 && pool.every(i => round.heard.includes(songIds[i]))) {
+        const poolIds = new Set(pool.map(i => songIds[i]));
+        round.heard = round.heard.filter(k => !poolIds.has(k));
+        try { localStorage.setItem(rotationKey, JSON.stringify(round)); } catch {}
+      }
+    }
+    if (!choices.length) choices = pool;
+    const last = index < 0 ? round.last : songIds[index];
+    if (choices.length > 1) choices = choices.filter(i => songIds[i] !== last);
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+
+  function renderQueue() {
+    if (!upNextEl) return;
+    if (!queue.length || index < 0) { upNextEl.textContent = ""; return; }
+    upNextEl.textContent = "Up next: " + queue.map(i => tracks[i].title).join(" · ");
+  }
+
+  async function preloadYouTubeSlot(trackIdx) {
+    const track = tracks[trackIdx];
+    if (!track?.youtubeId || preloadedYT.has(trackIdx) || !youtubePool) return;
+    const placeholder = { el: null, player: null, ready: false, failed: false, loading: true };
+    preloadedYT.set(trackIdx, placeholder);
+    try {
+      await loadAPI();
+      const current = preloadedYT.get(trackIdx);
+      if (current !== placeholder || (!queue.includes(trackIdx) && index !== trackIdx)) return;
+      const slot = createYTSlot(trackIdx, false);
+      if (preloadedYT.get(trackIdx) !== placeholder || (!queue.includes(trackIdx) && index !== trackIdx)) {
+        destroyYTSlot(slot);
+        return;
+      }
+      preloadedYT.set(trackIdx, slot);
+    } catch {
+      if (preloadedYT.get(trackIdx) === placeholder) preloadedYT.delete(trackIdx);
+    }
+  }
+
+  function preloadQueue() {
+    const keep = new Set(queue);
+    if (index >= 0) keep.add(index);
+    for (const key of preloadedBlobs.keys()) if (!keep.has(key)) preloadedBlobs.delete(key);
+    for (const [key, slot] of preloadedYT.entries()) {
+      if (!keep.has(key) && slot !== activeYTSlot) {
+        destroyYTSlot(slot);
+        preloadedYT.delete(key);
+      }
+    }
+    for (const qIdx of queue.slice(0, 2)) {
+      const track = tracks[qIdx];
+      if (!track) continue;
+      if (track.artwork && !preloadedArt.has(track.artwork)) {
+        preloadedArt.add(track.artwork);
+        const img = new Image();
+        img.src = track.artwork;
+      }
+      if (track.localAudio && window.origin !== "null" && location.protocol !== "file:" && !preloadedBlobs.has(qIdx) && !preloadingBlobs.has(qIdx)) {
+        preloadingBlobs.add(qIdx);
+        fetch(track.localAudio)
+          .then(res => res.ok ? res.blob() : null)
+          .then(blob => { if (blob && (queue.includes(qIdx) || index === qIdx)) preloadedBlobs.set(qIdx, blob); })
+          .catch(() => {})
+          .finally(() => preloadingBlobs.delete(qIdx));
+      } else if (track.youtubeId && index >= 0) {
+        preloadYouTubeSlot(qIdx);
+      }
+    }
+  }
+
+  function fillQueue() {
+    const pool = genreIndices();
+    const target = Math.min(2, Math.max(0, pool.length - (index >= 0 && matchesGenre(index) ? 1 : 0)));
+    queue = queue.filter((i, pos) => i !== index && matchesGenre(i) && queue.indexOf(i) === pos).slice(0, target);
+    const exclude = new Set(queue);
+    if (index >= 0) exclude.add(index);
+    while (queue.length < target) {
+      const candidate = pickNextIndex(exclude);
+      if (candidate < 0 || exclude.has(candidate)) break;
+      queue.push(candidate);
+      exclude.add(candidate);
+    }
+    renderQueue();
+    preloadQueue();
+  }
+
+  function renderGenres() {
+    if (!genreBar) return;
+    genreBar.replaceChildren(...GENRES.map(genre => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "genre-pill";
+      btn.textContent = genre;
+      btn.setAttribute("aria-pressed", String(genre === activeGenre));
+      btn.addEventListener("click", () => setGenre(genre));
+      return btn;
+    }));
+  }
+
+  function setGenre(genre) {
+    if (!GENRES.includes(genre) || genre === activeGenre) return;
+    activeGenre = genre;
+    try { localStorage.setItem(genreKey, genre); } catch {}
+    renderGenres();
+    queue = [];
+    fillQueue();
+    if (index >= 0) nextTrack();
+  }
+
   function select(next) {
     if (index < 0) {
       document.body.classList.add("tuned-in");
@@ -243,16 +392,15 @@
     id("audio-recovery").hidden = true;
     showTrack();
     play();
+    fillQueue();
   }
 
   function nextTrack() {
-    const round = readRotation();
-    const newRound = round.heard.length === tracks.length;
-    let choices = allSongs.filter(i => newRound || !round.heard.includes(songIds[i]));
-    if (!choices.length) return false;
-    const last = index < 0 ? round.last : songIds[index];
-    if (choices.length > 1) choices = choices.filter(i => songIds[i] !== last);
-    const next = choices[Math.floor(Math.random() * choices.length)];
+    const pool = genreIndices();
+    if (!pool.length) return false;
+    const validQueued = queue.findIndex(i => matchesGenre(i) && i !== index);
+    const next = validQueued >= 0 ? queue.splice(validQueued, 1)[0] : pickNextIndex(index >= 0 ? new Set([index]) : new Set());
+    if (next < 0) return false;
     select(next);
     return true;
   }
@@ -269,7 +417,7 @@
     volume.style.setProperty("--fill", amount + "%");
     audio.volume = amount / 100;
     if (widgetReady) widget.setVolume(amount);
-    if (ready) {
+    if (ready && player) {
       player.setVolume(amount);
       if (amount) player.unMute(); else player.mute();
     }
@@ -299,45 +447,82 @@
     return youtubeAPI;
   }
   function relevantVideo() {
-    const actual = ready && player.getVideoData()?.video_id;
-    return source === "youtube" && (!actual || actual === tracks[index].youtubeId);
+    const actual = ready && player?.getVideoData()?.video_id;
+    return source === "youtube" && index >= 0 && (!actual || actual === tracks[index].youtubeId);
   }
+
+  function createYTSlot(trackIdx, active) {
+    const el = document.createElement("div");
+    el.className = active ? "yt-slot is-active" : "yt-slot";
+    const mount = document.createElement("div");
+    el.append(mount);
+    youtubePool.append(el);
+    const slot = { el, player: null, ready: false, failed: false, trackIdx };
+    slot.player = new YT.Player(mount, {
+      width: "360", height: "203", videoId: tracks[trackIdx].youtubeId,
+      playerVars: { playsinline: 1, rel: 0, origin: location.origin, autoplay: 0 },
+      events: {
+        onReady: event => {
+          slot.ready = true;
+          if (event.target !== player) return;
+          ready = true;
+          setVolume(volume.value);
+          if (pending) player.playVideo();
+        },
+        onStateChange: event => {
+          if (event.target !== player || !relevantVideo()) return;
+          if (event.data === YT.PlayerState.PLAYING) {
+            onPlaying(player.getCurrentTime());
+          } else if (event.data === YT.PlayerState.BUFFERING) {
+            onBuffering();
+          } else if (event.data === YT.PlayerState.PAUSED && (playing || (pending && counted))) {
+            cancelStartup(); pending = playing = false; refreshStatus();
+          } else if (event.data === YT.PlayerState.ENDED && counted) nextTrack();
+        },
+        onAutoplayBlocked: event => {
+          if (event.target !== player || !relevantVideo() || !pending) return;
+          gestureBlocked("Press Play in the video player");
+        },
+        onError: event => {
+          slot.failed = true;
+          if (preloadedYT.get(trackIdx) === slot) {
+            preloadedYT.delete(trackIdx);
+            destroyYTSlot(slot);
+          }
+          if (event.target === player && relevantVideo()) unavailable("Video unavailable", event.data === 153 ? "youtube" : null);
+        }
+      }
+    });
+    return slot;
+  }
+
   async function youtube(token) {
     source = "youtube";
     try {
       await loadAPI();
       if (generation !== token || source !== "youtube") return;
-      displayMedia("youtube");
       if (player) return;
-      player = new YT.Player("youtube-player", {
-        width:"360", height:"203", videoId:tracks[index].youtubeId,
-        playerVars:{playsinline:1,rel:0,origin:location.origin,autoplay:0},
-        events:{
-          onReady:event => {
-            if (event.target !== player || token !== generation) return;
-            ready = true;
-            setVolume(volume.value);
-            if (pending) player.playVideo();
-          },
-          onStateChange:event => {
-            if (event.target !== player || !relevantVideo()) return;
-            if (event.data === YT.PlayerState.PLAYING) {
-              onPlaying(player.getCurrentTime());
-            } else if (event.data === YT.PlayerState.BUFFERING) {
-              onBuffering();
-            } else if (event.data === YT.PlayerState.PAUSED && (playing || (pending && counted))) {
-              cancelStartup(); pending = playing = false; refreshStatus();
-            } else if (event.data === YT.PlayerState.ENDED && counted) nextTrack();
-          },
-          onAutoplayBlocked:event => {
-            if (event.target !== player || !relevantVideo() || !pending) return;
-            gestureBlocked("Press Play in the video player");
-          },
-          onError:event => {
-            if (event.target === player && relevantVideo()) unavailable("Video unavailable", event.data === 153 ? "youtube" : null);
-          }
+      const cached = preloadedYT.get(index);
+      if (cached && !cached.failed && !cached.loading && cached.player) {
+        preloadedYT.delete(index);
+        activeYTSlot = cached;
+        player = cached.player;
+        ready = cached.ready;
+        displayMedia("youtube");
+        if (ready) {
+          setVolume(volume.value);
+          if (pending) player.playVideo();
         }
-      });
+        return;
+      }
+      if (cached) {
+        preloadedYT.delete(index);
+        if (cached.el) destroyYTSlot(cached);
+      }
+      activeYTSlot = createYTSlot(index, true);
+      player = activeYTSlot.player;
+      ready = false;
+      displayMedia("youtube");
     } catch { if (generation === token && source === "youtube") unavailable("YouTube couldn't connect", "youtube"); }
   }
 
@@ -345,7 +530,8 @@
     if (remainingSources().length) { unavailable(message, source); return; }
     cancelStartup(); pending = playing = false;
     showRecovery(message);
-    if (!mediaStage.hidden) mediaStage.scrollIntoView({block:"nearest"});
+    if (activeYTSlot?.el.classList.contains("is-active")) activeYTSlot.el.scrollIntoView({block:"nearest"});
+    else if (!mediaStage.hidden) mediaStage.scrollIntoView({block:"nearest"});
   }
 
   function loadSoundCloudAPI() {
@@ -429,13 +615,14 @@
       if (!nextSource) { unavailable("Audio couldn't connect"); return; }
       triedSources.add(nextSource);
       if (nextSource === "local") {
-        let file = track.localAudio ? null : savedFiles.get(songIds[index]);
-        if (track.localAudio && window.origin !== "null" && location.protocol !== "file:") {
+        let file = track.localAudio ? (preloadedBlobs.get(index) || null) : savedFiles.get(songIds[index]);
+        if (!file && track.localAudio && window.origin !== "null" && location.protocol !== "file:") {
           // A blob stays seekable even on a local server without byte-range support.
           try {
             const response = await fetch(track.localAudio);
             if (!response.ok) throw new Error("Recording unavailable");
             file = await response.blob();
+            preloadedBlobs.set(index, file);
           } catch {
             file = savedFiles.get(songIds[index]);
           }
@@ -490,6 +677,10 @@
   id("play").addEventListener("click", toggle);
   id("next").addEventListener("click", skipSong);
   id("mute").addEventListener("click", () => setVolume(Number(volume.value) ? 0 : lastVolume));
+  id("current-art").addEventListener("error", () => {
+    const img = id("current-art");
+    if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = "assets/mark.svg?v=2"; }
+  });
   volume.addEventListener("input", () => setVolume(volume.value));
   audio.addEventListener("playing", () => {
     if (source === "local") onPlaying(audio.currentTime);
@@ -566,4 +757,6 @@
     if (saved !== null && Number.isFinite(Number(saved))) initialVolume = Number(saved);
   } catch {}
   setVolume(initialVolume);
+  renderGenres();
+  fillQueue();
 })();
